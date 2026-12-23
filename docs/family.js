@@ -5,7 +5,7 @@ var M=E.world28,work28=null,workFrame=0,workDelay=0,workLaunching=false,showMap=
 var talks28=[['misa','มะ...ไม่ได้ตั้งใจอ่านให้เธอฟังหรอกนะ'],['kaito','พระจันทร์สวยจัง มาดูด้วยกันไหม!'],['lilith','กุหลาบบานแล้ว! เอาไปให้ทุกคนดีไหม ♡'],['eric','...วันนี้ทุกคนทำได้ดีมาก'],['misa','พักดื่มชาก่อนก็ได้นะคะ'],['lilith','เอริค ยิ้มหน่อยสิ!'],['eric','...ไม่จำเป็น แต่ขอบใจ'],['kaito','พรุ่งนี้ไปตกปลาด้วยกันนะ!']];
 function familyMap(){document.body.classList.toggle('v28-map-only',showMap);$('map-open').classList.toggle('active',showMap);$('map-open').setAttribute('aria-current',showMap?'page':'false');$('family-back').setAttribute('aria-label',showMap?'Back to Moonlight Village / ย้อนกลับ':'Back to Village Map / ย้อนกลับ');if(showMap)window.scrollTo(0,0)}
 function map28(){if(busy||pending){say('รอให้การบันทึกงานเสร็จก่อนนะ');return}workCancel(true);fish=null;showMap=true;district='all';render();familyMap()}
-function familyBack291(){if(busy||pending){say('รอให้การบันทึกงานเสร็จก่อนนะ');return}if(!$('connect-panel').hidden){$('connect-panel').hidden=true;$('invites').textContent='';return}if(showMap){window.location.href='./#world';return}map28()}
+function familyBack291(){if(busy||pending){say('รอให้การบันทึกงานเสร็จก่อนนะ');return}if(!$('connect-panel').hidden){$('connect-panel').hidden=true;clearInvitePanel321();return}if(showMap){window.location.href='./#world';return}map28()}
 function workTitle(z){return z==='mine'?'ขุดแร่':fishSpot(z)?'ตกปลา':z==='forest'?'เก็บสมุนไพร':z==='cave'?'สกัดอัญมณี':z==='beach'?'เก็บเปลือกหอย':'เก็บดอกไม้ป่า'}
 function activity28Page(){var z=zone,p=state.players[actor],pendingWork=p.activity28,cd=z==='mine'?p.mine:fishSpot(z)?p.fish:0,ready=cd<=now();return title(scenes[z][0]+' '+scenes[z][1],fishSpot(z)?'ปลาเป็นเงาดำก่อนจับได้ · ระดับยากตามความหายาก':z==='mine'?'แร่ 20 ชนิด · ยิ่งหายากยิ่งตีหลายจังหวะ':'ค้นหาแล้วเก็บให้ตรงจังหวะ · มีโอกาสไม่พบของ')+
  '<div class="work28-card"><p id="work28-status" role="status">'+(pendingWork?'มีกิจกรรมค้างอยู่ · กดเล่นต่อ':'พร้อม'+workTitle(z))+'</p><div id="work28-gauge" class="w28-gauge" hidden><i id="work28-goal" class="w28-target"></i><i id="work28-needle" class="w28-needle"></i></div><p id="work28-score"></p><button id="work28-start" '+(busy||!ready?'disabled':'')+'>'+ (pendingWork?'▶ เล่นต่อ':fishSpot(z)?'🎣 หย่อนเบ็ด':z==='mine'?'⛏️ เริ่มขุด':'🔎 เริ่มค้นหา')+'</button> <button id="work28-hit" hidden>'+ (z==='mine'?'⛏️ ตีแร่':fishSpot(z)?'🎣 ดึงเบ็ด':'✨ เก็บของ')+'</button> <button id="work28-cancel" '+(!pendingWork?'hidden':'')+'>ยกเลิก</button>'+(ready?'':'<small data-ready="'+cd+'"></small>')+'</div><p class="lead">'+(M.pools[z==='fish'?'pond':z]||[]).map(function(k){var d=M.data[k];return fishSpot(z)?'':d.icon+' '+d.name}).filter(Boolean).join(' · ')+'</p>'+(p.explore?'<p>การสำรวจรุ่นเก่ายังค้างอยู่</p>'+btn('รับของเดิม',{type:'exploreClaim'},busy||p.explore.ready>now(),p.explore.ready>now()?'data-unlock="'+p.explore.ready+'"':''):'')}
@@ -102,6 +102,19 @@ var misaOut={classic:'misa.webp',pajamas:'v8/outfit-pajamas.webp',bath:'bath-sho
 function img(p,o){if(p==='misa')return misaOut[o]||misaOut.classic;if(o==='classic')return 'party/'+p+'/idle.webp';if(o==='bath')return 'party/'+p+'/shower.webp';return 'family/'+p+'-'+o+'.webp'}
 function esc(x){return String(x==null?'':x).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function validEndpoint(s){try{var u=new URL(s);return u.protocol==='https:'&&u.hostname==='script.google.com'&&/^\/macros\/s\/[a-zA-Z0-9_-]+\/exec$/.test(u.pathname)&&!u.search&&!u.hash&&!u.username&&!u.password}catch(e){return false}}
+/* Party invite helpers. Credentials only in the URL fragment; never in query parameters. */
+function inviteLink321(base,endpoint,token,who){
+ if(!validEndpoint(endpoint)||!/^[a-f0-9]{64}$/.test(token)||!E.people.includes(who))throw Error('รหัสสมาชิกไม่ถูกต้อง');
+ var url=new URL('family.html',base);url.search='';var h=new URLSearchParams();h.set('party','1');h.set('endpoint',endpoint);h.set('member',token);h.set('who',who);url.hash=h.toString();return url.href;
+}
+function parseInvite321(hash){
+ if(typeof hash!=='string'||hash.length>1500)return null;
+ var h=new URLSearchParams(hash.replace(/^#/,''));if(h.get('party')!=='1')return null;
+ var endpoint=h.get('endpoint')||'',token=h.get('member')||'',who=h.get('who')||'';
+ if(h.getAll('party').length!==1||h.getAll('endpoint').length!==1||h.getAll('member').length!==1||h.getAll('who').length!==1||!validEndpoint(endpoint)||!/^[a-f0-9]{64}$/.test(token)||!E.people.includes(who))return null;
+ return {endpoint:endpoint,token:token,who:who};
+}
+
 function load(k){try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}}
 function save(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}
 function now(){return Date.now()+timerOffset}
@@ -113,7 +126,7 @@ function choice(label,key,active,attr){return '<button type="button" data-'+attr
 function title(s,sub){if(scenes[zone])s=scenes[zone][0]+' '+scenes[zone][1];return '<div class="sectionhead"><h2>'+esc(s)+'</h2></div>'+(sub?'<p class="lead">'+esc(sub)+'</p>':'')}
 function reqStr(req){return Object.keys(req).map(function(k){return E.items[k][0]+' '+E.items[k][1]+' '+count(k)+'/'+req[k]}).join(' · ')}
 function enough(req){return Object.keys(req).every(function(k){return count(k)>=req[k]})}
-function status(){ $('weather29').innerHTML=climate29View(); $('mode-chip').textContent=cfg?(onlineReady?'🔐 ครอบครัวออนไลน์ · ':'⚠️ รอซิงก์ · ')+E.names[actor]:'🏠 ทดลองบนเครื่องนี้';$('coin-chip').textContent='◈ '+state.coins+' คลังร่วม';$('revision').textContent='งานร่วม '+state.revision+' ครั้ง';$('leave').hidden=!cfg;$('refresh').hidden=!cfg; $('refresh').disabled=busy; $('join').disabled=busy;$('create').disabled=busy;$('rotate').disabled=busy}
+function status(){ $('weather29').innerHTML=climate29View(); $('mode-chip').textContent=cfg?(onlineReady?'🔐 ครอบครัวออนไลน์ · ':'⚠️ รอซิงก์ · ')+E.names[actor]:'🏠 ทดลองบนเครื่องนี้';$('coin-chip').textContent='◈ '+state.coins+' คลังร่วม';$('revision').textContent='งานร่วม '+state.revision+' ครั้ง';$('leave').hidden=!cfg;$('refresh').hidden=!cfg; $('refresh').disabled=busy; $('join').disabled=busy;$('create').disabled=busy;$('rotate').disabled=busy;$('invite-self').hidden=!cfg||!onlineReady;$('invite-self').disabled=busy||!!pending;$('invite-from-key').disabled=busy||!!pending;$('invite-import').disabled=busy||!!pending}
 function stageImage(x){if(zone==='home')return x==='kaito'?'v281/kaito-lounge.webp':'v28/'+x+'-lounge.webp';if(zone==='dining')return 'v28/'+x+'-dine.webp';if(zone==='kitchen')return 'v28/'+x+'-cook.webp';if(zone==='library')return x==='misa'?'v28/misa-lounge.webp':'party/'+x+'/read.webp';if(zone==='mine')return 'v28/'+x+'-mine.webp';if(E.exploreZones[zone])return 'v28/'+x+'-'+(pose28==='gather'||pose28==='mine'?pose28:'search')+'.webp';if(fishSpot(zone))return 'party/'+x+'/fish.webp';if(zone!=='bath')return img(x,state.players[x].outfit);var k=['shower','soap','rinse','towel'][state.players[x].care.bath]||'shower';return x==='misa'?'bath-'+k+'.webp':'party/'+x+'/'+k+'.webp'}
 function stage(){
  $('stage').setAttribute('data-zone',zone);$('stage').setAttribute('data-weather',E.villageCalendar(now()).weather);$('stage').setAttribute('data-outdoor',['orchard','plots','animals','fish','creek','cove','moon','forest','beach','meadow','market','friends','festivals','seasons','treasure'].indexOf(zone)>=0?'yes':'no');$('stage').setAttribute('data-work',work28?work28.phase:'idle');var s=scenes[zone],p=(zone==='room'||zone==='decor')?visit:actor,room=zone==='room'||zone==='wardrobe'||zone==='decor';
@@ -197,10 +210,61 @@ function startFish(){if(busy||pending||fish||(cfg&&!onlineReady)||state.players[
 function fishFrame(){if(!fish||!fishSpot(zone))return;var t=performance.now();if(fish.phase==='wait'&&t>=fish.until){fish.phase='bite';fish.start=t;fish.goal=.18+Math.random()*.48;$('fish-track').hidden=false;$('fish-goal').style.left=100*fish.goal+'%';$('fish-goal').style.width='20%';$('fish-hit').hidden=false;$('fish-status').textContent='ปลางับแล้ว! ดึงให้ตรงจังหวะ '+(fish.hit+1)+'/3'}if(fish.phase==='bite'){fish.x=(1-Math.abs(((t-fish.start)/(1050-fish.hit*130)%2)-1));$('fish-needle').style.left=100*fish.x+'%';if(t-fish.start>6500){fish=null;content();say('ปลาไหวตัวทัน ลองใหม่!');return}}requestAnimationFrame(fishFrame)}
 function hitFish(){if(!fish||fish.phase!=='bite')return;if(fish.x<fish.goal||fish.x>fish.goal+.2){fish=null;content();say('หลุดเบ็ดแล้ว! ลองใหม่');return}fish.hit++;if(fish.hit===3){fish=null;send({type:'fish',zone:zone});return}fish.goal=.15+Math.random()*.55;$('fish-goal').style.left=100*fish.goal+'%';fish.start=performance.now();$('fish-status').textContent='สำเร็จ! อีก '+(3-fish.hit)+' จังหวะ'}
 local=load(localKey);if(!E.valid(local))local=E.fresh(Date.now());local=E.upgrade(local,Date.now());state=local;var stored=load(configKey);if(stored&&validEndpoint(stored.endpoint)&&/^[a-f0-9]{64}$/.test(stored.token)){cfg=stored;if(E.people.includes(stored.actor))actor=stored.actor;$('endpoint').value=cfg.endpoint;var cache=load('misa-family-online-v27');if(cache&&E.valid(cache.state)&&cache.actor===actor&&cache.endpoint===cfg.endpoint)state=E.upgrade(cache.state,Date.now());else state=E.fresh(Date.now());say('กำลังเชื่อมต่อครอบครัว...')}
-$('connect-toggle').onclick=function(){$('connect-panel').hidden=!$('connect-panel').hidden;if($('connect-panel').hidden)$('invites').textContent=''};$('refresh').onclick=function(){refresh(false)};
-$('join').onclick=async function(){var endpoint=$('endpoint').value.trim(),token=$('member-key').value.trim().toLowerCase();if(!validEndpoint(endpoint)||!/^[a-f0-9]{64}$/.test(token)){say('ตรวจลิงก์ /exec และรหัสสมาชิก 64 ตัว');return}if(busy||pending||fish||work28)return;busy=true;status();try{var r=await api('get',token,endpoint);if(r.status!==200||!applyResponse(r))throw Error(r.data.error||'เชื่อมต่อไม่ได้');cfg={endpoint:endpoint,token:token,actor:actor};save(configKey,cfg);cacheOnline();$('member-key').value='';$('connect-panel').hidden=true;zone='home';district='house';visit=actor;say('เข้าหมู่บ้านของครอบครัวแล้ว')}catch(e){say(e.message)}finally{busy=false;render()}};
-$('leave').onclick=function(){if(busy||pending){say('ส่งคำสั่งค้างให้เสร็จก่อน');return}cfg=null;onlineReady=false;try{localStorage.removeItem(configKey);localStorage.removeItem('misa-family-online-v27')}catch(e){}state=local;actor='misa';zone='home';district='house';visit=actor;timerOffset=0;say('กลับมาโหมดทดลองแล้ว');render()};
-async function admin(op){var endpoint=$('endpoint').value.trim(),token=$('owner-key').value.trim().toLowerCase();if(!validEndpoint(endpoint)||!/^[a-f0-9]{64}$/.test(token)){say('ตรวจลิงก์ Apps Script และรหัสเจ้าของ');return}if(busy||pending||fish||work28)return;busy=true;status();try{var r=await api(op,token,endpoint,{actor:$('rotate-actor').value});if(r.status!==200)throw Error(r.data.error||'ทำรายการไม่ได้');var inv=r.data.invites||{};if(r.data.invite&&E.people.includes(r.data.actor))inv[r.data.actor]=r.data.invite;$('invites').innerHTML='<p>ส่งรหัสนี้เฉพาะเจ้าของตัวละคร (แสดงครั้งเดียว)</p>'+Object.keys(inv).filter(function(p){return E.people.includes(p)}).map(function(p){return '<strong>'+E.names[p]+'</strong><pre>'+esc(inv[p])+'</pre>'}).join('');$('owner-key').value='';say('สร้างรหัสสมาชิกแล้ว')}catch(e){say(e.message)}finally{busy=false;status()}}
+var incoming321=null;
+function clearInvitePanel321(){
+ incoming321=null;$('invite-incoming').hidden=true;$('member-key').value='';$('owner-key').value='';$('invites').textContent='';$('invite-ready').textContent='';$('invite-paste').value='';
+ if(cfg)$('endpoint').value=cfg.endpoint;
+}
+function inviteRow321(parent,endpoint,token,who,copyNow){
+ var link=inviteLink321(location.href,endpoint,token,who);
+ var row=document.createElement('div');row.className='panel';
+ var name=document.createElement('strong');name.textContent=E.names[who];row.appendChild(name);
+ var actions=document.createElement('div');actions.className='actions';row.appendChild(actions);
+ var copy=document.createElement('button');copy.type='button';copy.textContent='🔗 คัดลอกลิงก์เชิญ '+E.names[who];actions.appendChild(copy);
+ var field=document.createElement('input');field.type='text';field.readOnly=true;field.autocomplete='off';field.setAttribute('aria-label','ลิงก์เชิญ '+E.names[who]);field.hidden=true;row.appendChild(field);
+ function fallback(){field.hidden=false;field.value=link;field.focus();field.select();say('เลือกคัดลอกลิงก์นี้ แล้วส่งแบบส่วนตัว')}
+ copy.onclick=function(){if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(link).then(function(){say('คัดลอกลิงก์ '+E.names[who]+' แล้ว · ส่งเฉพาะเจ้าของตัวละคร')},fallback)}else fallback()};
+ var show=document.createElement('button');show.type='button';show.textContent='แสดงลิงก์';show.onclick=fallback;actions.appendChild(show);parent.appendChild(row);
+ if(copyNow)copy.onclick();
+}
+function showIncoming321(info){
+ $('connect-panel').hidden=false;
+ if(!info){say('ลิงก์เชิญไม่ถูกต้อง กรุณาขอใหม่');return false}
+ incoming321=info;$('endpoint').value=info.endpoint;$('member-key').value=info.token;
+ $('invite-incoming').hidden=false;$('invite-incoming-text').textContent='💌 คำเชิญเล่นเป็น '+E.names[info.who]+(cfg?' · หากกดเข้าหมู่บ้านจะเปลี่ยนการเชื่อมต่อในเครื่องนี้':'');
+ say('ได้รับคำเชิญแล้ว · กดเข้าหมู่บ้านเพื่อยืนยัน');return true;
+}
+function parsePastedInvite321(raw,base){
+ try{var u=new URL(raw.trim()),here=new URL('family.html',base);
+ if(u.origin!==here.origin||u.pathname!==here.pathname||u.search||u.username||u.password)return null;
+ return parseInvite321(u.hash)}catch(e){return null}
+}
+function incomingLink321(){
+ if(!/^#party(?:=|&|$)/.test(location.hash))return false;
+ var info=parseInvite321(location.hash);
+ try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}
+ showIncoming321(info);return true;
+}
+$('invite-import').onclick=function(){
+ if(busy||pending||fish||work28||workLaunching)return;
+ var info=parsePastedInvite321($('invite-paste').value,location.href);
+ $('invite-paste').value='';if(showIncoming321(info))$('join').focus();
+};
+$('connect-toggle').onclick=function(){$('connect-panel').hidden=!$('connect-panel').hidden;if($('connect-panel').hidden)clearInvitePanel321()};$('refresh').onclick=function(){refresh(false)};
+$('invite-cancel').onclick=function(){clearInvitePanel321();say('ยกเลิกคำเชิญแล้ว · การเชื่อมต่อเดิมไม่เปลี่ยน')};
+$('invite-self').onclick=function(){if(!cfg||!onlineReady||busy||pending)return;$('invite-ready').textContent='';inviteRow321($('invite-ready'),cfg.endpoint,cfg.token,actor,true)};
+$('invite-from-key').onclick=async function(){
+ var endpoint=$('endpoint').value.trim(),token=$('member-key').value.trim().toLowerCase();
+ if(!validEndpoint(endpoint)||!/^[a-f0-9]{64}$/.test(token)){say('ใส่ลิงก์ /exec และรหัสสมาชิกก่อน');return}
+ if(busy||pending||fish||work28||workLaunching)return;
+ busy=true;status();$('invite-ready').textContent='';try{
+  var r=await api('get',token,endpoint);if(r.status!==200||!r.data.state||!E.valid(r.data.state)||!E.people.includes(r.data.actor))throw Error(r.data.error||'ไม่ใช่รหัสสมาชิกที่ใช้ได้');
+  inviteRow321($('invite-ready'),endpoint,token,r.data.actor,false);$('member-key').value='';incoming321=null;$('invite-incoming').hidden=true;say('ตรวจรหัสสมาชิกแล้ว · กดคัดลอกลิงก์ด้านบน');
+ }catch(e){say(e.message)}finally{busy=false;status()}
+};
+$('join').onclick=async function(){var endpoint=$('endpoint').value.trim(),token=$('member-key').value.trim().toLowerCase();if(!validEndpoint(endpoint)||!/^[a-f0-9]{64}$/.test(token)){say('ตรวจลิงก์ /exec และรหัสสมาชิก 64 ตัว');return}if(busy||pending||fish||work28||workLaunching)return;busy=true;status();try{var r=await api('get',token,endpoint);if(incoming321&&(endpoint!==incoming321.endpoint||token!==incoming321.token||r.data.actor!==incoming321.who))throw Error('คำเชิญกับตัวละครไม่ตรงกัน · ขอลิงก์ใหม่หรือกดยกเลิก');if(r.status!==200||!applyResponse(r))throw Error(r.data.error||'เชื่อมต่อไม่ได้');cfg={endpoint:endpoint,token:token,actor:actor};var saved=save(configKey,cfg);cacheOnline();clearInvitePanel321();$('connect-panel').hidden=true;zone='home';district='house';visit=actor;showMap=false;say(saved?'เข้าหมู่บ้านของครอบครัวแล้ว · เครื่องนี้จำการเชื่อมต่อ':'เข้าหมู่บ้านแล้ว · เครื่องนี้ไม่อนุญาตให้จำรหัส')}catch(e){say(e.message)}finally{busy=false;render()}};
+$('leave').onclick=function(){if(busy||pending){say('ส่งคำสั่งค้างให้เสร็จก่อน');return}cfg=null;onlineReady=false;try{localStorage.removeItem(configKey);localStorage.removeItem('misa-family-online-v27')}catch(e){}clearInvitePanel321();$('endpoint').value='';state=local;actor='misa';zone='home';district='house';visit=actor;timerOffset=0;say('กลับมาโหมดทดลองแล้ว');render()};
+async function admin(op){var endpoint=$('endpoint').value.trim(),token=$('owner-key').value.trim().toLowerCase();if(!validEndpoint(endpoint)||!/^[a-f0-9]{64}$/.test(token)){say('ตรวจลิงก์ Apps Script และรหัสเจ้าของ');return}if(busy||pending||fish||work28)return;busy=true;status();try{var r=await api(op,token,endpoint,{actor:$('rotate-actor').value});if(r.status!==200)throw Error(r.data.error||'ทำรายการไม่ได้');var inv=r.data.invites||{};if(r.data.invite&&E.people.includes(r.data.actor))inv[r.data.actor]=r.data.invite;$('invites').textContent='';var note=document.createElement('p');note.textContent='คัดลอกลิงก์ให้เจ้าของตัวละครเท่านั้น · ลิงก์เดิมจะใช้ไม่ได้เมื่อเปลี่ยนรหัส';$('invites').appendChild(note);Object.keys(inv).filter(function(p){return E.people.includes(p)&&/^[a-f0-9]{64}$/.test(inv[p])}).forEach(function(p){inviteRow321($('invites'),endpoint,inv[p],p,false);var pre=document.createElement('pre');pre.textContent=inv[p];$('invites').appendChild(pre)});$('owner-key').value='';say('สร้างรหัสสมาชิกและลิงก์เชิญแล้ว')}catch(e){say(e.message)}finally{busy=false;status()}}
 $('create').onclick=function(){admin('create')};$('rotate').onclick=function(){admin('rotate')};
 document.addEventListener('change',function(e){if(e.target.dataset.seed)selectedCrop[e.target.dataset.seed]=e.target.value});
 document.addEventListener('click',function(e){var b=e.target.closest('button');if(!b||b.disabled)return;var d=b.dataset;
@@ -216,5 +280,5 @@ document.addEventListener('click',function(e){var b=e.target.closest('button');i
 document.addEventListener('visibilitychange',function(){if(document.hidden){fish=null;workCancel(false);if(fishSpot(zone))content()}else{tick();refresh(true)}});
 setInterval(function(){if(!document.hidden){tick();if(Date.now()%30000<1000){$('weather29').innerHTML=climate29View();if(isLiving29()&&!busy&&!pending&&!work28)content()}if(zone==='home'&&!showMap&&Date.now()%9000<1000){var talk=talks28[Math.floor(Math.random()*talks28.length)];$('scene-line').textContent=E.names[talk[0]]+' : '+talk[1];var e=document.querySelector('[data-person="'+talk[0]+'"]');if(e){e.classList.add('acted-'+talk[0]);setTimeout(function(){e.classList.remove('acted-'+talk[0])},850)}}}},1000);
 setInterval(function(){if(cfg&&!document.hidden&&!busy&&!pending&&!fish)refresh(true)},30000);
-var urlParams32=new URLSearchParams(location.search);var entrance=urlParams32.get('zone');if(entrance==='map'){district='all';showMap=true;}else if(entrance&&Object.prototype.hasOwnProperty.call(scenes,entrance)){zone=entrance;district=districtFor(zone);visit=actor}render();if(urlParams32.get('connect')==='1'&&!cfg)$('connect-panel').hidden=false;if(cfg)refresh(false);
+var urlParams32=new URLSearchParams(location.search);var entrance=urlParams32.get('zone');if(entrance==='map'){district='all';showMap=true;}else if(entrance&&Object.prototype.hasOwnProperty.call(scenes,entrance)){zone=entrance;district=districtFor(zone);visit=actor}render();if(urlParams32.get('connect')==='1'&&!cfg)$('connect-panel').hidden=false;var inviteOpened321=incomingLink321();if(cfg&&!inviteOpened321)refresh(false);
 })();
