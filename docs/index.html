@@ -1,0 +1,452 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#241720">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="description" content="My Little World เลขาส่วนตัว Super Chibi และเกมแสนอบอุ่น">
+<title>My Little World</title>
+<meta name="apple-mobile-web-app-title" content="มิสะ">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon.png">
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="style.css?v=32gs1">
+</head>
+<body>
+<div id="app">
+<header class="top">
+  <button id="game-back" class="game-back" type="button" aria-label="Back / ย้อนกลับ" hidden>‹ Back</button>
+  <div class="brand"><span class="crest">✦</span><div><strong>My Little World</strong><small>Moonlight Village · V32</small></div></div>
+  <button class="coin" id="coins" aria-label="เหรียญ">◈ <span id="coin-count">250</span></button>
+  <button class="icon-button" id="settings-btn" aria-label="ตั้งค่า">⚙</button>
+</header><button id="cloud-alert" class="cloud-alert" hidden>☁ มีข้อมูลคลาวด์ให้ตรวจสอบ</button>
+<section id="install-guide" class="panel misa-install-guide" hidden aria-labelledby="install-guide-title">
+  <div class="misa-install-heading"><img src="apple-touch-icon.png" alt="" width="54" height="54" loading="lazy"><div><h2 id="install-guide-title">📲 Install My Little World</h2><p id="install-guide-status" role="status">เลือกวิธีติดตั้งสำหรับเครื่องของเธอ</p></div><button type="button" class="icon-button" id="install-close" aria-label="ปิดวิธีติดตั้ง">×</button></div>
+  <div id="install-apple" hidden>
+    <p class="muted">บน iPod และ iPad ให้เปิดใน Safari แล้วทำตามขั้นตอนนี้</p>
+    <ol class="misa-install-steps"><li><span>1</span><div><b>แตะปุ่มแชร์</b><small>ไอคอนสี่เหลี่ยมลูกศรขึ้นใน Safari</small></div><span class="misa-install-glyph" aria-hidden="true">⇧</span></li><li><span>2</span><div><b>เพิ่มไปยังหน้าจอโฮม</b><small>Add to Home Screen · เลื่อนเมนูแชร์ลงหากยังไม่เห็น</small></div><span class="misa-install-glyph" aria-hidden="true">⊞</span></li><li><span>3</span><div><b>แตะ เพิ่ม (Add)</b><small>ตั้งชื่อ “มิสะ” ได้ตามใจ ถ้ามี Open as Web App ให้เปิดไว้</small></div><img src="apple-touch-icon.png" alt="ไอคอนมิสะ" width="34" height="34" loading="lazy"></li></ol>
+    <p class="muted" id="install-safari-tip" hidden>หากเปิดผ่านแอปหรือเบราว์เซอร์อื่นบน iOS ให้คัดลอกลิงก์ด้านล่างแล้วเปิดใน Safari ก่อนนะคะ</p>
+  </div>
+  <div id="install-android" hidden><p>เปิดเมนู ⋮ ของเบราว์เซอร์ แล้วเลือก <b>ติดตั้งแอป</b> หรือ <b>เพิ่มไปยังหน้าจอหลัก</b> (ชื่อเมนูอาจต่างกันตามเบราว์เซอร์)</p></div>
+  <div id="install-desktop" hidden><p>บนคอมพิวเตอร์ ให้มองหาไอคอนติดตั้งตรงแถบที่อยู่ หรือเลือกติดตั้งแอปในเมนูเบราว์เซอร์</p></div>
+  <div id="install-unavailable" hidden><p>ตอนนี้เปิดจากไฟล์หรือการเชื่อมต่อที่ไม่รองรับการติดตั้ง ต้องเผยแพร่บน HTTPS (เช่น GitHub Pages) และเปิดลิงก์เว็บจริงก่อน</p></div>
+  <div id="install-done" hidden><p>เกมเปิดในโหมดแอป หรือเบราว์เซอร์แจ้งว่าติดตั้งสำเร็จแล้ว 🎉</p></div>
+  <button type="button" id="install-native" class="primary wide" hidden>Install Now</button>
+  <div class="input-row"><input id="install-url" aria-label="ลิงก์สำหรับติดตั้ง" readonly type="url"><button type="button" id="install-copy" class="secondary">คัดลอกลิงก์</button></div>
+  <button type="button" id="install-check-offline" class="secondary wide">ตรวจความพร้อมเล่นออฟไลน์</button><p id="install-offline-status" class="muted" role="status">โหลดครั้งแรกผ่านอินเทอร์เน็ตให้ครบ ก่อนลองเปิดแบบออฟไลน์</p>
+  <p class="muted">ติดตั้งฟรี ไม่ต้องใช้ App Store · โหมด AI/ซิงก์ยังต้องใช้อินเทอร์เน็ต · หากย้ายเครื่อง ให้สำรองเซฟหรือซิงก์ก่อน</p>
+</section>
+<main id="main">
+  <a id="family-return" class="family-return" href="family.html" hidden>🏰 Back to Family Room</a><section id="home" class="screen active">
+    
+    <button class="misa-install-banner" id="install-home" type="button" aria-controls="install-guide" aria-expanded="false">
+      <img src="apple-touch-icon.png" alt="" width="40" height="40" loading="lazy"><span><b>Install My Little World</b><small>เปิดเล่นเหมือนแอป · ไม่ต้องเข้าเว็บใหม่</small></span><span class="misa-install-arrow" aria-hidden="true">＋</span>
+    </button>
+    <div class="room-nav" aria-label="เปลี่ยนห้อง"><button class="room-active" data-room="bedroom"><span>🌙</span>Bedroom</button><button data-room="kitchen"><span>🍳</span>Kitchen</button><button data-room="living"><span>🛋️</span>Living Room</button><button data-room="bathroom"><span>🫧</span>Bathroom</button><button data-room="library"><span>📚</span>Library</button><button data-room="greenroom"><span>🌷</span>Greenhouse</button></div>
+    <div class="stage" id="stage" data-room="bedroom">
+      <div class="stage-shade"></div><div class="w25-finish-overlay" aria-hidden="true"><i class="w25-wall"></i><i class="w25-floor"></i><i class="w25-window"></i><i class="w25-curtain"></i></div><div id="home-decor-layer" class="decor-layer"></div>
+      <div class="stage-top"><div class="clock"><span id="clock">00:00</span><small id="today">วันนี้</small></div><button id="lamp" class="round-btn" aria-label="เปิดปิดไฟในห้อง">☾</button></div>
+      <div class="misa-wrap" id="misa-wrap"><div id="spell-ring"></div><button id="misa-touch" aria-label="ลูบหัวมิสะ"><img id="misa" src="misa.webp" alt="มิสะ Chibi ผมดำ ตาแดง"></button><div id="accessory"></div><div class="float" id="float"></div><span id="food-flight" aria-hidden="true"></span><div id="sleep-stars" aria-hidden="true"><i>z</i><i>z</i><i>Z</i></div><div id="bath-bubbles" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div><div id="shower-water" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div><div id="dry-sparkles" aria-hidden="true">✧ <i>✦</i> ✧</div></div><div id="activity-state" role="status" hidden></div>
+      <button id="home-pet" class="home-pet" hidden aria-label="ดูแลสัตว์เลี้ยงในห้อง"><img id="home-pet-img" src="pet-cat.webp" alt="สัตว์เลี้ยง" loading="lazy"><span id="home-pet-name"></span><i id="w25-active-wear"></i></button><div id="w25-room-pets" aria-label="สัตว์เลี้ยงที่เดินเล่น"></div><div class="dialogue"><div class="dialogue-head"><span>MISA <i>♡</i></span><button id="say-again" aria-label="ฟังมิสะพูด">◖))</button></div><div id="message">มิสะมารอแล้วนะคะ! วันนี้จะให้ช่วยอะไรดี?</div></div>
+    </div>
+    <section class="panel room-special" id="flower-room-panel" hidden>
+      <div class="panel-heading"><h2>🌷 Greenhouse</h2><span id="flower-count" class="tag">0/6 แปลง</span></div>
+      <p class="muted">ปลูกดอกไม้ตลอดปี · รดน้ำ · ใส่ปุ๋ย · เก็บเข้าคลัง</p>
+      <label for="flower-seed">เลือกเมล็ดดอกไม้</label><select id="flower-seed"></select>
+      <div class="flower-grid" id="flower-beds"></div><p class="muted" id="flower-fertilizer"></p>
+      <h3>🌸 ผสมพันธุ์ดอกไม้</h3><div id="flower-hybrids" class="v11-list"></div>
+      <button class="secondary wide" data-feature="market">🧺 คลังและขายดอกไม้</button>
+    </section>
+    <section class="panel room-special" id="library-room-panel" hidden>
+      <div class="panel-heading"><h2>📚 Library</h2></div>
+      <div class="library-reading"><img src="v28/misa-lounge.webp" alt="มิสะนั่งอ่านหนังสือ" loading="lazy"><div><b>อ่านหนังสือด้วยกัน</b><p id="library-read-status" role="status"></p><button id="library-read-btn" class="primary">📖 อ่านหนังสือ</button></div></div>
+      <button data-feature="journal" class="secondary wide">📖 เปิดสารานุกรมและสมุดทักษะ</button>
+    </section>
+    <div class="home-pet-panel" id="home-pet-panel" hidden><div class="food-heading"><div><b id="home-pet-title">เพื่อนตัวน้อย</b><small id="home-pet-status">ความสนิท</small></div><button id="home-pet-close" aria-label="ปิดการดูแลสัตว์เลี้ยง">×</button></div><div id="home-pet-meters" class="pet-meters"></div><div class="pet-actions"><button data-home-pet="feed" class="secondary">🍖 ป้อนข้าว 3◈</button><button data-home-pet="drink" class="secondary">💧 ป้อนน้ำ</button><button data-home-pet="play" class="secondary">♡ เล่นด้วย</button><button data-home-pet="clean" class="secondary">🫧 แปรงขน</button></div></div><div id="food-menu" class="food-menu" hidden><div class="food-heading"><div><b>มื้ออร่อยของมิสะ</b><small>แตะอาหารที่อยากป้อนให้น้อง</small></div><button type="button" id="food-close" aria-label="ปิดเมนูอาหาร">×</button></div><div id="meal-tabs" class="meal-tabs" role="group" aria-label="ประเภทอาหาร"></div><div id="food-options" class="food-options"></div></div><div id="bath-menu" class="bath-menu" hidden><div class="food-heading"><div><b>อาบน้ำให้มิสะ</b><small id="bath-instruction">เริ่มจากเปิดฝักบัวนะคะ</small></div><button type="button" id="bath-close" aria-label="ออกจากห้องอาบน้ำ">×</button></div><div class="bath-meter"><i id="bath-fill"></i></div><div class="bath-controls"><button data-bath="0"><span>🚿</span>เปิดฝักบัว</button><button data-bath="1"><span>🧼</span>ฟอกสบู่</button><button data-bath="2"><span>💧</span>ล้างน้ำ</button><button data-bath="3"><span>🧺</span>เช็ดตัว</button></div><p id="bath-help" class="bath-help">ทำทีละขั้นตามลำดับเพื่อให้น้องสะอาด</p></div><div class="bond"><span>♡ <b id="level">Lv. 1</b> ความสนิท</span><div class="bond-bar"><i id="bond-fill"></i></div><span id="bond-value">0/100</span></div>
+    <div class="w25-life-strip"><div><b id="w25-life-mood">อารมณ์ดี</b><small id="w25-life-action">มิสะรอใช้เวลาด้วยกัน</small></div><span id="w25-fav"></span></div><div id="w25-return" class="w25-return" hidden><span id="w25-return-text"></span><button id="w25-return-close" class="secondary">♡</button></div><div class="meters">
+      <div class="meter"><span>🍰 อิ่ม</span><div><i id="hunger-bar"></i></div><b id="hunger-val">80</b></div>
+      <div class="meter"><span>♡ สุข</span><div><i id="happy-bar"></i></div><b id="happy-val">80</b></div>
+      <div class="meter"><span>☾ พลัง</span><div><i id="energy-bar"></i></div><b id="energy-val">80</b></div>
+      <div class="meter"><span>♧ สะอาด</span><div><i id="clean-bar"></i></div><b id="clean-val">80</b></div>
+    </div>
+    <div class="care-actions">
+      <button data-care="feed"><span>🍰</span>Feed</button>
+      <button data-care="bath"><span>🫧</span>Bath</button>
+      <button data-care="sleep"><span>🌙</span><span class="care-label" id="sleep-label">Sleep</span></button>
+      <button data-care="play"><span>♥</span>Play</button>
+    </div>
+    <div class="w25-home-buttons"><button class="secondary" id="w25-music">♫ Music</button><button class="secondary" id="w25-photo">📷 Photo</button><button id="w25-studio-open" class="primary">📚 PlayRoom</button><a href="family.html" class="party-home-link">🛋️ Family Room</a><a href="party.html" class="party-home-link">👥 Party Room</a></div>
+ <details class="panel"><summary>💝 สมุดความทรงจำของเรา</summary><p id="w25-together"></p><div id="w25-moments" class="w25-list"></div><button id="w25-anniversary" class="secondary wide">ของขวัญครบรอบ</button></details>
+ <div class="panel w19-quest-panel"><div class="panel-heading"><h2>📋 Daily Quests</h2><span class="tag">รายวัน / สัปดาห์</span></div><div id="w19-quests" class="w19-list"></div></div><div class="home-life-tools"><button data-feature="cooking">🍳 Kitchen</button><button data-feature="cafe">☕ Café</button><button data-feature="decor">🪞 Decoration</button><button data-feature="wardrobe">🎀 Wardrobe</button><button data-feature="oracle">🃏 Tarot Room</button></div><div class="routine-card"><div><b id="routine-now">กิจวัตรของมิสะ</b><small id="routine-next"></small></div><button class="secondary compact" id="routine-watch">ดูตอนนี้</button><label class="routine-toggle"><input type="checkbox" id="routine-toggle" checked>อัตโนมัติ</label></div><div class="panel activity-panel"><div class="panel-heading"><h2>🎈 กิจกรรมกับมิสะ</h2><span id="activity-total" class="tag">ประจำวัน</span></div><p id="activity-caption">เลือกกิจกรรมที่อยากทำด้วยกัน</p><div class="misa-invitation"><img src="play-wave.webp" alt="มิสะโบกมือ" loading="lazy"><div><b id="life-mood">มิสะพร้อมเล่นค่ะ</b><p id="invite-text">วันนี้มาทำอะไรด้วยกันดีคะ?</p><button class="secondary" id="invite-go">ทำกิจกรรมที่มิสะชวน</button></div></div><div id="activity-options" class="activity-options"></div><div id="activity-progress" hidden><div id="activity-visual" class="activity-visual"><img id="activity-art" src="play-read.webp" alt="มิสะกำลังทำกิจกรรม" loading="lazy"><span id="activity-effect">✦</span></div><b id="activity-title"></b><div class="activity-track"><i id="activity-fill"></i></div><p id="activity-time"></p><button id="activity-claim" class="primary wide" disabled>รับรางวัล</button><button id="activity-cancel" class="secondary wide">ยกเลิกกิจกรรม</button></div></div><div class="panel" id="memory-panel"><div class="panel-heading"><h2>📸 อัลบั้มความทรงจำ</h2><span class="tag" id="album-count">0/24</span></div><p class="muted">บันทึกภาพจำลองจากชุดและห้องปัจจุบันของมิสะพร้อมข้อความ</p><label>ข้อความสั้น ๆ<input id="album-caption" maxlength="80" placeholder="วันนี้มีเรื่องดี ๆ อะไร"></label><button id="album-add" class="primary wide">📷 เก็บความทรงจำ</button><div id="album-gallery" class="album-gallery"></div></div><div class="panel" id="festival-panel"><div class="panel-heading"><h2>🎂 วันพิเศษของเรา</h2><span id="festival-tag" class="tag">ปฏิทิน</span></div><p id="festival-text">เลือกวันเกิดไว้ในตั้งค่าได้ค่ะ</p><button id="festival-claim" class="primary wide" disabled>รับของขวัญ</button><div id="festival-calendar" class="muted"></div></div><button class="assistant-preview" id="secretary-link"><img class="preview-misa" src="secretary/s01.webp" alt="" loading="lazy"><span><b>เลขามิสะ</b><small id="home-task">วันนี้ยังไม่มีงานที่ต้องทำ</small></span><span class="preview-end">เปิดสมุด</span></button>
+  </section>
+  <section id="assistant" class="screen">
+    <div class="secretary-header">
+      <div class="secretary-top"><div><h1>📝 Secretary Misa</h1><p>เลขาส่วนตัวของที่รัก</p></div><span class="secretary-mode" id="secretary-mode">ทำงานในเครื่อง</span></div>
+      <div class="secretary-stage">
+        <button id="secretary-face-btn" class="secretary-face-btn" aria-label="แตะมิสะเพื่อเปลี่ยนสีหน้า"><img id="secretary-face" src="v31/secretary-folder.webp" alt="มิสะต้นฉบับ" loading="lazy"></button>
+        <div class="secretary-welcome"><span id="secretary-mood">พร้อมช่วยงาน ♡</span><b id="secretary-quote">ค่ะที่รัก!</b><small id="secretary-agenda">วันนี้ยังไม่มีงานค้าง</small></div>
+      </div>
+      <div class="secretary-extra30"><button id="standby-open" class="primary">🌙 Standby · เต็มจอ</button><button id="secretary-weather-open" class="secondary">🌦️ Weather</button></div><label class="standby-default30"><input type="checkbox" id="standby-default"> เปิดหน้าเลขาเต็มจอเป็นค่าเริ่มต้นบนเครื่องนี้</label><div class="secretary-shortcuts"><button data-jump="secretary-tasks">✓ Tasks <b id="secretary-task-badge">0</b></button><button data-jump="secretary-reminders">◴ Reminders <b id="secretary-reminder-badge">0</b></button><button data-jump="secretary-timer">⌛ Focus Timer</button><button data-jump="secretary-notes">✎ Notes</button></div>
+    </div>
+    <button data-jump="secretary-life" class="secondary wide" style="margin:0 0 10px">🎁 เป้าหมายและของขวัญจากชีวิตจริง</button><div id="weather30-panel" class="panel" hidden><div class="panel-heading"><h2>🌦️ สภาพอากาศจริง</h2><button id="weather30-close" class="secondary">ปิด</button></div><p class="muted">เลือกพื้นที่เพื่อขอพยากรณ์จาก Open-Meteo · ไม่ใช้ตำแหน่ง GPS</p><label>พื้นที่<select id="weather30-city"><option value="bangkok">กรุงเทพฯ</option><option value="chiangmai">เชียงใหม่</option><option value="phuket">ภูเก็ต</option><option value="chieburi">ชลบุรี</option><option value="khonkaen">ขอนแก่น</option></select></label><div class="input-row"><button id="weather30-enable" class="primary">เปิดพยากรณ์</button><button id="weather30-disable" class="secondary">ปิดพยากรณ์</button></div><p id="weather30-message" role="status">ยังไม่ได้เปิดสภาพอากาศ</p><small>พยากรณ์รายชั่วโมงอาจเปลี่ยนแปลงได้ · Open-Meteo.com</small></div><div class="panel chat-panel">
+      <div class="panel-heading"><h2>💬 คุยกับมิสะ</h2><button class="small-button secretary-clear" id="clear-chat">ล้างแชท</button></div>
+      <div class="chat-modes" role="group" aria-label="โหมดสนทนา"><button type="button" id="mode-local" class="selected" aria-pressed="true">✎ เลขาในเครื่อง</button><button type="button" id="mode-ai" aria-pressed="false">✦ คุย AI</button></div>
+      <p id="ai-status" class="ai-status" hidden></p>
+      <div class="chatlog" id="chat-log" aria-live="polite"></div>
+      <form id="chat-form" class="input-row"><input id="chat-input" placeholder="มิสะ วันนี้ต้องทำอะไรบ้าง" aria-label="ข้อความถึงมิสะ" required maxlength="500"><button class="small-button" id="mic" type="button" aria-label="พูดคำสั่ง">🎙</button><button class="primary" type="submit" id="chat-send">ส่ง</button></form>
+      <div id="misa-ai-controls" hidden class="misa-ai-controls">
+      <p id="misa-mic-status" class="muted">กดไมค์เพื่อบันทึกไม่เกิน 12 วินาที</p><div class="input-row"><button type="button" class="secondary flex" id="misa-record-send" disabled>ส่งเสียงที่บันทึก</button><button type="button" class="secondary" id="misa-record-cancel" disabled>ยกเลิกเสียง</button></div>
+      <div class="misa-voice-strip" id="misa-voice-strip"><div><span id="misa-voice-state" role="status">เลือกเสียงแล้วกดฟังคำตอบ</span><span class="misa-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></div><button type="button" class="secondary" id="misa-voice-play" disabled>▶ ฟัง</button><button type="button" class="secondary" id="misa-voice-stop" disabled>■</button></div><audio id="misa-audio" preload="none"></audio>
+      <div id="misa-task-box" class="misa-task-draft" hidden><b>ร่างงานที่มิสะเสนอ</b><p id="misa-task-title"></p><div class="input-row"><button type="button" id="misa-task-ok" class="primary flex">ตรวจและเพิ่มงาน</button><button type="button" id="misa-task-no" class="secondary">ไม่เพิ่ม</button></div></div>
+      <p id="misa-ai-budget" class="muted"></p>
+      </div>
+      <div class="chips secretary-chips"><button data-command="มิสะ">เรียกมิสะ</button><button data-command="วันนี้ต้องทำอะไรบ้าง">งานวันนี้</button><button data-command="พรุ่งนี้มีอะไรบ้าง">พรุ่งนี้</button><button data-command="ตั้งเวลา 25 นาที">โฟกัส</button><button data-command="มีเตือนอะไรบ้าง">รายการเตือน</button><button data-command="ทอยลูกเต๋า">🎲 ลูกเต๋า</button></div>
+      <details class="secretary-help"><summary>💬 ตัวอย่างคำสั่ง</summary><div><button data-command="4 บวก 7 เท่ากับเท่าไหร่">4 บวก 7 เท่ากับเท่าไหร่</button><button data-command="เป่ายิ้งฉุบกัน">เป่ายิ้งฉุบกัน</button><button data-command="วันนี้กินอะไรดี">วันนี้กินอะไรดี</button><button data-command="ฉันบอกอะไรไว้บ้าง">ดูโน้ตที่จำไว้</button></div><p>พิมพ์ “เพิ่มงาน ส่งรายงาน”, “ทำเสร็จแล้ว”, “จำไว้ว่า กุญแจอยู่ในลิ้นชัก” หรือ “เตือนทุกวันศุกร์ 12:00 ว่า กระทบยอด” ได้</p></details>
+    </div>
+    <div class="panel misa-mind-panel">
+      <div class="panel-heading"><h2>🌙 สมุดเติบโตของมิสะ</h2><span class="tag">☾</span></div>
+      <div class="misa-growth"><img src="secretary/s07.webp" alt="" loading="lazy"><div><h3 id="misa-growth-title">เลขาฝึกหัด</h3><p id="misa-growth-progress"></p><small id="misa-growth-next"></small></div></div><div class="misa-growth-bar"><i id="misa-growth-fill"></i></div><details class="misa-mind-details"><summary>🎁 ของขวัญเมื่อมิสะเติบโต</summary><div id="misa-growth-gifts"></div></details>
+      <details open class="misa-mind-details"><summary>🎙️ ปรับบุคลิกและเสียง</summary>
+      <label>บุคลิก<select id="misa-persona"><option value="tsun">ซึนเดเระน่ารัก</option><option value="bright">สดใสขี้เล่น</option><option value="calm">อ่อนโยน</option></select></label>
+      <label>เสียง AI<select id="misa-voice-name"><option value="Leda">Leda · อ่อนวัย</option><option value="Autonoe">Autonoe · สดใส</option><option value="Zephyr">Zephyr · สดใส</option></select></label>
+      <label>ระบบเสียง<select id="misa-provider"><option value="gemini">Gemini AI ภาษาไทย</option><option value="device">เสียงระบบฟรี</option><option value="off">ปิดเสียง AI</option></select></label>
+      <button type="button" id="misa-voice-test" class="secondary wide">▶ ทดลองเสียงมิสะ (ใช้โควตาเสียงถ้าเลือก Gemini)</button>
+      <label class="toggle"><span><b>พูดคำตอบให้อัตโนมัติ</b><small>ปิดไว้เพื่อประหยัดโควตาและแบต</small></span><input type="checkbox" id="misa-auto-voice"></label>
+      <label>ประสิทธิภาพเครื่อง<select id="misa-profile"><option value="balanced">iPod · สมดุล</option><option value="minimum">ประหยัดสูงสุด</option><option value="full">เต็มรูปแบบ · iPad/เครื่องแรง</option></select></label>
+      </details>
+      <details class="misa-mind-details" open><summary>🧠 ความจำที่ให้มิสะรู้</summary><p class="muted">บันทึกเรื่องที่อยากให้มิสะจำด้วยตัวเอง ลบได้ทุกเมื่อ ซิงก์กับชีตเมื่อเชื่อมต่อ</p><div class="input-row"><input id="misa-memory-input" maxlength="120" placeholder="เช่น ชอบโกธิคสีดำม่วง" aria-label="ความจำใหม่"><button id="misa-memory-add" class="primary" type="button">จำไว้</button></div><button id="misa-remember-last" class="secondary wide" type="button">นำข้อความล่าสุดมาให้มิสะจำ</button><div id="misa-memories"></div>
+      <label class="toggle"><span><b>ให้ AI ใช้ความจำที่บันทึก</b><small>ส่งเฉพาะรายการข้างบนเมื่อคุย AI</small></span><input type="checkbox" id="misa-share-memory"></label>
+      <label class="toggle"><span><b>ให้ AI เห็นงานวันนี้และค่าสถานะมิสะ</b><small>รวมข้อเสนอแผนวันนี้จากงานและสถานะเกม ไม่ส่งไดอารี่หรือปฏิทินทั้งหมด</small></span><input type="checkbox" id="misa-share-agenda"></label>
+      <label class="toggle"><span><b>ให้ AI รู้ชื่อที่ใช้เรียกเธอ</b></span><input type="checkbox" id="misa-share-owner"></label>
+      <button id="misa-consent-reset" class="secondary wide" type="button">ยกเลิกการอนุญาตส่งข้อมูล AI</button>
+      </details>
+      <p class="muted">เสียง AI ต้องใช้อินเทอร์เน็ต การคุยเป็นกดพูด–ส่ง ไม่ได้ฟังตลอดเวลา โหมดในเครื่องยังใช้ได้โดยไม่ต้องมี API</p>
+    </div><div class="panel" id="w19-companion"><div class="panel-heading"><h2>📅 วันของเรา</h2><span class="tag">ในเครื่อง</span></div>
+ <b id="w19-hello"></b><h3>🗓️ แผนวันนี้</h3><ul id="w19-plan"></ul><h3>📒 บันทึกกิจกรรมอัตโนมัติ</h3><p id="w19-digest" class="w19-digest"></p><button class="secondary wide" id="w19-ai-draft">เตรียมร่างให้มิสะ AI สรุปวันนี้</button><small class="muted">ไม่ส่งอะไรจนกว่าเธอจะกดส่งในโหมด AI</small>
+ <h3>📔 ไดอารี่ร่วมกัน</h3><textarea id="w19-journal" maxlength="1000" rows="4" placeholder="วันนี้เป็นยังไงบ้าง?"></textarea><div class="input-row"><button id="w19-journal-draft" class="secondary">ใส่สรุปกิจกรรม</button><button class="primary" id="w19-journal-save">บันทึก</button></div>
+ <details><summary>บันทึกที่ผ่านมา (14 วันล่าสุดที่บันทึก)</summary><div id="w19-history"></div></details>
+ <h3>💗 สมุดอารมณ์</h3><label>วันนี้รู้สึกอย่างไร<select id="w25-mood"><option value="bright">สดใส</option><option value="calm">สงบ</option><option value="tired">เหนื่อย</option><option value="sad">เศร้า</option><option value="stress">กังวล</option></select></label><textarea id="w25-mood-note" rows="3" maxlength="300" placeholder="ระบายความรู้สึก (ไม่จำเป็นต้องกรอก)"></textarea><button class="primary wide" id="w25-mood-save">บันทึกอารมณ์วันนี้</button><details><summary>ย้อนหลัง 7 วันล่าสุดที่บันทึก</summary><div id="w25-mood-history" class="w25-list"></div></details><h3>🎯 เป้าหมายส่วนตัว</h3><div class="input-row"><input id="w25-goal-title" maxlength="80" placeholder="เช่น อ่านหนังสือ 10 บท"><input id="w25-goal-target" type="number" min="1" max="100" value="10" aria-label="จำนวนเป้าหมาย" style="max-width:70px"><button id="w25-goal-add" class="primary">เพิ่ม</button></div><div id="w25-goals" class="w25-list"></div><h3>💬 ชวนมิสะคุย</h3><div class="w25-wrap"><button class="secondary" data-w25-chat="มิสะ วันนี้คุยเล่นกันเถอะ">คุยเล่น</button><button class="secondary" data-w25-chat="วันนี้ฉันอยากระบายความรู้สึก ช่วยรับฟังหน่อยนะ">รับฟัง</button><button class="secondary" data-w25-chat="ช่วยฉันวางแผนวันนี้ที">วางแผน</button><button class="secondary" data-w25-chat="ช่วยอธิบายไพ่ที่ฉันเปิดโดยมองเป็นแนวคิดสะท้อนตัวเอง">🃏 คุยเรื่องไพ่</button></div><p class="muted">อารมณ์และเป้าหมายเก็บในเซฟส่วนตัว ไม่ส่งไปยัง AI อัตโนมัติ</p><h3>🧠 แก้ไขความจำที่อนุญาต</h3><label>เลือกความจำ<select id="w19-memory-select"></select></label><div class="input-row"><input id="w19-memory-edit" maxlength="120" aria-label="แก้ไขความจำ"><button class="secondary" id="w19-memory-save">แก้ไข</button></div>
+ <p class="muted">ไดอารี่และความจำซิงก์กับชีตส่วนตัวหากเปิดซิงก์ ไม่ส่งไดอารี่ให้ AI อัตโนมัติ</p>
+ </div><div class="panel" id="secretary-tasks">
+      <div class="panel-heading"><h2>📝 สมุดงาน</h2><span class="tag" id="task-count">0 งาน</span></div>
+      <form id="task-form"><input id="task-name" placeholder="งานที่ต้องทำ..." aria-label="ชื่องาน" required maxlength="150"><div class="input-row date-row"><input id="task-date" type="date" aria-label="วันที่"><input id="task-time" type="time" aria-label="เวลา"><button class="primary" type="submit">เพิ่ม</button></div></form>
+      <div id="tasks" class="task-list"></div>
+      <p class="muted">ทำงานสำเร็จ รับ 5 เหรียญในเกม</p>
+    </div>
+    <div class="panel" id="secretary-reminders">
+      <div class="panel-heading"><h2>🔔 เตือนประจำ</h2><span class="tag" id="reminder-count">0 รายการ</span></div>
+      <form id="reminder-form">
+        <input id="reminder-title" required maxlength="150" placeholder="ข้อความที่ให้มิสะเตือน" aria-label="ข้อความเตือน">
+        <div class="input-row reminder-form-row"><select id="reminder-days" aria-label="วันของการเตือน"><option value="daily">ทุกวัน</option><option value="weekdays">จันทร์–ศุกร์</option><option value="1">ทุกวันจันทร์</option><option value="2">ทุกวันอังคาร</option><option value="3">ทุกวันพุธ</option><option value="4">ทุกวันพฤหัสบดี</option><option value="5">ทุกวันศุกร์</option><option value="6">ทุกวันเสาร์</option><option value="0">ทุกวันอาทิตย์</option></select><input id="reminder-time" type="time" aria-label="เวลาเตือน" value="12:00" required><button type="submit" class="primary">เพิ่ม</button></div>
+      </form>
+      <button id="reminder-preset" class="secondary wide">ตั้งเตือนกระทบยอดวันศุกร์เที่ยง</button>
+      <div class="task-list" id="reminder-list"></div>
+      <p class="muted">เตือนเมื่อเปิดเว็บและหน้าจอทำงานอยู่เท่านั้น ไม่ใช่การแจ้งเตือนเบื้องหลัง · สำหรับการเตือนยาที่สำคัญควรตั้งเตือนในระบบของเครื่องด้วย</p>
+    </div>
+    <div class="panel" id="secretary-timer">
+      <div class="panel-heading"><h2>⏳ จับเวลาโฟกัส</h2><span>☾</span></div>
+      <div class="timer-display" id="timer-value">25:00</div>
+      <div class="input-row"><button class="primary flex" id="timer-start">เริ่ม</button><button class="secondary flex" id="timer-pause">พัก</button><button class="secondary flex" id="timer-reset">รีเซ็ต</button></div>
+      <div class="chips center"><button data-min="5">5 นาที</button><button data-min="15">15 นาที</button><button data-min="25">25 นาที</button><button data-min="50">50 นาที</button></div>
+    </div>
+    <div class="panel" id="secretary-notes">
+      <div class="panel-heading"><h2>📓 บันทึกของฉัน</h2><span>📝</span></div>
+      <textarea id="notes" rows="4" placeholder="เก็บไอเดีย สิ่งที่อยากจำ หรือรายการซื้อของ..."></textarea><small id="save-note" class="muted">บันทึกอัตโนมัติ</small>
+    </div>
+    <div class="panel" id="secretary-life">
+      <div class="panel-heading"><h2>🎁 ของขวัญจากชีวิตจริง</h2><span class="tag">เล่นได้ตามใจ</span></div>
+      <div class="life-progress"><div><b id="life-task-progress">งานวันนี้</b><small>ทำงานสำเร็จรับเหรียญ</small></div><span id="life-task-done">—</span></div>
+      <div class="life-progress"><div><b>โฟกัส 5 นาทีขึ้นไป</b><small>โบนัสวันละครั้ง 8◈</small></div><span id="life-focus-done">—</span></div>
+      <div class="life-progress"><div><b>บันทึกไดอารี่</b><small>ความสนิท +4 วันละครั้ง</small></div><span id="life-diary-done">—</span></div>
+      <button class="primary wide" id="life-daily-claim">รับกล่องงานวันนี้ · 15◈ + ปุ๋ย</button>
+      <div class="life-week"><b>เป้าหมายสัปดาห์นี้</b><span id="life-week-text">0 / 3 วัน</span></div><div class="life-week-bar"><i id="life-week-progress"></i></div>
+      <button id="life-week-claim" class="secondary wide">รับกรอบรูปจันทราพิเศษ</button>
+      <p class="muted">ทำกิจกรรมใดกิจกรรมหนึ่ง 3 วันในสัปดาห์ ไม่จำเป็นต้องทำทุกวันหรือเล่นให้ครบ</p>
+      <label for="life-diary">ไดอารี่ของวันนี้</label><textarea id="life-diary" rows="4" maxlength="1500" placeholder="วันนี้เป็นยังไงบ้างคะ?"></textarea><button class="primary wide" id="life-diary-save">บันทึกไดอารี่</button><div id="life-diary-history"></div>
+    </div>
+  </section>
+  <section id="world" class="screen">
+    <div class="page-title"><div><h1>🏘️ Moonlight Village</h1><p>แตะสถานที่เพื่อพามิสะออกเดินทาง</p></div><span class="page-icon">✧</span></div>
+    
+    <div class="town-map-note"><span>Solo play · Personal inventory</span></div>
+    <div id="climate-strip" class="climate-strip"><span id="season-label">ฤดูกาล</span><span id="weather-label">อากาศในเกม</span><span id="daylight-label">เวลา</span></div><div class="town-map" id="town-map" aria-label="แผนที่Moonlight Village">
+      <img src="town.webp" alt="Moonlight Village บ้าน สวน ฟาร์ม ตลาด ทะเลสาบ และร้านเกม" class="town-background" loading="lazy">
+      <div class="town-misa" id="town-misa"><img id="town-avatar" src="misa.webp" alt="มิสะ" loading="lazy"><img id="town-pet" alt="สัตว์เลี้ยงของมิสะ" hidden loading="lazy"></div>
+      <button class="town-pin mine-pin" data-town="mine" style="left:28%;top:13%">⛏️ Mine</button><button class="town-pin" data-town="adventure" style="left:75%;top:13%">🧭 Explore</button><button class="town-pin" data-town="home" style="left:15%;top:32%">🏠 Home</button>
+      <button class="town-pin" data-town="market" style="left:49%;top:26%">🛍 Market</button>
+      <button class="town-pin" data-town="pond" style="left:82%;top:34%">🎣 Fishing</button>
+      <button class="town-pin" data-town="garden" style="left:15%;top:76%">🌱 Garden</button>
+      <button class="town-pin" data-town="farm" style="left:49%;top:77%">🐾 Farm</button>
+      <button class="town-pin" data-town="arcade" style="left:83%;top:76%">🎮 Arcade</button>
+      <div id="town-arrival" class="town-arrival">อยู่ที่ลานจันทรา</div>
+    </div>
+    <div class="town-links" aria-label="สถานที่ในเมือง">
+      <button data-town="garden"><span>🌱</span>Garden</button><button data-town="farm"><span>🐾</span>Farm</button><button data-town="market"><span>🛍️</span>Market</button><button data-town="pond"><span>🎣</span>Fishing</button><button data-town="arcade"><span>🎮</span>Arcade</button><button data-town="home"><span>🏠</span>Home</button><button data-town="workshop"><span>⚒️</span>Workshop</button><button data-town="journal"><span>📖</span>Collection</button><button data-town="cooking"><span>🍳</span>Kitchen</button><button data-town="decor"><span>🪞</span>Decoration</button><button data-town="wardrobe"><span>🎀</span>Wardrobe</button><button data-town="village"><span>🤝</span>Neighbors</button><a class="town-family-link" href="family.html?zone=orchard"><span>🍎</span>Orchard</a><a class="town-family-link" href="family.html?zone=characterStories"><span>📕</span>Character Stories</a><a class="town-family-link" href="family.html?zone=friendshipStories"><span>💌</span>Friendship Stories</a><a class="town-family-link" href="family.html?zone=projects"><span>🏗️</span>Village Projects</a><a class="town-family-link" href="family.html?zone=storyRewards"><span>🎁</span>Story Rewards</a><a class="town-family-link" href="family.html?zone=story"><span>📖</span>Story Chapters</a><a class="town-family-link" href="family.html?zone=mailbox"><span>📬</span>Mailbox</a><a class="town-family-link" href="family.html?zone=festivals"><span>🎉</span>Festivals</a><a class="town-family-link" href="family.html?zone=treasure"><span>🗺️</span>Treasure Hunt</a><a class="town-family-link" href="family.html?zone=seasons"><span>🌦️</span>Seasons &amp; Weather</a><button data-town="oracle"><span>🃏</span>Tarot Room</button><button data-town="cafe"><span>☕</span>Café</button><button data-town="adventure"><span>🧭</span>Explore</button><button data-town="mine"><span>⛏️</span>Mine</button><button data-feature="library"><span>📚</span>Library</button><button data-feature="greenroom"><span>🌷</span>Greenhouse</button><a class="town-family-link" href="family.html?zone=plantBreed"><span>🌱</span>Plant Breeding</a><a class="town-family-link" href="family.html?zone=fishBreed"><span>🐠</span>Fish Breeding</a><a class="town-family-link" href="family.html?zone=mastery"><span>⭐</span>Skill Mastery</a><a class="town-family-link" href="family.html?zone=events"><span>🎲</span>Random Events</a><a class="town-family-link" href="family.html?zone=chains"><span>📜</span>NPC Quest Chains</a><a class="town-family-link" href="family.html?zone=map"><span>👥</span>Family Mode</a>
+    </div>
+    <div class="panel town-detail mine-panel" id="mine-panel" data-area="mine" hidden>
+      <div class="panel-heading"><h2>⛏️ Moonlight Mine</h2></div>
+      <button class="secondary wide" data-back-map>🗺️ Village Map</button>
+      <div class="solo-mine-scene" id="solo-mine-scene"><img src="family/mine.webp" alt="Moonlight Mine" loading="lazy"><img class="mine-misa" id="mine-character" src="v28/misa-mine.webp" alt="มิสะกำลังขุดแร่" loading="lazy"><span id="mine-effect" aria-hidden="true">💎</span></div>
+      <div class="mine-result" role="status" id="mine-result">แตะขุดแร่เพื่อหาแร่และอัญมณี</div>
+      <button id="mine-dig" class="primary wide">⛏️ ขุดแร่</button><div class="w28-game" id="w28-mine-game" hidden><b id="w28-mine-score"></b><div class="w28-gauge"><i id="w28-mine-target" class="w28-target"></i><i id="w28-mine-needle" class="w28-needle"></i></div><button class="primary wide" id="w28-mine-hit">⛏️ ตีแร่!</button><button class="secondary wide" id="w28-mine-cancel">ยกเลิก</button></div><p class="muted">แร่ 20 ชนิด · แร่หายากต้องตีหลายจังหวะและเป้าแคบกว่า · พลาด 3 ครั้งหินแตก ไม่ได้รับแร่</p>
+      <div class="mine-inventory" id="mine-inventory"></div>
+      <div class="town-shortcuts"><button data-feature="market"><span>🧺</span>Market</button><button data-feature="workshop"><span>🛠️</span>Workshop</button><a href="family.html?zone=mine"><span>👥</span>Shared Mine</a></div>
+    </div>
+    <div class="panel town-detail" id="adventure-panel" data-area="adventure" hidden><div class="panel-heading"><h2>🧭 ออกสำรวจโลกกว้าง</h2><span class="tag" id="w25-trip-count"></span></div><button class="secondary wide" data-back-map>🗺️ Village Map</button><div id="w25-zone-pick" class="w25-wrap"></div><div id="w25-adventure-scene" data-zone="forest"><img id="w28-explore-character" src="v28/misa-search.webp" alt="มิสะค้นหาด้วยแว่นขยาย" loading="lazy"><div><b id="w25-zone-name"></b><p id="w25-zone-need"></p></div></div><p id="w25-expedition-pet"></p><p class="w25-status" id="w25-trip-state" role="status"></p><div class="w25-wrap"><button id="w25-trip-path" class="primary">เดินเส้นทาง</button><button id="w25-trip-search" class="secondary">ค้นสมบัติ</button><button id="w25-trip-claim" class="primary">เปิดผลสำรวจ</button></div><div class="w28-game" id="w28-explore-game" hidden><b id="w28-explore-score"></b><div class="w28-gauge"><i id="w28-explore-target" class="w28-target"></i><i id="w28-explore-needle" class="w28-needle"></i></div><button class="primary wide" id="w28-explore-hit">✨ เก็บให้ตรงจังหวะ!</button><button class="secondary wide" id="w28-explore-cancel">ยกเลิก</button></div><small class="muted">ของที่ค้นพบมีหลายระดับ และบางครั้งอาจไม่พบอะไร · ดอกไม้ป่าปลูกเองไม่ได้</small><div id="w28-market-wrap" hidden><h3>🏮 ร้านของหายากประจำวัน</h3><div id="w28-night-market"></div></div><h3>🛠️ คราฟต์ของแต่งบ้านจากวัตถุดิบ</h3><div id="w25-crafts" class="w25-list"></div></div>
+ <div class="panel town-detail" id="garden-panel" data-area="garden">
+      <div class="panel-heading"><h2>🌱 Crescent Garden</h2><span class="tag">ปลูก · รดน้ำ · เก็บเกี่ยว</span></div><button class="secondary wide" data-back-map>↖ Village Map</button>
+      <div class="input-row garden-pagination"><button class="secondary" id="garden-prev" aria-label="แปลงก่อนหน้า">ก่อนหน้า</button><span id="garden-page-label">แปลง 1–6 / 6</span><button class="secondary" id="garden-next" aria-label="แปลงถัดไป">ถัดไป</button></div><div class="garden-scene" id="garden-scene"><div class="garden-scene-title"><span>สวนของมิสะ</span><small id="garden-weather">☁</small></div><div class="garden" id="garden"></div></div>
+      <div class="garden-tools" aria-label="เครื่องมือทำสวน"><button data-garden-tool="smart" class="selected"><span>✦</span>ดูแล</button><button data-garden-tool="plant"><span>🌱</span>ปลูก</button><button data-garden-tool="water"><span>💧</span>รดน้ำ</button><button data-garden-tool="fert"><span>🧺</span>ใส่ปุ๋ย</button><button data-garden-tool="harvest"><span>🧤</span>เก็บ</button></div>
+      <div class="garden-info"><span id="garden-tool-info">แตะแปลงเพื่อปลูก รดน้ำ หรือเก็บเกี่ยว</span><span id="fertilizer-count">ปุ๋ย 0 ถุง</span></div>
+      <button class="secondary wide" id="garden-expand">✦ ขยายสวนอีก 6 แปลง · 120 ◈</button><label for="seed">เลือกเมล็ดพันธุ์ · <span id="garden-varieties">26 ชนิด</span></label><select id="seed"><option value="rose">🌹 กุหลาบ 15◈</option><option value="berry">🍓 สตรอว์เบอร์รี 10◈</option><option value="moon">🌙 ดอกจันทร์ 25◈</option><option value="tomato">🍅 มะเขือเทศ 12◈</option><option value="carrot">🥕 แครอท 8◈</option><option value="apple">🍎 ต้นแอปเปิล 30◈</option><option value="lavender">🪻 ลาเวนเดอร์ 18◈</option><option value="rice">🌾 ข้าว 12◈</option></select>
+      <div class="input-row"><button class="primary flex" id="plant">ปลูกในแปลงว่าง</button><button class="secondary flex" id="water-all">💧 รดน้ำทั้งหมด</button></div>
+      <div class="v11-subpanel"><h3>🌿 ระบบเร่งโตของสวน</h3><p id="season-crop-tip"></p><button id="greenhouse-buy" class="primary wide">ระบบเร่งโต · 150 ◈</button><p id="greenhouse-info" class="muted"></p><button class="secondary wide" data-feature="greenroom">🌷 ไปGreenhouse</button><h3>🌸 ผสมพันธุ์ดอกไม้</h3><div id="hybrid-recipes" class="v11-list"></div></div><div class="input-row"><button class="secondary flex" id="buy-fertilizer">🧺 ซื้อปุ๋ย 6◈</button><button class="secondary flex" data-town="workshop">⚒️ ทำปุ๋ยเอง</button></div><p class="muted">รดน้ำและใส่ปุ๋ยช่วยเร่งโตได้ ต้นไม้เติบโตต่อแม้ปิดเกม ผลผลิตไม่เสีย และต้นแอปเปิลออกผลซ้ำได้</p>
+    </div>
+    <div class="panel town-detail" id="farm-panel" data-area="farm" hidden>
+      <div class="panel-heading"><h2>🐄 ฟาร์มสัตว์</h2><span class="tag">เก็บวัตถุดิบ</span></div>
+      <div class="input-row"><button class="secondary flex" data-back-map>↖ แผนที่</button><button class="secondary flex" id="jump-pets">🐾 สัตว์เลี้ยง</button></div><div class="farm-scene" id="farm-scene"><div id="farm-animals" class="farm-animals"></div><div id="farm-scene-empty">รับสัตว์เข้าฟาร์มเพื่อเริ่มเลี้ยง</div></div>
+      <div class="farm-focus" id="farm-focus" hidden><div><b id="farm-focus-name">สัตว์ในฟาร์ม</b><small id="farm-focus-state"></small></div><div class="farm-focus-tools"><button id="farm-focus-feed" class="secondary">🍚 ให้อาหาร</button><button id="farm-focus-water" class="secondary">💧 ให้น้ำ</button><button id="farm-focus-collect" class="primary">🧺 เก็บผลผลิต</button></div></div>
+      <div class="farm-list" id="farm-list"></div>
+      <p class="muted">แตะตัวสัตว์ในคอกเพื่อให้อาหาร ให้น้ำ และเก็บผลผลิตเมื่อพร้อม</p>
+    </div>
+    <div class="panel town-detail" id="farm-pet-panel" data-area="farm" hidden>
+      <div class="panel-heading"><h2>🐾 เพื่อนตัวน้อย</h2><span class="tag">รับเลี้ยงตัวแรกฟรี</span></div>
+      <button class="secondary wide" id="jump-barn">↖ กลับฟาร์มสัตว์</button><div class="pet-adopts" id="pet-adopts"></div>
+      <div id="pet-care" class="pet-care" hidden>
+        <div class="pet-feature"><img id="pet-picture" src="pet-cat.webp" alt="สัตว์เลี้ยง" loading="lazy"><div><label for="pet-name">ชื่อสัตว์เลี้ยง</label><input id="pet-name" maxlength="20" placeholder="ตั้งชื่อ"><p class="muted" id="pet-description"></p><b id="pet-bond"></b></div></div>
+        <span id="w25-pet-wear"></span><div class="pet-meters" id="pet-meters"></div><div id="w25-pet-extra"><p id="w25-pet-growth"></p><h3>🎀 ของเล่นและเครื่องประดับ</h3><div id="w25-pet-shop" class="w25-wrap"></div><h3>🐾 ฝึกท่าทาง</h3><p class="muted">ฝึกได้ทุก 15 วินาทีเมื่ออิ่มและได้น้ำ · เต็ม 5 ครั้งต่อท่า</p><div id="w25-pet-tricks" class="w25-wrap"></div></div>
+        <div class="pet-actions"><button id="pet-feed" class="secondary">🍖 ให้อาหาร 3◈</button><button id="pet-water" class="secondary">💧 ป้อนน้ำ</button><button id="pet-play" class="secondary">♡ เล่นด้วย</button><button id="pet-clean" class="secondary">🫧 แปรงขน</button><button id="pet-follow" class="primary">พาเดินเล่น</button></div>
+      </div>
+      <p class="muted">สัตว์เลี้ยงจะไม่เจ็บป่วยหรือหายไปหากไม่ได้เข้าเกม</p>
+    </div>
+    <div class="panel town-detail" id="market-panel" data-area="market" hidden>
+      <div class="panel-heading"><h2>🧺 คลังผลผลิต</h2><span class="tag" id="inventory-count">0 ชิ้น</span></div><button class="secondary wide" data-back-map>↖ Village Map</button>
+      <div id="inventory" class="inventory"></div><button id="sell-all" class="secondary wide">ขายผลผลิตทั้งหมด</button><p class="muted">เงินจากสวนและฟาร์มใช้ซื้ออาหาร เครื่องประดับ และรับเลี้ยงสัตว์ได้</p>
+    </div>
+    <div class="panel town-detail" data-area="market" hidden>
+      <div class="panel-heading"><h2>☕ คาเฟ่กลางคืน</h2><span class="tag">หาเหรียญ</span></div>
+      <div class="cafe-card"><span id="order-icon">🍰</span><div><b id="order-name">เค้กสตรอว์เบอร์รี</b><p>ออเดอร์ที่มิสะได้รับ</p></div></div>
+      <div class="chips" id="cafe-buttons"><button data-food="cake">🍰 เค้ก</button><button data-food="tea">🫖 ชา</button><button data-food="cookie">🍪 คุกกี้</button></div>
+      <p id="cafe-message" class="muted">เลือกเมนูให้ตรงกับออเดอร์เพื่อรับ 12 เหรียญ</p>
+    </div>
+    <div class="panel town-detail" data-area="market" hidden>
+      <div class="panel-heading"><h2>💍 ร้านเครื่องประดับ</h2><span>♡</span></div><div class="shop" id="shop"></div>
+    </div>
+    <div class="panel town-detail" id="cafe-panel" data-area="cafe" hidden>
+ <div class="panel-heading"><h2>☕ Rose Caféจันทรา</h2><span id="w19-cafe-count" class="tag">0/12 เมนู</span></div>
+ <button class="secondary wide" data-back-map>↖ Village Map</button>
+ <div class="w19-cafe-stage" id="w19-cafe-stage"><div class="w19-steam" aria-hidden="true">♨</div><div class="w19-cafe-caption"><b id="w19-cafe-state" role="status">พร้อมชงหรืออบเมนูใหม่</b><button class="primary" id="w19-cafe-finish" disabled>รับเมนู</button></div></div>
+ <button class="secondary wide" id="w19-cafe-starter">🎁 รับวัตถุดิบเปิดร้าน (ครั้งเดียว)</button>
+ <h3>🧾 ออเดอร์ประจำวัน</h3><p class="muted">ทำเมนูจริงจากผลผลิต แล้วกดส่งให้ลูกค้า ได้โบนัส 24 ◈ ต่อออเดอร์</p>
+ <div id="w19-cafe-orders" class="w19-list"></div>
+ <h3>📖 สูตรเครื่องดื่มและขนม</h3><p class="muted">ปลูกเมล็ดกาแฟ ชา โกโก้ และผลไม้ในสวน เก็บนมและไข่จากฟาร์ม</p>
+ <div id="w19-cafe-recipes" class="w19-list"></div>
+ <h3>🧁 ตู้ขนมและเครื่องดื่ม</h3><div id="w19-cafe-stock" class="w19-list"></div>
+ </div>
+ <div class="panel town-detail" id="pond-panel" data-area="pond" hidden>
+      <div class="panel-heading fishing-heading"><h2 id="w19-zone-title">🎣 Moonlight Pond</h2><button class="secondary fish-map-btn" data-back-map>แผนที่</button></div>
+      <label>สถานที่ตกปลา<select id="w19-zone"><option value="pond">🌿 Moonlight Pond</option><option value="moon">☾ Moonlight Lake</option><option value="creek">🍃 Moss Creek</option><option value="cove">🌊 Starlight Cove</option></select></label><p id="w19-zone-tip" class="muted"></p><div class="v11-subpanel"><div class="panel-heading"><h3>🎣 อุปกรณ์ตกปลา</h3><span id="fish-condition" class="tag"></span></div><label>เบ็ด<select id="rod-select"></select></label><button id="rod-buy" class="secondary wide">ซื้อ / ใช้เบ็ด</button><label>เหยื่อ<select id="bait-select"></select></label><button id="bait-buy" class="secondary wide">ซื้อเหยื่อ</button><p id="gear-info" class="muted"></p></div><label class="fish-mode-label" hidden>ระดับตกปลา<select id="fish-mode"><option value="relax">สบาย ๆ</option><option value="challenge" selected>ท้าทาย · 3–7 จังหวะ</option><option value="expert">เซียนตกปลา · เป้าเคลื่อนที่</option></select></label><p class="muted">ระดับความยากสุ่มตามชนิดปลา · เห็นสีและชื่อเมื่อจับได้เท่านั้น</p><div class="fishing-scene" id="fishing-scene" data-fish="idle">
+        <div class="fish-landscape" aria-hidden="true"></div>
+        <div class="fish-water" aria-hidden="true"></div><div class="pond-shoal" aria-hidden="true"><span class="pond-fish pond-fish-one"><img src="fish-minnow.webp" alt="" loading="lazy"></span><span class="pond-fish pond-fish-two"><img src="fish-silverfish.webp" alt="" loading="lazy"></span><span class="pond-fish pond-fish-three"><img src="fish-starfish.webp" alt="" loading="lazy"></span></div>
+        <div class="fish-rod" aria-hidden="true"></div>
+        <div class="fish-tackle" aria-hidden="true"><i class="fish-line"></i><i class="fish-float"></i><i class="fish-hook"></i><i class="fish-bait"></i></div>
+        <div class="fish-swimmer" id="fish-swimmer" aria-hidden="true"><img id="fish-sprite" src="fish-minnow.webp" alt="" loading="lazy"></div>
+        <div class="fish-ripples" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div id="fish-bite-banner" aria-hidden="true">! ปลากินเบ็ดแล้ว</div>
+        <div class="fish-caption" role="status" aria-live="polite"><b id="fishing-title">พร้อมตกปลา</b><p id="fishing-text">หย่อนเหยื่อลงไป แล้วรอปลา</p></div>
+      </div>
+      <div class="fish-game-controls" id="fish-game-controls" data-active="false">
+        <div class="fish-hud"><b id="fish-round">ดึงเบ็ด 0 / 0</b><span id="fish-line-health" aria-label="ความแข็งแรงของสายเบ็ด 3 จาก 3">สายเบ็ด <i>●</i><i>●</i><i>●</i></span></div>
+        <div class="fish-gauge" id="fish-gauge" aria-label="แถบจับจังหวะ"><div id="fish-target"></div><div id="fish-needle"></div></div>
+        <div class="fish-hint" id="fish-hint">รอให้ปลางับเหยื่อก่อน</div>
+      </div>
+      <button id="fish-action" class="primary wide fish-action">🎣 หย่อนเหยื่อ</button>
+      <button id="fish-cancel" class="secondary wide fish-cancel" hidden>ยกเลิกการตกปลา</button>
+      <div class="fish-collection-heading"><b>ปลาที่จับได้</b><span id="fish-total">0 ตัว</span></div>
+      <div id="fish-book" class="fish-book"></div><div class="v11-subpanel"><div class="panel-heading"><h3>🐠 ตู้ปลาของมิสะ</h3><span id="tank-count" class="tag">0/6</span></div><div id="aquarium" class="aquarium" aria-label="ตู้ปลาที่ว่ายน้ำ"></div><button id="tank-pause" class="secondary wide" aria-pressed="false">⏸ หยุดการว่ายชั่วคราว</button><label>ปลาจากคลัง<select id="tank-select"></select></label><div class="input-row"><button id="tank-add" class="primary flex">ย้ายเข้าตู้</button><button id="tank-feed" class="secondary flex">ให้อาหาร · 3◈</button></div><p id="tank-message" class="muted">แตะปลาที่อยู่ในตู้เพื่อย้ายกลับคลัง</p><details class="tank-decor-shop"><summary>🐠 ร้านของแต่งตู้ปลา <span id="tank-decor-coins"></span></summary><p class="muted">ซื้อด้วยเหรียญในเกม ครั้งเดียวเก็บไว้จัดวางได้ตลอด เลือกหมวดแล้วลองตกแต่งตู้ด้านบนได้เลย</p><div class="decor-themes" id="tank-decor-tabs"></div><div class="v8-grid" id="tank-decor-catalog"></div><button id="tank-decor-clear" class="secondary wide">เก็บของหมวดนี้เข้าคลัง</button></details></div>
+    </div>
+    <div class="panel town-detail" id="workshop-panel" data-area="workshop" hidden>
+      <div class="panel-heading"><h2>🛠️ เวิร์กช็อปจันทรา</h2><span id="craft-level" class="tag">Lv. 1</span></div><button class="secondary wide" data-back-map>↖ Village Map</button>
+      <p class="muted">ใช้ผลผลิตจากสวน ฟาร์ม และทะเลสาบมาคราฟต์ของใช้และสินค้านำไปขาย</p><div class="craft-recipes" id="craft-recipes"></div><div class="v11-subpanel"><h3>🧪 ห้องปรุงยาจันทรา</h3><div class="potion-scene"><img src="play-heart.webp" alt="มิสะถือหัวใจ" loading="lazy"><span>🔮</span></div><p>เลือกสมุนไพร 2 อย่างเพื่อค้นพบสูตร เกมเท่านั้น</p><label>วัตถุดิบที่ 1<select id="herb-a"></select></label><label>วัตถุดิบที่ 2<select id="herb-b"></select></label><button id="brew-btn" class="primary wide">ผสมในหม้อปรุงยา</button><p id="brew-result" role="status" class="muted"></p><h3>📜 ตำรับที่ค้นพบ</h3><div id="potion-recipes"></div><h3>🎒 ไอเทมที่ใช้กับมิสะได้</h3><div id="potion-inventory"></div></div>
+    </div>
+    <div class="panel town-detail" id="journal-panel" data-area="journal" hidden>
+      <div class="panel-heading"><h2>⭐ ทักษะของมิสะ</h2><span class="tag">สะสม XP</span></div><button class="secondary wide" data-back-map>↖ Village Map</button><div id="skill-list" class="skill-list"></div><p class="muted">กิจกรรมในเมืองช่วยเพิ่มระดับทักษะ ปลดล็อกสูตรคราฟต์และเพิ่มโบนัสทำสวน</p>
+    </div>
+    <div class="panel town-detail" data-area="journal" hidden>
+      <div class="panel-heading"><h2>📚 Village Collection</h2><span id="book-count" class="tag">0 / 0</span></div><div id="collection-tabs" class="collection-tabs"></div><div id="collection-grid" class="collection-grid"></div><div class="v11-subpanel"><div class="panel-heading"><h3>🏛️ พิพิธภัณฑ์จันทรา</h3><span id="museum-count" class="tag">0</span></div><div class="museum-scene"><span>🦋</span><span>💎</span><span>🐚</span><span>🌷</span></div><p id="explore-info">ออกสำรวจหาของหายาก</p><button id="explore-btn" class="primary wide">สำรวจพื้นที่รอบเมือง</button><label>ของที่บริจาคได้<select id="museum-select"></select></label><button id="museum-donate" class="secondary wide">บริจาคให้พิพิธภัณฑ์</button><div id="museum-rewards" class="v11-list"></div><div id="museum-exhibit" class="museum-exhibit"></div></div><p class="muted">ค้นพบจากการเก็บเกี่ยว ตกปลา รับเลี้ยงสัตว์ และคราฟต์ของใหม่</p>
+    </div>
+    <div class="panel town-detail v8-panel" id="cooking-panel" data-area="cooking" hidden>
+      <div class="panel-heading"><h2>🍳 Kitchen</h2><button class="secondary compact" data-back-map>แผนที่</button></div>
+      <div class="cook-stage" id="cook-stage" data-cook="idle"><div class="cook-stage-caption"><b id="cook-title">เลือกเมนูที่จะทำ</b><small id="cook-status">นำผลผลิตจากสวนและฟาร์มมาทำอาหาร</small></div><div id="cook-ingredients" class="cook-ingredients"></div><img class="w28-cook-character" src="v28/misa-cook.webp" alt="มิสะหันหลังทำอาหารที่เคาน์เตอร์" loading="lazy"><img id="cook-image" class="cook-image" src="v8/food-eggrice.webp" alt="ข้าวไข่ดาว" loading="lazy"><span class="cook-utensil" id="cook-utensil" aria-hidden="true">🍳</span><span class="cook-steam" aria-hidden="true">♨</span></div>
+      <div class="cook-steps" id="cook-steps"><span>เตรียม</span><span>ผสม</span><span>ปรุง</span></div>
+      <div class="cook-progress"><i id="cook-progress"></i></div>
+      <div class="cook-gauge" id="cook-gauge" hidden><i id="cook-zone"></i><i id="cook-needle"></i></div>
+      <button class="primary wide" id="cook-action" disabled>เลือกสูตรอาหาร</button>
+      <div class="input-row" id="cook-result-actions" hidden><button class="primary flex" id="cook-feed">ป้อนมิสะ</button><button class="secondary flex" id="cook-sell">ขาย 1 จาน</button></div>
+      <button class="secondary wide" id="cook-cancel" hidden>ยกเลิก (ยังไม่เสียวัตถุดิบ)</button>
+      <div class="panel-heading v8-subheading"><h2>📖 สมุดสูตรอาหาร</h2><span class="tag" id="cook-level">Lv. 1</span></div>
+      <button class="secondary wide" id="cook-starter">รับวัตถุดิบชุดแรกฟรี</button><div class="v8-list" id="cook-recipes"></div>
+      <div class="panel-heading v8-subheading"><h2>🥘 อาหารที่ทำไว้</h2></div><div class="v8-list" id="cook-pantry"></div>
+    </div>
+    <div class="panel town-detail v8-panel" id="decor-panel" data-area="decor" hidden>
+      <div class="panel-heading"><h2>🪞 แต่งบ้านมิสะ</h2><button class="secondary compact" data-back-map>แผนที่</button></div>
+      <label for="decor-room">เลือกห้อง</label><select id="decor-room"><option value="bedroom">ห้องนอน</option><option value="living">ห้องนั่งเล่น</option><option value="kitchen">ห้องครัว</option><option value="bathroom">ห้องน้ำ</option><option value="library">ห้องสมุด</option><option value="greenroom">เรือนกระจก</option></select>
+      <div class="decor-preview" id="decor-preview" data-room="bedroom" data-theme="original"><div class="w25-finish-overlay" aria-hidden="true"><i class="w25-wall"></i><i class="w25-floor"></i><i class="w25-window"></i><i class="w25-curtain"></i></div><div id="decor-preview-items" class="decor-layer"></div><div class="decor-slots"><button data-decor-slot="0" class="selected" style="left:22%;top:58%" aria-label="ตำแหน่งซ้าย">ซ้าย</button><button data-decor-slot="1" style="left:78%;top:58%" aria-label="ตำแหน่งขวา">ขวา</button><button data-decor-slot="2" style="left:50%;top:82%" aria-label="ตำแหน่งพื้น">พื้น</button><button data-decor-slot="3" style="left:50%;top:25%" aria-label="ตำแหน่งผนัง">ผนัง</button><button data-decor-slot="4" style="left:15%;top:18%" aria-label="ผนังซ้าย">แขวนซ้าย</button><button data-decor-slot="5" style="left:85%;top:18%" aria-label="ผนังขวา">แขวนขวา</button></div></div>
+      <div class="input-row"><button class="secondary flex" id="decor-clear">เอาของจากจุดนี้ออก</button><button class="primary flex" id="decor-home">ไปดูห้องจริง</button></div>
+      <h3 class="v8-small-heading">🎨 โทนผนังและห้อง</h3><div class="decor-themes" id="decor-themes"></div>
+      <div class="w25-custom"><h3>🛋️ จัดวางอิสระ</h3><label class="toggle"><span>ลากของในภาพเพื่อย้ายตำแหน่ง</span><input type="checkbox" id="w25-drag"></label><div class="w25-wrap"><button class="secondary" data-w25-nudge="-5,0" aria-label="ย้ายซ้าย">←</button><button class="secondary" data-w25-nudge="5,0" aria-label="ย้ายขวา">→</button><button class="secondary" data-w25-nudge="0,-5" aria-label="ย้ายขึ้น">↑</button><button class="secondary" data-w25-nudge="0,5" aria-label="ย้ายลง">↓</button><button class="secondary" id="w25-reset-pos">คืนตำแหน่งเดิม</button></div><div class="w25-finish-grid">
+ <label>พื้น<select id="w25-floor"><option value="original">เดิม</option><option value="wood">ไม้เข้ม</option><option value="marble">หินอ่อน</option><option value="checker">ตารางโกธิค</option></select></label>
+ <label>ผนัง<select id="w25-wall"><option value="original">เดิม</option><option value="rose">กุหลาบ</option><option value="violet">ม่วง</option><option value="moss">มอส</option></select></label>
+ <label>ม่าน<select id="w25-curtain"><option value="original">เดิม</option><option value="red">แดงกำมะหยี่</option><option value="purple">ม่วง</option><option value="cream">ครีม</option></select></label>
+ <label>หน้าต่าง<select id="w25-window"><option value="original">เดิม</option><option value="arch">โค้งโกธิค</option><option value="moon">จันทรา</option><option value="rose">กุหลาบ</option></select></label></div><h3>🏡 ห้องพิเศษในบ้าน</h3><div id="w25-room-build" class="w25-list"></div></div>
+ <h3 class="v8-small-heading">🪑 ร้านเฟอร์นิเจอร์และของตกแต่ง</h3><p class="muted">6 จุดต่อห้อง · แตะตำแหน่งในห้อง จากนั้นเลือกของที่อยากวาง ซื้อครั้งเดียวใช้จัดบ้านได้ทุกห้อง</p><div class="v8-grid" id="decor-catalog"></div>
+    </div>
+    <div class="panel town-detail v8-panel" id="wardrobe-panel" data-area="wardrobe" hidden>
+      <div class="panel-heading"><h2>👗 ห้องแต่งตัว</h2><button class="secondary compact" data-back-map>แผนที่</button></div>
+      <div class="wardrobe-stage"><img id="wardrobe-preview" src="misa.webp" alt="มิสะในชุดปัจจุบัน" loading="lazy"><div><b id="wardrobe-name">ชุดโกธิคดั้งเดิม</b><small id="wardrobe-status">กำลังสวมใส่</small></div></div>
+      <div id="wardrobe-catalog" class="v8-grid"></div><p class="muted">ชุดต่าง ๆ มาพร้อมทรงผมเฉพาะชุด มิสะจะใส่ชุดนี้ตอนอยู่เฉย ๆ และเดินในเมือง ส่วนแอนิเมชันอาบน้ำ กิน และเล่นยังใช้ภาพเดิม</p>
+    </div>
+    <div class="panel town-detail v8-panel" id="village-panel" data-area="village" hidden>
+      <div class="panel-heading"><h2>🤝 Neighbors</h2><button class="secondary compact" data-back-map>แผนที่</button></div>
+      <div id="npc-picker" class="npc-picker"></div><p class="muted">ภารกิจรายวันหมุนเวียน · เซฟส่วนตัว <a href="family.html?zone=friends">พบ NPC ใน Family Mode</a></p>
+      <div class="npc-stage"><img id="npc-portrait" src="v8/npc-luna.webp" alt="ลูน่า" loading="lazy"><div><b id="npc-name">ลูน่า</b><small id="npc-job">ร้านดอกไม้</small><span id="npc-hearts" class="npc-hearts">♡ 0</span></div></div>
+      <div class="npc-dialogue" id="npc-dialogue" role="status">สวัสดีจ้ะ ยินดีต้อนรับนะ</div>
+      <div class="input-row"><button class="primary flex" id="npc-talk">พูดคุย</button><button class="secondary flex" id="npc-gift">ให้ของขวัญ</button></div>
+      <div class="npc-quest" id="npc-quest"><b id="npc-quest-title">คำขอประจำวัน</b><p id="npc-quest-text"></p><button class="primary wide" id="npc-quest-action">รับภารกิจ</button></div>
+      <h3 class="v8-small-heading">🛍️ ร้านของเพื่อนบ้าน</h3><div id="npc-shop"></div>
+    </div>
+    <div class="panel town-detail v8-panel" id="oracle-panel" data-area="oracle" hidden>
+      <div class="panel-heading"><h2>🃏 Tarot Room</h2><button class="secondary compact" data-back-map>แผนที่</button></div>
+      <div class="oracle-cover"><span>☽ ✦ ☾</span><b>ไพ่สะท้อนใจประจำวัน</b><small>เลือกสำรับและคำถาม แล้วให้มิสะอ่านให้</small></div>
+      <div class="input-row"><button class="secondary flex oracle-deck selected" data-deck="tarot">Tarot 78 ใบ</button><button class="secondary flex oracle-deck" data-deck="lenormand">Lenormand 36</button><button class="secondary flex oracle-deck" data-deck="len42">Lenormand 42</button></div><label>เรื่องที่อยากทบทวน<select id="oracle-topic"><option value="general">ภาพรวม</option><option value="love">ความรัก</option><option value="work">การงาน</option><option value="money">การเงิน</option></select></label><label>คำถามของเธอ (ไม่บังคับ)<input id="oracle-question" maxlength="300" placeholder="อยากเข้าใจเรื่องอะไร"></label><label class="toggle" id="oracle-reverse-label"><span>รวมไพ่กลับหัวในการสุ่ม</span><input type="checkbox" id="oracle-reverse" checked></label>
+      <div id="oracle-draw-prompt"><div class="oracle-back-wrap"><div class="oracle-back">☾<i>✦</i></div><div class="oracle-back">☾<i>✦</i></div><div class="oracle-back">☾<i>✦</i></div></div><div class="input-row"><button class="primary flex" id="oracle-one">เปิด 1 ใบ</button><button class="secondary flex" id="oracle-three">เปิด 3 ใบ</button><button class="secondary flex" id="oracle-five">เปิด 5 ใบ</button></div></div>
+      <div id="oracle-results" class="oracle-results" hidden></div><div id="oracle-note-box" hidden><label for="oracle-note">บันทึกความรู้สึกเกี่ยวกับไพ่</label><textarea id="oracle-note" rows="3" maxlength="1000" placeholder="วันนี้ไพ่ทำให้นึกถึงอะไร..."></textarea><button class="primary wide" id="oracle-save">🃏 บันทึกไพ่และความรู้สึก</button></div>
+      <p class="muted">ไพ่เป็นกิจกรรมเพื่อความบันเทิงและทบทวนความรู้สึก ไม่ใช่คำทำนายที่ยืนยันอนาคตได้</p><details class="manual-reader"><summary>🃏 อ่านไพ่จริงที่เปิดเอง</summary><p>เลือกไพ่ที่เปิดจากสำรับจริง แล้วกดให้มิสะสรุปคำตอบ เชื่อมไพ่ตามตำแหน่งและให้คำแนะนำ ไม่ต้องอ่านไพ่เอง</p><label>จำนวนไพ่<select id="manual-count"><option value="1">1 ใบ</option><option value="2">2 ใบ</option><option value="3" selected>3 ใบ</option><option value="5">5 ใบ</option><option value="9">9 ใบ · ตาราง 3×3</option><option value="10">10 ใบ · เคลติกครอส</option></select></label><div id="manual-rows"></div><button id="manual-read" class="primary wide">🃏 ให้มิสะอ่านไพ่ให้</button><div id="manual-result"></div><h3>🃏 ประวัติอ่านไพ่จริง</h3><div id="manual-history"></div></details>
+      <details class="manual-reader"><summary>📚 แหล่งอ้างอิงของมิสะ</summary><p>Tarot: คู่มือการอ่านไพ่ทาโรต์.html และ เครื่องช่วยอ่านไพ่ทาโรต์.html ที่เธอส่งมา (ระบบ Rider–Waite–Smith 78 ใบ ภาพไพ่จากไฟล์คู่มือ) ตรวจโครงสร้างสำรับกับ GuideBook_A5_booklet_for_A4_with_TOC.pdf</p><p>Lenormand: Lenormand_Guide_v7_A4_print_booklet.pdf สำรับมาตรฐาน 36 ใบ และไพ่เสริม 37–42 ของ Midsummer Whispers พร้อมวิธีอ่านเป็นประโยคและไพ่ซ่อนสำหรับ 36 ใบ</p><p>มิสะอ่านโดยใช้ความหมายไพ่ตามตำแหน่งและหัวข้อ การกลับหัว ธาตุที่เด่น ไพ่ข้างเคียง ไพ่กลาง และไพ่ซ่อนของสำรับ 36 ใบ เรียบเรียงจากคู่มือแบบออฟไลน์ ไม่ส่งคำถามออกนอกเครื่องผ่านบริการ AI ไม่ใช่ผลทำนายที่รับประกัน</p></details><h3 class="v8-small-heading">📓 สมุดไพ่ย้อนหลัง</h3><div id="oracle-history"></div>
+    </div>
+  </section>
+  <section id="games" class="screen">
+    <div class="page-title"><div><h1>🎮 Arcade</h1><p>28 มินิเกม · เล่นซ้ำ เก็บเหรียญ</p></div><span class="page-icon">✦</span></div>
+    <div class="arcade-filter input-row"><label class="flex">หมวดเกม<select id="arcade-category"><option value="all">ทุกเกม (28)</option><option value="words">คำศัพท์</option><option value="logic">ตรรกะและตัวเลข</option><option value="relax">ผ่อนคลาย</option><option value="quick">เล่นเร็ว</option></select></label><button class="secondary" id="arcade-random">🎲 สุ่มเกม</button></div><div class="arcade-tabs" role="group" aria-label="เลือกมินิเกม"><button data-arcade="sort" class="selected"><span>🧪</span>Color Sort</button><button data-arcade="paint"><span>🎨</span>Color by Number</button><button data-arcade="magic"><span>✨</span>Magic Memory</button><button data-arcade="memory"><span>🧠</span>Matching</button><button data-arcade="slide"><span>🧩</span>Sliding Puzzle</button><button data-arcade="sudoku"><span>🔢</span>Sudoku</button><button data-arcade="nonogram"><span>🖼️</span>Nonogram</button><button data-arcade="merge"><span>🔢</span>Number Merge</button><button data-arcade="match"><span>💎</span>Gem Match</button><button data-arcade="reflex"><span>🌟</span>Star Catch</button><button data-arcade="packing"><span>🧳</span>Packing</button><button data-arcade="books"><span>📚</span>Book Sort</button><button data-arcade="tiles"><span>🀄</span>Tile Match</button><button data-arcade="hidden"><span>🔍</span>Hidden Objects</button><button data-arcade="jigsaw"><span>🧩</span>Jigsaw</button><button data-arcade="wordhunt"><span>🔤</span>Word Search</button><button data-arcade="scramble"><span>🔠</span>Word Scramble</button><button data-arcade="crossword"><span>✏️</span>Crossword</button><button data-arcade="code"><span>🔐</span>Secret Code</button><button data-arcade="maze"><span>🌀</span>Maze</button><button data-arcade="lights"><span>💡</span>Lights Out</button><button data-arcade="mine"><span>💣</span>Minesweeper</button><button data-arcade="mahjong"><span>🀄</span>Mahjong</button><button data-arcade="blocks"><span>🧱</span>Blocks</button><button data-arcade="guess"><span>🔤</span>Word Guess</button><button data-arcade="arrows"><span>➡️</span>Arrows</button><button data-arcade="pipes"><span>💧</span>Pipes</button><button data-arcade="service"><span>☕</span>Orders</button></div><div class="panel w25-daily"><b id="w25-daily-title">ปริศนาประจำวัน</b><button id="w25-daily-play" class="primary wide">เล่นโจทย์วันนี้</button></div>
+    <div class="panel arcade-panel" data-arcade-panel="sort">
+      <div class="panel-heading"><h2>🧪 เรียงสีคาถา</h2><span class="tag" id="sort-level-tag">ด่าน 1 / 3</span></div>
+      <p class="muted">แตะขวดต้นทาง แล้วแตะขวดว่างหรือขวดที่มีสีด้านบนตรงกัน จัดทุกสีให้อยู่ในขวดเดียว</p>
+      <div class="sort-stats"><span id="sort-moves">0 ครั้ง</span><b id="sort-reward">รางวัล 25 ◈</b></div><div id="sort-tubes" class="sort-tubes"></div>
+      <p id="sort-message" class="puzzle-message">แตะขวดที่อยากย้ายสี</p>
+      <div class="input-row"><button id="sort-undo" class="secondary flex">ย้อนกลับ</button><button id="sort-reset" class="secondary flex">เริ่มใหม่</button><button id="sort-next" class="primary flex" hidden>ด่านถัดไป</button></div>
+      <div class="chips center" id="sort-levels"></div>
+    </div>
+    <div class="panel arcade-panel" data-arcade-panel="paint" hidden>
+      <div class="panel-heading"><h2>🎨 สมุดระบายสี</h2><span class="tag" id="paint-progress">0%</span></div>
+      <select id="paint-select" aria-label="เลือกรูประบายสี"><option value="cat">แมวน้อยโกธิค</option><option value="moon">จันทร์และดวงดาว</option><option value="potion">ขวดเวทมนตร์</option></select>
+      <p class="muted">แตะสีที่ต้องการ แล้วระบายช่องที่มีตัวเลขตรงกัน ไม่ต้องแข่งกับเวลา</p>
+      <div class="paint-grid" id="paint-grid"></div><div class="paint-palette" id="paint-palette"></div><p id="paint-message" class="puzzle-message">เลือกสีก่อนเริ่มระบาย</p><button id="paint-reset" class="secondary wide">เริ่มภาพนี้ใหม่</button>
+    </div>
+    <div class="panel spell-panel arcade-panel" data-arcade-panel="magic" hidden>
+      <div class="panel-heading"><h2>✨ จดจำมนตร์จันทรา</h2><span class="tag">+20 ◈ ต่อรอบ</span></div>
+      <div class="magic-orb" id="magic-orb">☾</div><p id="magic-text">กดเริ่ม แล้วจำลำดับสัญลักษณ์ที่ปรากฏ</p><div class="runes" id="runes"><button data-rune="0">☾</button><button data-rune="1">✦</button><button data-rune="2">♡</button><button data-rune="3">✿</button></div><button class="primary wide" id="magic-start">เริ่มร่ายเวท</button>
+    </div>
+    <div class="panel arcade-panel" data-arcade-panel="memory" hidden>
+      <div class="panel-heading"><h2>🧠 จับคู่คริสตัล</h2><span class="tag">+30 ◈ เมื่อชนะ</span></div>
+      <div class="cards" id="cards"></div><p id="memory-text" class="muted">เปิดการ์ด 2 ใบเพื่อหาคู่ที่เหมือนกัน</p><button class="secondary wide" id="memory-reset">เริ่มเกมใหม่</button>
+    </div>
+    <div class="panel arcade-panel" data-arcade-panel="slide" hidden><div class="panel-heading"><h2>🧩 ปริศนาเลื่อนภาพ</h2><span class="tag" id="slide-score"></span></div><p>เลื่อนช่องติดช่องว่างให้เลขเรียง 1–8 จากซ้ายไปขวา</p><div id="slide-board" class="extra-grid slide-grid"></div><p id="slide-note" class="puzzle-message"></p><button id="slide-new" class="secondary wide">สับใหม่</button></div>
+    <div class="panel arcade-panel" data-arcade-panel="sudoku" hidden><div class="panel-heading"><h2>🔢 ซูโดกุจันทรา 4×4</h2><span id="sudoku-score" class="tag"></span></div><p>เติม 1–4 ไม่ซ้ำในทุกแถว คอลัมน์ และกล่อง 2×2</p><div id="sudoku-board" class="extra-grid four-grid"></div><div id="sudoku-keys" class="extra-keys"></div><p id="sudoku-note" class="puzzle-message"></p><button id="sudoku-new" class="secondary wide">โจทย์ใหม่</button></div>
+    <div class="panel arcade-panel" data-arcade-panel="nonogram" hidden><div class="panel-heading"><h2>🖼️ โนโนแกรมภาพลับ</h2><span id="nonogram-score" class="tag"></span></div><p>เลขบอกจำนวนช่องติดกันที่ต้องเติมในแต่ละแถวและคอลัมน์ ระหว่างกลุ่มต้องเว้นช่อง</p><div class="nonogram-wrap"><div id="nonogram-cols" class="nonogram-cols"></div><div id="nonogram-rows" class="nonogram-rows"></div><div id="nonogram-board" class="extra-grid five-grid"></div></div><div class="input-row"><button id="nonogram-fill" class="primary flex">■ เติม</button><button id="nonogram-cross" class="secondary flex">× กากบาท</button></div><p id="nonogram-note" class="puzzle-message"></p><button id="nonogram-new" class="secondary wide">ภาพใหม่</button></div>
+    <div class="panel arcade-panel" data-arcade-panel="merge" hidden><div class="panel-heading"><h2>🔢 รวมเลข 2048</h2><span id="merge-score" class="tag"></span></div><p>เลื่อนทุกช่องพร้อมกัน เลขเดียวกันชนกันจะรวมเป็นเลขที่ใหญ่ขึ้น</p><div id="merge-board" class="extra-grid four-grid"></div><div class="merge-arrows"><button id="merge-up" aria-label="เลื่อนขึ้น">↑</button><button id="merge-left" aria-label="เลื่อนซ้าย">←</button><button id="merge-down" aria-label="เลื่อนลง">↓</button><button id="merge-right" aria-label="เลื่อนขวา">→</button></div><p id="merge-note" class="puzzle-message"></p><button id="merge-new" class="secondary wide">เริ่มรอบใหม่</button></div>
+    <div class="panel arcade-panel" data-arcade-panel="match" hidden><div class="panel-heading"><h2>💎 เรียงเพชรจันทรา</h2><span id="match-score" class="tag"></span></div><p>แตะเพชรสองช่องติดกันเพื่อสลับ ให้มีสัญลักษณ์เดียวกันเรียงอย่างน้อย 3 ช่อง เก็บ 30 เม็ดใน 15 ครั้ง</p><div id="match-board" class="extra-grid six-grid"></div><p id="match-note" class="puzzle-message"></p><button id="match-new" class="secondary wide">รอบใหม่</button></div>
+    <div class="panel arcade-panel" data-arcade-panel="reflex" hidden><div class="panel-heading"><h2>🌟 จับดาวตก</h2><span id="reflex-score" class="tag">20 วินาที</span></div><p>แตะดาวที่ส่องสว่างให้ทันก่อนมันย้ายตำแหน่ง เก็บ 12 ดาวใน 20 วินาที</p><div id="reflex-board" class="extra-grid four-grid"></div><p id="reflex-note" class="puzzle-message">กดเริ่มเมื่อพร้อม</p><button id="reflex-start" class="primary wide">เริ่มจับดาว</button></div>
+    <div class="panel arcade-panel" data-arcade-panel="packing" hidden><div class="panel-heading"><h2>🧳 จัดกระเป๋าเดินทาง</h2><span id="packing-score" class="tag"></span></div><p>เลือกสิ่งของ หมุนชิ้นได้ แล้วแตะช่องมุมซ้ายบนเพื่อจัดให้ครบโดยไม่ซ้อนกัน แตะชิ้นที่วางแล้วเพื่อนำออก</p><div id="packing-items" class="packing-items"></div><button id="packing-rotate" class="secondary wide">หมุนชิ้นที่เลือก ↻</button><div id="packing-board" class="extra-grid five-grid"></div><p id="packing-note" class="puzzle-message"></p><button id="packing-new" class="secondary wide">จัดกระเป๋าใหม่</button></div>
+    <div class="panel arcade-panel" data-arcade-panel="books" hidden><div class="panel-heading"><h2>📚 จัดชั้นหนังสือ</h2><span id="books-score" class="tag"></span></div><p>แตะหนังสือ 2 เล่มเพื่อสลับตำแหน่ง เรียงสีจากม่วงไปชมพู แล้วแต่ละสีเรียงเลข 1–3</p><div id="book-puzzle" class="book-puzzle"></div><p id="books-note" class="puzzle-message"></p><button id="books-new" class="secondary wide">สับหนังสือ</button></div>
+    <div class="panel arcade-panel" data-arcade-panel="tiles" hidden><div class="panel-heading"><h2>🀄 จับคู่ไพ่จันทรา</h2><span id="tiles-score" class="tag"></span></div><p>จับคู่สัญลักษณ์เหมือนกัน เฉพาะไพ่ที่มีด้านซ้ายหรือขวาเปิดอยู่</p><div id="tiles-board" class="extra-grid six-grid"></div><p id="tiles-note" class="puzzle-message"></p><button id="tiles-new" class="secondary wide">เริ่มใหม่</button></div>
+    <div class="panel arcade-panel" data-arcade-panel="hidden" hidden><div class="panel-heading"><h2>🔍 ค้นของหายในห้องมิสะ</h2><span id="hidden-score" class="tag"></span></div><p id="hidden-target" class="puzzle-message"></p><div id="hidden-board" class="hidden-room"></div><p id="hidden-note" class="puzzle-message"></p><button id="hidden-new" class="secondary wide">ซ่อนของใหม่</button></div>
+    <div class="panel arcade-panel" data-arcade-panel="jigsaw" hidden><div class="panel-heading"><h2>🧩 จิ๊กซอว์ภาพมิสะ</h2><span id="jigsaw-score" class="tag"></span></div><label>เลือกภาพ<select id="jigsaw-theme"><option value="misa">มิสะ</option><option value="town">Moonlight Village</option><option value="room">ห้องนอน</option></select></label><div class="jigsaw-layout"><img id="jigsaw-preview" src="misa.webp" alt="ภาพตัวอย่าง" loading="lazy"><div id="jigsaw-board" class="extra-grid slide-grid"></div></div><p id="jigsaw-note" class="puzzle-message">แตะแผ่นภาพสองช่องเพื่อสลับ</p><button id="jigsaw-new" class="secondary wide">สับภาพใหม่</button></div>
+    <div class="panel arcade-panel" data-arcade-panel="wordhunt" hidden>
+      <div class="panel-heading"><h2>🔤 ซ่อนคำในสมุดมิสะ</h2><span class="tag" id="wordhunt-score"></span></div>
+      <p class="muted">หาคำภาษาอังกฤษจากรายการ แตะตัวอักษรแรกและตัวสุดท้าย หรือลากเป็นเส้นตรง แนวนอน แนวตั้ง แนวทแยง และย้อนกลับ</p>
+      <div class="input-row v12-options"><label class="flex">หมวด<select id="wordhunt-theme"></select></label><label class="flex">ระดับ<select id="wordhunt-level"><option value="easy">สบาย 8×8</option><option value="normal" selected>ปกติ 9×9</option><option value="hard">ยาก 10×10</option></select></label></div>
+      <div id="wordhunt-board" class="wordhunt-board" role="group" aria-label="ตารางค้นหาคำ"></div><div id="wordhunt-list" class="wordhunt-list"></div><p id="wordhunt-note" class="puzzle-message" aria-live="polite"></p>
+      <div class="input-row"><button id="wordhunt-hint" class="secondary flex">คำใบ้</button><button id="wordhunt-new" class="primary flex">สุ่มตารางใหม่</button></div>
+    </div>
+    <div class="panel arcade-panel" data-arcade-panel="scramble" hidden>
+      <div class="panel-heading"><h2>🔠 จัดตัวอักษรให้เป็นคำ</h2><span id="scramble-score" class="tag"></span></div><p class="muted">เรียงตัวอักษรเป็นคำอังกฤษตามคำแปลไทย สุ่ม 5 คำต่อรอบ</p>
+      <p id="scramble-clue" class="word-clue"></p><div id="scramble-answer" class="scramble-answer" aria-label="คำที่เรียง"></div><div id="scramble-letters" class="scramble-letters"></div>
+      <p id="scramble-note" class="puzzle-message" aria-live="polite"></p><div class="input-row"><button id="scramble-undo" class="secondary flex">ย้อนตัวอักษร</button><button id="scramble-check" class="primary flex">ตรวจคำ</button></div>
+      <div class="input-row"><button id="scramble-hint" class="secondary flex">ใบ้ตัวแรก</button><button id="scramble-new" class="secondary flex">สุ่ม 5 คำใหม่</button></div>
+    </div>
+    <div class="panel arcade-panel" data-arcade-panel="crossword" hidden>
+      <div class="panel-heading"><h2>✏️ คำไขว้ของมิสะ</h2><span id="crossword-score" class="tag"></span></div>
+      <p class="muted">เลือกคำใบ้แล้วพิมพ์คำภาษาอังกฤษให้ถูก คำที่เติมแล้วจะตัดกับคำอื่นและช่วยให้เดาง่ายขึ้น</p>
+      <div id="crossword-board" class="crossword-board" aria-label="ตารางคำไขว้"></div><div id="crossword-clues" class="crossword-clues"></div>
+      <p id="crossword-active" class="word-clue"></p><div class="input-row"><input id="crossword-answer" class="flex" type="text" placeholder="คำตอบภาษาอังกฤษ" autocapitalize="characters" autocomplete="off" spellcheck="false" maxlength="10"><button id="crossword-check" class="primary">เติมคำ</button></div><p id="crossword-note" class="puzzle-message" aria-live="polite"></p>
+      <div class="input-row"><button id="crossword-hint" class="secondary flex">คำใบ้</button><button id="crossword-new" class="secondary flex">สุ่มคำไขว้ใหม่</button></div>
+    </div>
+    <div class="panel arcade-panel" data-arcade-panel="code" hidden>
+      <div class="panel-heading"><h2>🔐 ถอดรหัสเครื่องราง</h2><span id="code-score" class="tag"></span></div><p class="muted">เดารหัส 4 สัญลักษณ์ · ✓ ตรงตัวและตำแหน่ง · ◇ มีสัญลักษณ์แต่ผิดตำแหน่ง</p>
+      <label>ระดับ<select id="code-level"><option value="normal">ปกติ · ไม่ซ้ำ</option><option value="hard">ยาก · ซ้ำได้</option></select></label>
+      <div id="code-history" class="code-history"></div><div id="code-guess" class="code-guess"></div><div id="code-keys" class="scramble-letters"></div>
+      <p id="code-note" class="puzzle-message" aria-live="polite"></p><div class="input-row"><button id="code-undo" class="secondary flex">ลบตัวท้าย</button><button id="code-check" class="primary flex">ตรวจรหัส</button></div><button id="code-new" class="secondary wide">สร้างรหัสใหม่</button>
+    </div>
+    <div class="panel arcade-panel" data-arcade-panel="maze" hidden>
+      <div class="panel-heading"><h2>🌀 เขาวงกตจันทรา</h2><span id="maze-score" class="tag"></span></div><p class="muted">พามิสะไปถึงดาวที่มุมขวาล่าง แตะช่องติดกันหรือปุ่มลูกศร</p>
+      <label>ขนาด<select id="maze-level"><option value="7">7×7</option><option value="9">9×9</option><option value="11">11×11</option></select></label>
+      <div id="maze-board" class="maze-board" aria-label="เขาวงกต"></div><div class="merge-arrows maze-arrows"><button id="maze-up" aria-label="ขึ้น">↑</button><button id="maze-left" aria-label="ซ้าย">←</button><button id="maze-down" aria-label="ลง">↓</button><button id="maze-right" aria-label="ขวา">→</button></div>
+      <p id="maze-note" class="puzzle-message" aria-live="polite"></p><button id="maze-new" class="secondary wide">สุ่มเขาวงกตใหม่</button>
+    </div>
+    <div class="panel arcade-panel" data-arcade-panel="lights" hidden>
+      <div class="panel-heading"><h2>💡 ดับดาวให้หมด</h2><span id="lights-score" class="tag"></span></div><p class="muted">แตะดาวหนึ่งช่องเพื่อสลับแสงช่องนั้นรวมถึงบน ล่าง ซ้าย ขวา ทำให้ทุกดวงดับ</p><label>ระดับ<select id="lights-level"><option value="4">4×4</option><option value="5">5×5</option></select></label>
+      <div id="lights-board" class="extra-grid four-grid"></div><p id="lights-note" class="puzzle-message" aria-live="polite"></p><button id="lights-new" class="secondary wide">สุ่มโจทย์ใหม่</button>
+    </div>
+    <div class="panel arcade-panel" data-arcade-panel="mine" hidden>
+      <div class="panel-heading"><h2>💣 ค้นทุ่นลับใต้ทะเล</h2><span id="mine-score" class="tag"></span></div><p class="muted">เปิดช่องปลอดภัยให้ครบ เลขบอกจำนวนทุ่นใน 8 ช่องรอบข้าง กดโหมดธงเพื่อทำเครื่องหมาย ช่องแรกปลอดภัยเสมอ</p>
+      <label>ขนาด<select id="mine-level"><option value="7">7×7 · 7 ทุ่น</option><option value="9">9×9 · 12 ทุ่น</option></select></label><div class="input-row"><button id="mine-mode" class="primary flex">โหมดเปิดช่อง</button><button id="mine-new" class="secondary flex">สุ่มสนามใหม่</button></div>
+      <div id="mine-board" class="mine-board" aria-label="สนามทุ่น"></div><p id="mine-note" class="puzzle-message" aria-live="polite"></p>
+    </div>
+<div class="panel arcade-panel" data-arcade-panel="mahjong" hidden><div class="panel-heading"><h2>🀄 ไพ่มายาจันทรา</h2><span id="w25-daily-mahjong" class="tag">เล่นอิสระ</span></div><p>จับคู่ไพ่ที่เปิดด้านซ้ายหรือขวาและไม่มีไพ่ชั้นบนทับ</p><div id="w25-board-mahjong" class="w25-board"></div><div id="w25-control-mahjong" class="w25-wrap"></div><p class="puzzle-message" id="w25-msg-mahjong" role="status"></p><button id="w25-new-mahjong" class="secondary wide">สุ่มรอบใหม่</button></div>
+<div class="panel arcade-panel" data-arcade-panel="blocks" hidden><div class="panel-heading"><h2>🧱 บล็อกอัญมณี</h2><span id="w25-daily-blocks" class="tag">เล่นอิสระ</span></div><p>เลือกชิ้นบล็อกแล้วแตะตำแหน่งว่าง เคลียร์ให้ครบ 3 แถวหรือคอลัมน์</p><div id="w25-board-blocks" class="w25-board"></div><div id="w25-control-blocks" class="w25-wrap"></div><p class="puzzle-message" id="w25-msg-blocks" role="status"></p><button id="w25-new-blocks" class="secondary wide">สุ่มรอบใหม่</button></div>
+<div class="panel arcade-panel" data-arcade-panel="guess" hidden><div class="panel-heading"><h2>🔤 เดาคำห้าตัว</h2><span id="w25-daily-guess" class="tag">เล่นอิสระ</span></div><p>เดาคำภาษาอังกฤษ 5 ตัวใน 6 ครั้ง สีเขียวถูกตำแหน่ง เหลืองมีตัวอักษรอยู่ผิดตำแหน่ง</p><div id="w25-board-guess" class="w25-board"></div><div id="w25-control-guess" class="w25-wrap"></div><p class="puzzle-message" id="w25-msg-guess" role="status"></p><button id="w25-new-guess" class="secondary wide">สุ่มรอบใหม่</button></div>
+<div class="panel arcade-panel" data-arcade-panel="arrows" hidden><div class="panel-heading"><h2>➡️ ลูกศรทางออก</h2><span id="w25-daily-arrows" class="tag">เล่นอิสระ</span></div><p>แตะลูกศรที่เส้นทางตามหัวลูกศรไม่มีสิ่งกีดขวางจนถึงขอบ</p><div id="w25-board-arrows" class="w25-board"></div><div id="w25-control-arrows" class="w25-wrap"></div><p class="puzzle-message" id="w25-msg-arrows" role="status"></p><button id="w25-new-arrows" class="secondary wide">สุ่มรอบใหม่</button></div>
+<div class="panel arcade-panel" data-arcade-panel="pipes" hidden><div class="panel-heading"><h2>💧 ท่อน้ำสวน</h2><span id="w25-daily-pipes" class="tag">เล่นอิสระ</span></div><p>แตะเพื่อหมุนท่อ เชื่อมทางจากมุมซ้ายบนไปมุมขวาล่าง</p><div id="w25-board-pipes" class="w25-board"></div><div id="w25-control-pipes" class="w25-wrap"></div><p class="puzzle-message" id="w25-msg-pipes" role="status"></p><button id="w25-new-pipes" class="secondary wide">สุ่มรอบใหม่</button></div>
+<div class="panel arcade-panel" data-arcade-panel="service" hidden><div class="panel-heading"><h2>☕ จำออเดอร์คาเฟ่</h2><span id="w25-daily-service" class="tag">เล่นอิสระ</span></div><p>จำลำดับเมนู แล้วกดตามลำดับให้ครบ 6 ออเดอร์</p><div id="w25-board-service" class="w25-board"></div><div id="w25-control-service" class="w25-wrap"></div><p class="puzzle-message" id="w25-msg-service" role="status"></p><button id="w25-new-service" class="secondary wide">สุ่มรอบใหม่</button></div>
+  </section>
+  <section id="studio" class="screen"><div class="page-title"><div><h1>📚 PlayRoom</h1><p>อ่านมังงะ แปลภาษาและจัดการซับ · iPad</p></div><span class="page-icon">📚</span></div><div class="w25-media-hero"><div><h2>ยินดีต้อนรับสู่ PlayRoom</h2><p id="w25-studio-mode"></p></div></div><button class="primary wide" id="w25-studio-enable">เปิดโหมดเต็มรูปแบบสำหรับ iPad</button>
+ <div id="w25-studio-links" hidden><div class="w25-studio-card"><img loading="lazy" src="v25/library.webp" alt=""><div><h3>📖 MangaThai</h3><p>คลังอ่านการ์ตูน รูปภาพและ CBZ/ZIP แปลภาพด้วย AI เมื่อตั้งคีย์เอง</p><a class="primary w25-link" href="studios/mangathai/index.html">📖 เปิด MangaThai</a></div></div><div class="w25-studio-card"><img loading="lazy" src="v25/studio.webp" alt=""><div><h3>💬 SubThai</h3><p>นำเข้าซับ SRT/VTT/LRC และแปลซับด้วยคีย์ของเธอเอง</p><a class="primary w25-link" href="studios/subthai/index.html">💬 เปิด SubThai</a></div></div></div><div class="panel"><h3>ℹ️ ความเข้ากันได้และข้อมูล</h3><p>เว็บสองโปรเจกต์ทำงานแยกจากเกม แคชและข้อมูลแยกกัน คีย์ API ต้องตั้งเองในแต่ละแอป (ส่งเนื้อหาไปผู้ให้บริการเมื่อสั่งแปล) · ไม่มี APK หรือส่วนขยาย Chrome บน iPad · การแปลเสียงจากแอปอื่นแบบซ้อนหน้าจอและการดึงซับ YouTube อาจไม่รองรับ</p><button id="w25-studio-profile" class="secondary wide">ปรับโหมดประสิทธิภาพที่หน้าเลขา</button></div><button class="secondary wide" data-page="home">🏠 Home</button></section>
+  <section id="settings" class="screen">
+    <div class="page-title"><div><h1>⚙️ ตั้งค่ามิสะ</h1><p>ปรับโลกใบเล็กให้เป็นของเธอ</p></div></div>
+    <div class="panel">
+      <label>ชื่อที่อยากให้มิสะเรียก<input id="owner" placeholder="คุณ"></label>
+      <label class="toggle"><span><b>เสียงพูดของมิสะ</b><small>เสียงของกิจกรรมในเครื่อง (แยกจากเสียง AI)</small></span><input type="checkbox" id="voice-toggle"></label>
+      <label class="toggle"><span><b>โหมดประหยัดพลังงาน</b><small>ลดแอนิเมชันบน iPod</small></span><input type="checkbox" id="low-toggle"></label>
+      <label class="toggle"><span><b>เอฟเฟกต์เวทมนตร์</b><small>แสดงประกายเมื่อสัมผัสมิสะ</small></span><input type="checkbox" id="fx-toggle"></label>
+      <label>วันเกิดของเธอ (ไม่ต้องระบุปี)<div class="input-row"><select id="birthday-month" aria-label="เดือนเกิด"></select><select id="birthday-day" aria-label="วันเกิด"></select></div></label><label class="toggle"><span><b>เปลี่ยนชุดตามกิจกรรม</b><small>ใช้ชุดที่ปลดล็อกแล้ว เช่น ชุดทำสวน ชุดเลขา</small></span><input type="checkbox" id="auto-style"></label><button id="back-home" class="primary wide">🏠 กลับห้องมิสะ</button>
+    </div>
+    <div class="panel cloud-panel"><div class="panel-heading"><h2>☁ ซิงก์ข้อมูลคลาวด์</h2><span id="cloud-badge" class="tag">กำลังตรวจสอบ</span></div><p id="cloud-status" aria-live="polite">กำลังอ่านการตั้งค่าเซฟ...</p><p class="muted">เล่นได้ฟรีโดยไม่เชื่อมบัญชีใด ๆ · ถ้าต้องการซิงก์อัตโนมัติ ให้เชื่อม Google Sheets ส่วนตัวผ่าน Apps Script ด้วย URL และคีย์เดียวกันทั้งสองเครื่อง การตั้งค่าเสียงและเอฟเฟกต์แยกตามเครื่อง</p><details class="gh-config"><summary>ตั้งค่า Google Sheets Sync (ไม่บังคับ)</summary><p id="cloud-auth-status"></p><label>URL ของ Apps Script Web app<input id="cloud-endpoint" type="url" placeholder="https://script.google.com/macros/s/…/exec" autocapitalize="none" autocomplete="off" spellcheck="false"></label><label>คีย์ส่วนตัว 64 ตัวอักษร hex<input id="cloud-token" type="password" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="ใส่ MISA_SYNC_TOKEN ของเธอ"></label><p class="muted">ใช้ Apps Script ของชีตที่เธอเป็นเจ้าของเท่านั้น ไม่ต้องแชร์ชีตให้สาธารณะ คีย์เก็บไว้ในเบราว์เซอร์นี้ ไม่รวมในไฟล์เซฟ ห้ามใส่คีย์หรือไฟล์เซฟใน GitHub สาธารณะ เว็บอื่นบนโดเมน GitHub Pages เดียวกันอาจเข้าถึงที่เก็บเบราว์เซอร์ได้</p><div class="input-row"><button class="secondary flex" id="cloud-generate">สร้างคีย์สุ่ม</button><button class="secondary flex" id="cloud-copy-key">คัดลอกคีย์</button></div><div class="input-row"><button class="primary flex" id="cloud-connect">เชื่อมต่อ</button><button class="secondary flex" id="cloud-disconnect">ยกเลิก</button></div></details><button class="primary wide" id="sync-now">ซิงก์ตอนนี้</button><div id="cloud-conflict" hidden><p>พบเซฟคนละเวอร์ชัน เลือกว่าจะเล่นต่อด้วยข้อมูลชุดไหน ระบบไม่รวมเซฟสองชุดอัตโนมัติ</p><div class="input-row"><button class="secondary flex" id="cloud-use">ใช้เซฟคลาวด์</button><button class="secondary flex" id="cloud-keep">ใช้เซฟเครื่องนี้</button></div><p class="muted" id="cloud-detail"></p></div><button class="secondary wide" id="cloud-backup" hidden>ดาวน์โหลดเซฟก่อนซิงก์/นำเข้า</button></div>
+    <div class="panel shortcut-panel"><h2>🎙️ เรียกมิสะด้วย Siri</h2><p>สร้างคำสั่งลัดบน iPod หรือ iPad เพื่อเปิดเข้าหน้าเลขามิสะทันที</p><label>ลิงก์สำหรับคำสั่งลัด<input id="shortcut-url" type="url" readonly aria-label="ลิงก์เปิดหน้าคุยกับมิสะ"></label><div class="input-row shortcut-actions"><button id="copy-shortcut" class="primary flex">คัดลอกลิงก์</button><button id="try-shortcut" class="secondary flex">เปิดหน้าเลขา</button></div><ol><li>เปิดแอปคำสั่งลัด (Shortcuts) แล้วกด +</li><li>เพิ่มการทำงาน URL แล้ววางลิงก์ด้านบน</li><li>เพิ่มการทำงาน เปิด URL (Open URLs)</li><li>ตั้งชื่อคำสั่งลัดว่า “มิสะ” แล้วพูด “หวัดดี Siri มิสะ”</li></ol><p class="muted">Siri จะเปิดหน้าเว็บ แต่ไม่ได้ฟังเสียงตลอดเวลา อาจต้องปลดล็อกเครื่องก่อน</p></div>
+    <div class="panel"><h2>📱 วิธีเล่นบน iPod และ iPad</h2><button type="button" id="install-settings" class="primary wide" aria-controls="install-guide" aria-expanded="false">＋ ติดตั้งลงหน้าจอหลัก</button><p id="install-settings-status" class="muted">เลือกวิธีติดตั้งที่เหมาะกับเครื่องนี้</p><p class="muted">เซฟในเครื่องทำงานได้แม้ออฟไลน์หลังโหลดเกมครบครั้งแรก · ใช้ปุ่มสำรองข้อมูลเพื่อส่งไฟล์ผ่าน AirDrop หรือ iCloud Drive แล้วนำเข้าอีกเครื่อง หรือเลือกเชื่อม Google Sheets เพื่อซิงก์อัตโนมัติ</p><button class="secondary wide" id="export-save">สำรองข้อมูลเกม</button><label class="file-label">นำเข้าข้อมูลเกม<input id="import-save" type="file" accept=".json,application/json"></label></div>
+    <div class="panel"><h2>🤖 เปิดสมองและเสียง AI</h2><ol><li>ขอ API Key ที่ <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer">Google AI Studio</a></li><li>เปิด Apps Script ของชีตเดิม แล้วแทนที่ Code.gs ด้วยไฟล์ V25</li><li>Project Settings → Script Properties: เพิ่ม <code>GEMINI_API_KEY</code> (คีย์จริง), ตั้ง <code>GEMINI_MODEL</code> เป็น <code>gemini-3.5-flash-lite</code></li><li>หากต้องการเสียง AI ตั้ง <code>MISA_TTS_ENABLED</code> เป็น <code>true</code></li><li>Deploy → Manage deployments → Edit → New version → Deploy (เก็บ URL เดิม)</li><li>กลับมาเปิดหน้าเลขา → คุย AI → ทดสอบเสียง</li></ol><p class="muted">ไม่ต้องส่งคีย์ API ให้มิสะในช่องแชท ไม่ฝังคีย์ใน GitHub ตั้งเพดานแชท 40 และเสียง 15 ต่อวันไว้ที่เซิร์ฟเวอร์ ปรับได้ผ่าน Script Properties; Google อาจมีโควตาต่ำกว่านี้ บัญชีที่เปิด billing อาจเสียค่าใช้จ่าย</p></div><div class="panel"><h2>📋 ความสามารถในรุ่นนี้</h2><p>โหมดเลขาในเครื่องยังทำงานเหมือนเดิม โหมดคุย AI เป็นทางเลือกผ่าน Gemini API ต้องมีคีย์ที่ตั้งไว้บนเซิร์ฟเวอร์ก่อน จึงจะรับคำตอบออนไลน์ได้ ข้อความในโหมด AI จะส่งไปยังผู้ให้บริการ ความจำ ชื่อ และงานวันนี้จะถูกส่งเฉพาะเมื่อเปิดสวิตช์ให้ AI ใช้ไว้; หากเชื่อมซิงก์ เซฟรวมแชทและความจำไปยังชีตส่วนตัว ระบบเตือนทำงานเฉพาะขณะเปิดแอป</p></div>
+  </section>
+</main>
+<nav class="nav" aria-label="เมนูเกม">
+  <button data-page="home" class="selected"><span>🏠</span>Home</button>
+  <button data-page="assistant"><span>📝</span>Secretary</button>
+  <button data-page="world"><span>🏘️</span>Moonlight Village</button>
+  
+  <button data-page="games"><span>🎮</span>Arcade</button>
+</nav>
+<div id="toast" role="status"></div>
+</div>
+<section id="standby30" class="standby30" hidden aria-label="Misa Secretary Standby">
+ <header><button id="standby-close" class="secondary">‹ Back</button><span>Misa Secretary</span><button id="standby-quiet" class="secondary">🔊 เสียง</button></header>
+ <div class="standby30-time"><strong id="standby-clock">--:--</strong><span id="standby-date"></span><small id="standby-weather">🌙 พร้อมช่วยงาน</small></div>
+ <div class="standby30-stage"><img id="standby-misa" src="v31/secretary-folder.webp" alt="มิสะจิบิเต็มตัว" loading="lazy"></div>
+ <div class="standby30-message" id="standby-reply" role="status">ค่ะที่รัก! มิสะอยู่ตรงนี้ค่ะ ♡</div>
+ <div class="standby30-controls"><button id="standby-listen" class="primary" type="button">🎙 เปิดฟังชื่อมิสะ</button><button id="standby-chat" class="secondary" type="button">💬 แชท</button></div>
+ <p id="standby-listen-state" class="standby30-note">เปิดไมค์เฉพาะหน้า Standby · ระบบถอดเสียงเบราว์เซอร์อาจประมวลผลออนไลน์</p>
+ <form id="standby-form" class="input-row"><input id="standby-input" maxlength="500" placeholder="มิสะ 3+2 เท่ากับเท่าไหร่" aria-label="คำสั่งมิสะ" required><button class="primary" type="submit">ส่ง</button></form>
+ <div class="standby30-quick"><button id="standby-awake">☀️ Keep awake</button><button id="standby-ai">⌨ Local</button></div><div class="standby30-quick"><button id="standby-tasks">✓ Tasks</button><button id="standby-focus">⌛ Focus</button><button id="standby-weather-btn">🌦️ Weather</button><button id="standby-game">🏘️ Village</button></div>
+</section>
+<script src="install.js?v=32gs1"></script>
+<script src="app.js?v=32gs1"></script>
+</body></html>

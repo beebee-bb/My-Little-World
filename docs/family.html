@@ -1,0 +1,21 @@
+<!DOCTYPE html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#211622"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="manifest" href="manifest.json"><link rel="icon" href="icon.png"><link rel="stylesheet" href="family.css?v=32gs1"><title>Moonlight Village · My Little World</title></head>
+<body><main class="village">
+<header class="top"><button id="family-back" class="game-back" type="button" aria-label="Back / ย้อนกลับ">‹ Back</button><div><p class="eyebrow">MY LITTLE WORLD</p><h1>Moonlight Village</h1></div><button id="connect-toggle" type="button">👥 Family / Party</button></header>
+<div class="status"><span id="mode-chip">🏠 ทดลองในเครื่อง</span><span id="coin-chip">◈ 260</span><button id="refresh" hidden>↻ ซิงก์</button></div>
+<div id="weather29" aria-label="Village climate"></div>
+<section id="connect-panel" class="panel" hidden>
+<h2>🔐 ห้องครอบครัวส่วนตัว</h2><p>ไม่ใช่ห้องสาธารณะ ใช้ Google Sheets ของเจ้าของบ้าน และรหัสสมาชิกแยกกัน 4 คน ไม่แชร์เซฟเลขาหรือข้อมูลส่วนตัว</p>
+<label>ลิงก์ Apps Script (/exec)<input id="endpoint" type="url" autocomplete="off" placeholder="https://script.google.com/macros/s/.../exec"></label>
+<label>รหัสสมาชิก 64 ตัวอักษร<input id="member-key" type="password" autocomplete="off" placeholder="รหัสจากเจ้าของหมู่บ้าน"></label>
+<div class="actions"><button id="join" class="primary">เข้าหมู่บ้าน</button><button id="leave" hidden>ออกจากหมู่บ้านออนไลน์</button></div>
+<details><summary>เจ้าของบ้าน · สร้างหมู่บ้าน / เปลี่ยนรหัส</summary><p>ติดตั้งไฟล์ Apps Script V32 และ setupMisa ก่อน รหัสเจ้าของคือ MISA_SYNC_TOKEN เดิม <b>อย่าส่งให้เพื่อน</b></p><label>รหัสเจ้าของ<input id="owner-key" type="password" autocomplete="off"></label><div class="actions"><button id="create">สร้างหมู่บ้าน</button><select id="rotate-actor"><option value="misa">มิสะ</option><option value="kaito">ไคโตะ</option><option value="lilith">ลิลิธ</option><option value="eric">เอริค</option></select><button id="rotate">เปลี่ยนรหัสสมาชิก</button></div><div id="invites"></div></details>
+<p class="muted">โหมดทดลองแยกจากออนไลน์ ไม่ส่งเซฟทดลองทับหมู่บ้านจริง สามารถกลับไปเล่นแบบออฟไลน์ได้</p>
+</section>
+<div class="roster" id="roster" aria-label="เลือกตัวละคร"></div>
+<section class="stage" id="stage" aria-label="ฉากหมู่บ้าน"><img class="bg" id="scene" alt=""><div id="stage-sprites" class="sprites"></div><div id="scene-decor" class="scene-decor"></div><div class="scene-caption"><strong id="scene-title"></strong><span id="scene-line"></span></div></section>
+<section class="map-panel" aria-label="แผนที่หมู่บ้าน"><div class="sectionhead"><h2>🗺️ Village Map</h2><small>เลือกจุดหมายบนแผนที่</small></div><div class="family-world-map"><img src="town.webp" alt="แผนที่หมู่บ้านจันทรา"><button data-zone="mine" style="left:27%;top:14%">⛏️ Mine</button><button data-zone="forest" style="left:73%;top:13%">🌲 Forest</button><button data-zone="home" style="left:15%;top:35%">🛋️ Family</button><button data-zone="market" style="left:49%;top:29%">🛍️ Market</button><button data-zone="fish" style="left:82%;top:38%">🎣 Pond</button><button data-zone="plots" style="left:15%;top:76%">🌱 Garden</button><button data-zone="animals" style="left:49%;top:78%">🐔 Farm</button><button data-zone="arcade" style="left:83%;top:77%">🎮 Arcade</button></div><div id="districts" class="district-tabs"></div><nav class="zones" id="zones" aria-label="พื้นที่หมู่บ้าน"></nav></section>
+<div role="status" aria-live="polite" id="notice"></div>
+<section class="panel" id="activity"></section>
+<section class="panel" id="family-history-panel"><div class="sectionhead"><h2>📜 Family Journal</h2><span class="muted" id="revision"></span></div><div id="work-board" class="work"></div><div id="history"></div></section>
+<footer><a href="party.html">🎭 Party Animation Demo</a><span>V32 · เซฟหมู่บ้านแยกจากเซฟส่วนตัว</span></footer>
+</main><nav class="family-bottom" aria-label="เมนูเกม"><a href="./#home"><span>🏠</span>Home</a><a href="./#assistant"><span>📝</span>Secretary</a><button id="map-open" type="button"><span>🏘️</span>Moonlight Village</button><a href="./?from=family#games"><span>🎮</span>Arcade</a></nav><script src="family-engine.js?v=32gs1"></script><script src="family.js?v=32gs1"></script></body></html>

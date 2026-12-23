@@ -1,0 +1,71 @@
+/* Misa V15: optional PWA setup, no APIs or user data touched. */
+(function(){
+'use strict';
+var $=function(id){return document.getElementById(id)};
+var buttons=[$('install-home'),$('install-settings')];
+var guide=$('install-guide'),status=$('install-guide-status'),nativeButton=$('install-native'),pending=null,installedEvent=false,invoker=null,inPrompt=false;
+var base=new URL('./',location.href);
+var isSecure=window.isSecureContext!==false&&(base.protocol==='https:'||base.protocol==='http:'&&['localhost','127.0.0.1','[::1]'].indexOf(base.hostname)>=0);
+var ua=navigator.userAgent||'',platform=navigator.platform||'',apple=/iPhone|iPad|iPod/.test(ua)||(platform==='MacIntel'&&Number(navigator.maxTouchPoints)>1),android=/Android/i.test(ua);
+var nonSafari=/CriOS|FxiOS|EdgiOS|OPiOS|GSA|DuckDuckGo|Line\/|FBAV|Instagram/i.test(ua)||!(/Safari\//.test(ua));
+var query=window.matchMedia?window.matchMedia('(display-mode: standalone)'):null;
+function standalone(){return navigator.standalone===true||!!(query&&query.matches)}
+function update(){
+ var installed=standalone()||installedEvent;
+ $('install-home').hidden=installed;
+ $('install-settings').textContent=installed?'✓ ติดตั้งแล้ว · ดูวิธีและออฟไลน์':'＋ ติดตั้งลงหน้าจอหลัก';
+ $('install-settings-status').textContent=installed?'ติดตั้งแล้ว หรือกำลังเปิดเป็นเว็บแอป':!isSecure?'ต้องเปิดผ่าน HTTPS ก่อนติดตั้ง':apple?'Safari → แชร์ → เพิ่มไปยังหน้าจอโฮม':pending?'พร้อมเปิดหน้าติดตั้งของเบราว์เซอร์':'แตะเพื่อดูวิธีติดตั้งบนเครื่องนี้';
+ $('install-apple').hidden=installed||!isSecure||!apple;
+ $('install-android').hidden=installed||!isSecure||apple||!android;
+ $('install-desktop').hidden=installed||!isSecure||apple||android;
+ $('install-unavailable').hidden=installed||isSecure;
+ $('install-done').hidden=!installed;
+ $('install-safari-tip').hidden=!apple||!nonSafari;
+ nativeButton.hidden=installed||!isSecure||apple||!pending;
+ nativeButton.disabled=inPrompt;
+ status.textContent=installed?'My Little World is installed ♡':!isSecure?'ต้องเปิดลิงก์ HTTPS ก่อนนะคะ':apple?'ทำ 3 ขั้นตอนใน Safari':pending?'เครื่องนี้พร้อมติดตั้งผ่านเบราว์เซอร์':'ทำตามวิธีของเบราว์เซอร์';
+ $('install-check-offline').disabled=!isSecure;
+ $('install-copy').disabled=!isSecure;
+}
+function setExpanded(open){guide.hidden=!open;buttons.forEach(function(b){b.setAttribute('aria-expanded',String(open))})}
+function show(e){invoker=e&&e.currentTarget||$('install-home');update();setExpanded(true);try{guide.scrollIntoView({block:'start',behavior:'auto'});$('install-close').focus()}catch(err){}}
+function close(){setExpanded(false);try{if(invoker&&!invoker.hidden)invoker.focus()}catch(e){}}
+function fallbackCopy(input){try{input.focus();input.select();input.setSelectionRange(0,input.value.length);if(document.execCommand&&document.execCommand('copy')){status.textContent='คัดลอกลิงก์แล้วค่ะ';return}}catch(e){}status.textContent='แตะค้างที่ลิงก์ แล้วเลือกคัดลอกนะคะ'}
+function copy(){var input=$('install-url');if(!isSecure)return;if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(input.value).then(function(){status.textContent='คัดลอกลิงก์แล้วค่ะ'},function(){fallbackCopy(input)})}else fallbackCopy(input)}
+function requestNative(){
+ if(inPrompt||!pending||apple||!isSecure||standalone())return;
+ var p=pending;pending=null;inPrompt=true;nativeButton.disabled=true;
+ // prompt() is called synchronously inside the real click handler.
+ try{
+  var result=p.prompt();
+  Promise.resolve(result).then(function(v){return v&&v.outcome?v:p.userChoice}).then(function(choice){inPrompt=false;update();if(!installedEvent&&!standalone())status.textContent=choice&&choice.outcome==='accepted'?'ยืนยันคำขอติดตั้งแล้ว · รอให้เบราว์เซอร์สร้างไอคอน':'ยังไม่ได้ติดตั้ง · ใช้เมนูเบราว์เซอร์เมื่อต้องการ';},function(){inPrompt=false;update();status.textContent='เปิดหน้าติดตั้งไม่ได้ · ทำตามขั้นตอนด้านล่างแทน'});
+ }catch(e){inPrompt=false;update();status.textContent='เปิดหน้าติดตั้งไม่ได้ · ทำตามขั้นตอนด้านล่างแทน'}
+}
+var precache=["v29/npc-ivy.webp","v29/npc-lucien.webp","v29/npc-magnus.webp","v29/npc-selene.webp","v29/tree-apple.webp","v29/tree-cherry.webp","v29/tree-lemon.webp","v29/tree-mango.webp","v29/tree-orange.webp","v29/tree-peach.webp","v29/tree-pear.webp","v29/tree-plum.webp","v281/pond.webp","v281/creek.webp","v281/cove.webp","v281/moon.webp","v281/kaito-lounge.webp","v281/misa-chew.webp","v281/kaito-chew.webp","v281/lilith-chew.webp","v281/eric-chew.webp","./",".nojekyll","animal-chicken.webp","animal-goat.webp","animal-alpaca.webp","animal-quail.webp","animal-rabbit.webp","pet-fox.webp","pet-owl.webp","pet-hedgehog.webp","pet-hamster.webp","animal-cow.webp","animal-duck.webp","animal-sheep.webp","app.js?v=32gs1","apple-touch-icon.png","bath-rinse.webp","bath-shower.webp","bath-soap.webp","bath-towel.webp","crop-apple.webp","crop-berry.webp","crop-carrot.webp","crop-lavender.webp","crop-moon.webp","crop-rice.webp","crop-rose.webp","crop-seedling.webp","crop-tomato.webp","farm-scene.webp","fish-amberPerch.webp","fish-coralClown.webp","fish-lanternFish.webp","fish-minnow.webp","fish-pearlFish.webp","fish-roseKoi.webp","fish-sapphireTang.webp","fish-silverfish.webp","fish-speckleTrout.webp","fish-starfish.webp","fish-violetBetta.webp","garden-scene.webp","icon-512.png","icon-maskable-512.png","icon.png","index.html","install.js?v=32gs1","manifest.json","misa-bath.webp","misa-eat-chew.webp","misa-eat-open.webp","misa-pet.webp","misa-sleep.webp","misa.webp","pet-bat.webp","pet-cat.webp","pet-dog.webp","pet-rabbit.webp","play-clap.webp","play-dance.webp","play-heart.webp","play-jump.webp","play-read.webp","play-wave.webp","pond-scene.webp","room-bathroom.webp","room-kitchen.webp","room-living.webp","room.webp","secretary/s01.webp","secretary/s02.webp","secretary/s03.webp","secretary/s04.webp","secretary/s05.webp","secretary/s07.webp","secretary/s08.webp","secretary/s10.webp","secretary/s11.webp","secretary/s12.webp","secretary/s13.webp","secretary/s14.webp","secretary/s16.webp","secretary/s19.webp","secretary/s21.webp","secretary/s22.webp","secretary/s24.webp","secretary/s25.webp","secretary/s26.webp","secretary/s27.webp","secretary/s28.webp","secretary/s30.webp","secretary/s31.webp","secretary/s35.webp","secretary/s36.webp","secretary/s38.webp","secretary/s40.webp","style.css?v=32gs1","tarot/00.webp","tarot/01.webp","tarot/02.webp","tarot/03.webp","tarot/04.webp","tarot/05.webp","tarot/06.webp","tarot/07.webp","tarot/08.webp","tarot/09.webp","tarot/10.webp","tarot/11.webp","tarot/12.webp","tarot/13.webp","tarot/14.webp","tarot/15.webp","tarot/16.webp","tarot/17.webp","tarot/18.webp","tarot/19.webp","tarot/20.webp","tarot/21.webp","tarot/22.webp","tarot/23.webp","tarot/24.webp","tarot/25.webp","tarot/26.webp","tarot/27.webp","tarot/28.webp","tarot/29.webp","tarot/30.webp","tarot/31.webp","tarot/32.webp","tarot/33.webp","tarot/34.webp","tarot/35.webp","tarot/36.webp","tarot/37.webp","tarot/38.webp","tarot/39.webp","tarot/40.webp","tarot/41.webp","tarot/42.webp","tarot/43.webp","tarot/44.webp","tarot/45.webp","tarot/46.webp","tarot/47.webp","tarot/48.webp","tarot/49.webp","tarot/50.webp","tarot/51.webp","tarot/52.webp","tarot/53.webp","tarot/54.webp","tarot/55.webp","tarot/56.webp","tarot/57.webp","tarot/58.webp","tarot/59.webp","tarot/60.webp","tarot/61.webp","tarot/62.webp","tarot/63.webp","tarot/64.webp","tarot/65.webp","tarot/66.webp","tarot/67.webp","tarot/68.webp","tarot/69.webp","tarot/70.webp","tarot/71.webp","tarot/72.webp","tarot/73.webp","tarot/74.webp","tarot/75.webp","tarot/76.webp","tarot/77.webp","town.webp","v13/home-bookshelf.webp","v13/home-catcushion.webp","v13/home-cupboard.webp","v13/home-hanging.webp","v13/home-loveseat.webp","v13/home-moonclock.webp","v13/home-oval.webp","v13/home-vanity.webp","v13/tank-arch.webp","v13/tank-castle.webp","v13/tank-chest.webp","v13/tank-coral.webp","v13/tank-moon.webp","v13/tank-rock.webp","v13/tank-seaweed.webp","v13/tank-shell.webp","v19/cafe.webp","v19/cove.webp","v19/creek.webp","v19/home-crystalCabinet.webp","v19/home-phone.webp","v19/home-roseLantern.webp","v19/home-teaTray.webp","v19/misa-blink.webp","v19/moon.webp","v19/outfit-barista.webp","v19/outfit-winter.webp","v25/beach.webp","v25/cave.webp","v25/forest.webp","v25/greenhouse.webp","v25/library.webp","v25/market.webp","v25/meadow.webp","v25/studio.webp","v8/decor-bed.webp","v8/decor-chair.webp","v8/decor-desk.webp","v8/decor-lamp.webp","v8/decor-moonframe.webp","v8/decor-plant.webp","v8/decor-rug.webp","v8/decor-sofa.webp","v8/decor-wardrobe.webp","v8/food-applepie.webp","v8/food-carrotsoup.webp","v8/food-eggrice.webp","v8/food-fishgrill.webp","v8/food-pancakes.webp","v8/food-ricepudding.webp","v8/npc-luna.webp","v8/npc-noel.webp","v8/npc-oliver.webp","v8/npc-raven.webp","v8/outfit-farmer.webp","v8/outfit-festival.webp","v8/outfit-pajamas.webp","v8/outfit-secretary.webp","party.html","party.css?v=32gs1","party.js?v=32gs1","party/eric/catch.webp","party/eric/clap.webp","party/eric/dance.webp","party/eric/fish.webp","party/eric/heart.webp","party/eric/idle.webp","party/eric/jump.webp","party/eric/open.webp","party/eric/read.webp","party/eric/rinse.webp","party/eric/seed.webp","party/eric/shower.webp","party/eric/sleep.webp","party/eric/soap.webp","party/eric/towel.webp","party/eric/water.webp","party/eric/wave.webp","party/eric/win.webp","party/kaito/catch.webp","party/kaito/chew.webp","party/kaito/clap.webp","party/kaito/dance.webp","party/kaito/fish.webp","party/kaito/heart.webp","party/kaito/idle.webp","party/kaito/jump.webp","party/kaito/open.webp","party/kaito/read.webp","party/kaito/rinse.webp","party/kaito/seed.webp","party/kaito/shower.webp","party/kaito/sleep.webp","party/kaito/soap.webp","party/kaito/towel.webp","party/kaito/water.webp","party/kaito/wave.webp","party/kaito/win.webp","party/lilith/catch.webp","party/lilith/clap.webp","party/lilith/dance.webp","party/lilith/fish.webp","party/lilith/heart.webp","party/lilith/idle.webp","party/lilith/jump.webp","party/lilith/open.webp","party/lilith/read.webp","party/lilith/rinse.webp","party/lilith/seed.webp","party/lilith/shower.webp","party/lilith/sleep.webp","party/lilith/soap.webp","party/lilith/towel.webp","party/lilith/water.webp","party/lilith/wave.webp","party/lilith/win.webp","party/eric/signature1.webp","party/eric/signature2.webp","party/kaito/signature1.webp","party/kaito/signature2.webp","party/lilith/signature1.webp","party/lilith/signature2.webp","party/misa/signature1.webp","party/misa/signature2.webp","party/misa/seed.webp","party/misa/water.webp","party/misa/fish.webp","family.html","family.css?v=32gs1","family.js?v=32gs1","family-engine.js?v=32gs1","family/animals.webp","family/dining.webp","family/aquarium.webp","family/pets.webp","family/arcade.webp","family/eric-farmer.webp","family/eric-festival.webp","family/eric-fishing.webp","family/eric-formal.webp","family/eric-pajamas.webp","family/eric-winter.webp","family/kaito-farmer.webp","family/kaito-festival.webp","family/kaito-fishing.webp","family/kaito-formal.webp","family/kaito-pajamas.webp","family/kaito-winter.webp","family/lilith-farmer.webp","family/lilith-festival.webp","family/lilith-fishing.webp","family/lilith-formal.webp","family/lilith-pajamas.webp","family/lilith-winter.webp","family/mine.webp","family/orchard.webp","family/plots.webp","family/room-eric.webp","family/room-kaito.webp","family/room-lilith.webp","family/workshop.webp","v28/eric-cook.webp","v28/eric-dine.webp","v28/eric-gather.webp","v28/eric-lounge.webp","v28/eric-mine.webp","v28/eric-search.webp","v28/greenhouse.webp","v28/kaito-cook.webp","v28/kaito-dine.webp","v28/kaito-gather.webp","v28/kaito-lounge.webp","v28/kaito-mine.webp","v28/kaito-search.webp","v28/kitchen.webp","v28/library.webp","v28/lilith-cook.webp","v28/lilith-dine.webp","v28/lilith-gather.webp","v28/lilith-lounge.webp","v28/lilith-mine.webp","v28/lilith-search.webp","v28/misa-cook.webp","v28/misa-dine.webp","v28/misa-gather.webp","v28/misa-lounge.webp","v28/misa-mine.webp","v28/misa-search.webp","v28/pond.webp","v28/lounge.webp","v31/secretary-clipboard.webp","v31/office.webp","v31/secretary-review.webp","v31/secretary-idea.webp","v31/secretary-glasses.webp","v31/secretary-wave.webp","v31/secretary-folder.webp"];
+function checkOffline(){
+ var out=$('install-offline-status'),b=$('install-check-offline');
+ if(!isSecure||!navigator.serviceWorker||!window.caches){out.textContent='เบราว์เซอร์นี้ยังตรวจแคชออฟไลน์ไม่ได้';return}
+ b.disabled=true;out.textContent='กำลังตรวจไฟล์แคชของเกม…';
+ var cacheName='misa-github-v32gs1-'+base.href;
+ Promise.all([navigator.serviceWorker.getRegistration(base.href),window.caches.keys()]).then(function(arr){
+  if(arr[1].indexOf(cacheName)<0)return {ready:false,n:0};
+  return window.caches.open(cacheName).then(function(c){return c.keys()}).then(function(keys){
+   var seen={};keys.forEach(function(k){seen[k.url]=true});
+   var n=precache.filter(function(x){return seen[new URL(x,base.href).href]}).length;
+   return {ready:!!(arr[0]&&arr[0].active&&navigator.serviceWorker.controller)&&n===precache.length,n:n}
+  })
+ }).then(function(r){out.textContent=r.ready?'พร้อมเล่นออฟไลน์ · ตรวจพบไฟล์แคช V28 ครบ '+r.n+' รายการ (เบราว์เซอร์อาจล้างแคชภายหลัง)':'พบไฟล์ '+r.n+'/'+precache.length+' · เปิดเว็บผ่านอินเทอร์เน็ตและรีเฟรช แล้วตรวจอีกครั้ง';b.disabled=false},function(){out.textContent='ตรวจแคชไม่ได้ · ลองเปิดด้วย Safari หรือ Chrome บนลิงก์ HTTPS';b.disabled=false})
+}
+$('install-url').value=isSecure?base.href:'';
+buttons.forEach(function(b){b.addEventListener('click',show)});
+$('install-close').addEventListener('click',close);
+$('install-copy').addEventListener('click',copy);
+nativeButton.addEventListener('click',requestNative);
+$('install-check-offline').addEventListener('click',checkOffline);
+window.addEventListener('beforeinstallprompt',function(e){if(!apple&&isSecure&&!standalone()){e.preventDefault();pending=e;update()}});
+window.addEventListener('appinstalled',function(){installedEvent=true;pending=null;inPrompt=false;update()});
+window.addEventListener('pageshow',update);
+if(query){if(query.addEventListener)query.addEventListener('change',update);else if(query.addListener)query.addListener(update)}
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!guide.hidden)close()});
+update();
+})();

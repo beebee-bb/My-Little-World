@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="th"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#211622">
+<meta name="apple-mobile-web-app-capable" content="yes"><link rel="manifest" href="manifest.json"><link rel="icon" href="icon.png"><link rel="stylesheet" href="party.css?v=32gs1">
+<title>Party · My Little World</title></head>
+<body><main class="party">
+<header class="party-header"><a class="back game-back" href="family.html?zone=map" aria-label="Back to Village Map / ย้อนกลับ">‹ Back</a><div><h1>Party <span>✦</span> Room</h1><p>My Little World</p></div><button id="motion-toggle" class="small-btn" type="button" aria-pressed="false">✨ เอฟเฟกต์</button></header>
+<div class="stage" id="party-stage" data-effect="" aria-label="ฉากกิจกรรมปาร์ตี้">
+ <span id="party-scene" class="scene-name">🛋️ ห้องนั่งเล่น</span><div id="cast" class="cast"></div><div id="party-fx" class="fx" aria-hidden="true"></div>
+ <span id="party-task" class="task-label" hidden></span>
+</div>
+<a class="party-online32" href="family.html?zone=home&amp;connect=1">👥 เล่น Party ออนไลน์ใน Family Mode</a><div class="dialogue"><div><b id="party-speaker"></b><p id="party-line" aria-live="polite">วันนี้มาเล่นด้วยกันนะ!</p></div><button id="party-group" class="group-btn" type="button" aria-pressed="true">👥 ทั้งปาร์ตี้</button></div>
+<div class="roster" id="roster" aria-label="เลือกตัวละคร"></div>
+<section class="actions"><h2>🏠 กิจกรรมในบ้าน</h2><div class="action-grid" id="home-actions"></div></section>
+<section class="actions"><h2>🛁 อาบน้ำ</h2><div class="action-grid" id="bath-actions"></div></section>
+<section class="actions"><h2>🌱 สวน & บ่อตกปลา</h2><div class="action-grid" id="outside-actions"></div><div id="fishing-track" class="fishing-track" hidden><div class="target"></div><div class="marker" id="fishing-marker"></div></div></section>
+<footer>โหมดทดลองแอนิเมชันบนเครื่องนี้ · ไม่เปลี่ยนเซฟเกม · เล่นร่วมกันจริงใช้ Family Mode</footer>
+</main><script src="party.js?v=32gs1"></script></body></html>
