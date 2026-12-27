@@ -699,3 +699,40 @@ body.standby30-active{overflow:hidden}
 @media(min-width:800px){.secretary-stage{min-height:345px}.secretary-face-btn{max-width:330px;width:35%}.secretary-face-btn img{max-height:340px}.secretary-welcome{padding:24px}}
 @media(max-width:370px){.secretary-stage{min-height:210px}.secretary-face-btn{max-width:145px}.secretary-face-btn img{max-height:215px}.secretary-welcome{gap:4px;padding:8px 8px 8px 0}}
 @media(max-height:590px){.standby-action37{font-size:10px}.standby-action37 button{min-height:28px}}
+
+/* V38.3: portrait-first, full-height secretary, compact controls, non-layout overlay sheets. */
+.standby30.standby383{display:flex;justify-content:flex-start;gap:5px;overflow:hidden;box-sizing:border-box;padding:max(6px,env(safe-area-inset-top)) 10px max(8px,env(safe-area-inset-bottom));font-size:16px}
+.standby383 .standby383-head{height:auto;min-height:46px;max-width:680px;flex:none;gap:6px;align-items:center;justify-content:space-between;position:relative;inset:auto}
+.standby383 .standby383-head>button{font-size:15px;min-width:44px;min-height:44px;padding:7px 9px;flex:none;white-space:nowrap}
+.standby383 .standby30-time{margin:0;min-width:0;flex:1;gap:0}
+.standby383 .standby30-time strong{font-size:clamp(32px,10vw,52px);line-height:1.02}
+.standby383 .standby30-time span{font-size:13px;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.standby383 .standby383-weather{font-size:13px;line-height:1.25;max-width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;text-align:center;flex:none;color:#f7dfed;text-shadow:0 2px 5px #1c1423}
+.standby383 .standby30-stage{position:relative;flex:1 1 0;min-height:0;width:100%;max-width:1000px;padding:0;overflow:hidden;align-items:stretch;justify-content:center}
+.standby383 #standby-character383{position:absolute;inset:0;width:100%;height:100%;min-width:0;min-height:0;background:none;border:0;box-shadow:none;border-radius:0;padding:0 0 3px;display:flex;align-items:flex-end;justify-content:center;touch-action:manipulation}
+.standby383 .standby30-stage img{width:100%;height:100%;max-height:none;max-width:none;object-fit:contain;object-position:50% 100%;pointer-events:none;display:block}
+.standby383 .standby30-message{flex:0 0 auto;box-sizing:border-box;width:100%;min-height:40px;max-height:60px;padding:7px 9px;font-size:15px;line-height:1.35;overflow:auto;overscroll-behavior:contain;background:#211725ef;border-radius:12px}
+.standby383 #standby-mainstatus383{font-size:12px;margin:0;line-height:1.3;min-height:16px;max-height:32px;overflow:auto;flex:none;width:100%;max-width:600px}
+.standby383-bar{display:flex;gap:6px;width:100%;max-width:600px;flex:none}
+.standby383-bar button{flex:1;min-width:0;min-height:44px;font-size:15px;padding:6px 3px;white-space:nowrap}
+.standby383-bar #standby-talk383{flex:1.35}
+.standby383-bar #standby-cancel383{font-size:13px}
+.standby383-shade{position:absolute;inset:0;width:100%;height:100%;background:#0c0716a8;border:0;border-radius:0;padding:0;z-index:5}
+.standby383-sheet{position:absolute;left:50%;transform:translateX(-50%);bottom:max(8px,env(safe-area-inset-bottom));z-index:6;box-sizing:border-box;width:calc(100% - 18px);max-width:600px;max-height:calc(100% - 20px);overflow:auto;overscroll-behavior:contain;background:#221927f7;border:1px solid #a4768e;border-radius:16px;padding:12px;box-shadow:0 -8px 24px #10091685}
+.standby383-sheet-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
+.standby383-sheet-head strong{font-size:17px}
+.standby383-sheet button,.standby383-sheet .standby383-link{min-height:44px;font-size:14px}
+.standby383-sheet .standby30-quick{flex-wrap:wrap}.standby383-sheet .standby30-quick button{flex:1 1 42%;padding:7px 8px}
+.standby383-sheet .standby30-controls button{padding:6px 4px;min-width:0;white-space:normal}
+.standby383-sheet .standby383-link{display:flex;align-items:center;justify-content:center;text-decoration:none;margin-top:6px;padding:8px;color:inherit;border-radius:10px}
+.standby383-sheet .standby-action37{margin-top:5px}
+.standby383-sheet .standby30-note{font-size:13px;line-height:1.4}
+.standby383-sheet #standby-input{font-size:16px}
+.standby383-sheet #standby-form{margin:0}
+@media(min-height:740px){.standby30.standby383{gap:8px;padding-left:16px;padding-right:16px}.standby383 .standby30-message{max-height:82px;font-size:17px}.standby383-bar button{min-height:48px;font-size:16px}.standby383 .standby383-weather{font-size:15px}}
+@media(max-height:420px) and (orientation:landscape){.standby383 .standby383-head{min-height:44px}.standby383 .standby30-time{flex-direction:row;justify-content:center;gap:10px}.standby383 .standby30-time strong{font-size:30px}.standby383 .standby30-message{max-height:43px}.standby383 .standby383-weather{display:none}}
+body.standby30-active #toast{z-index:10001;bottom:65px}
+
+/* Full-character ambient view: retain time, back and the restore-menu button. */
+.standby383.display-only383 .standby30-message,.standby383.display-only383 #standby-mainstatus383,.standby383.display-only383 .standby383-bar,.standby383.display-only383 .standby383-weather,.standby383.display-only383 #standby-replay383{display:none}
+.standby383.display-only383 .standby30-stage{max-width:1200px}
