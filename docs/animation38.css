@@ -1,0 +1,19 @@
+/* Gentle transforms on authored poses, no canvas or continuous JS frame loop. */
+@keyframes mlwPoseMisa38{0%,100%{transform:translate(0,0) rotate(0) scale(1)}35%{transform:translate(calc(var(--a38x)*-.4),var(--a38y)) rotate(calc(var(--a38rot)*-.45)) scale(var(--a38scale))}72%{transform:translate(var(--a38x),0) rotate(var(--a38rot)) scale(1)}}
+@keyframes mlwPoseKaito38{0%,100%{transform:translate(0,0) rotate(0)}25%{transform:translate(var(--a38x),var(--a38y)) rotate(var(--a38rot)) scale(var(--a38scale))}52%{transform:translate(0,0) rotate(0)}79%{transform:translate(calc(var(--a38x)*-.65),calc(var(--a38y)*.7)) rotate(calc(var(--a38rot)*-.85))}}
+@keyframes mlwPoseLilith38{0%,100%{transform:translate(0,0) rotate(0)}30%{transform:translate(var(--a38x),var(--a38y)) rotate(var(--a38rot)) scale(var(--a38scale))}70%{transform:translate(calc(var(--a38x)*-.8),calc(var(--a38y)*.8)) rotate(calc(var(--a38rot)*-.7))}}
+@keyframes mlwPoseEric38{0%,100%{transform:scale(1) rotate(0)}42%{transform:translate(0,var(--a38y)) rotate(var(--a38rot)) scale(var(--a38scale))}75%{transform:scale(1) rotate(0)}}
+@keyframes mlwPoseSecretary38{0%,100%{transform:scale(1) rotate(0)}45%{transform:translate(var(--a38x),var(--a38y)) rotate(var(--a38rot)) scale(var(--a38scale))}}
+img[data-anim38]{transform-origin:50% 91%;animation-duration:var(--a38duration,3s)!important;animation-timing-function:ease-in-out!important;animation-iteration-count:infinite!important}
+img[data-anim38=misa]{animation-name:mlwPoseMisa38!important}
+img[data-anim38=kaito]{animation-name:mlwPoseKaito38!important}
+img[data-anim38=lilith]{animation-name:mlwPoseLilith38!important}
+img[data-anim38=eric]{animation-name:mlwPoseEric38!important}
+img[data-anim38=secretary]{animation-name:mlwPoseSecretary38!important}
+.low img[data-anim38],.quiet36 img[data-anim38],.misa-minimum img[data-anim38],img[data-anim38-paused="1"],.anim-low38 img[data-anim38]{animation:none!important}
+@media(prefers-reduced-motion:reduce){img[data-anim38]{animation:none!important}}
+.anim-link38{display:inline-flex;align-items:center;justify-content:center;min-height:40px;border:1px solid #99758b;border-radius:10px;background:#452e40;color:#f9e4d7;padding:7px 12px;text-decoration:none;font-weight:600;font-size:.88rem}
+#stage[data-zone=home] .sprite[data-person]{cursor:pointer}
+#stage[data-zone=home] .sprite[data-person][data-react38="1"] img{filter:drop-shadow(0 5px 8px #150c1790)}
+
+.mlw-hidden38 img[data-anim38]{animation-play-state:paused!important}

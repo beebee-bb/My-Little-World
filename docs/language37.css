@@ -1,0 +1,8 @@
+.lang-switch37{white-space:nowrap;min-height:40px;min-width:64px;color:#f8d9e7;background:#402b40;border:1px solid #91677d;border-radius:10px;padding:7px 8px;font:700 12px/1.2 system-ui,sans-serif;cursor:pointer}
+.guide-link37{display:block;width:fit-content;max-width:100%;color:#efcfa5;border:1px solid #866876;background:#3a2a3c;border-radius:10px;padding:9px 12px;text-decoration:none;margin:8px 0;min-height:40px}
+.guide-link37:focus-visible,.lang-switch37:focus-visible{outline:2px solid #eccb92}
+.guide-english37{display:none;padding:10px 12px;background:#2f2230;border-radius:9px}
+.lang-en37 .arcade-guide35 .guide-body35{display:none}.lang-en37 .guide-english37{display:block}
+.lang-en37 .guide-english37 h3{color:#eac996;font-size:15px;margin:5px 0}
+.lang-en37 .guide-english37 p{font-size:14px;margin:5px 0 10px}
+@media(max-width:390px){.lang-switch37{font-size:10px;min-width:49px;padding:6px 4px}.top .brand small{font-size:10px}.top .brand strong{font-size:14px}.top{gap:4px}}

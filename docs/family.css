@@ -100,3 +100,55 @@ body:not(.v28-map-only) .map-panel{display:none}
 .stage[data-zone=characterStories],.stage[data-zone=friendshipStories],.stage[data-zone=projects],.stage[data-zone=storyRewards]{max-height:310px;min-height:170px}
 @media(min-width:730px){.project-list32{grid-template-columns:repeat(2,minmax(0,1fr))}.story-npcs32{grid-template-columns:repeat(8,minmax(0,1fr))}.story-intro32 img{width:100px;height:140px}.reward-grid32{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:360px){.project-give32{flex-direction:column}.story-nav32 button{flex-basis:115px;font-size:13px}.story-npcs32 img{height:64px}}
+/* V33: low-cost UI; responsive from narrow phone to unfolded Fold. */
+.routine33-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}
+.routine33{display:flex;align-items:center;gap:8px;padding:7px;border:1px solid var(--border);border-radius:12px;background:#281d2a;min-width:0}
+.routine33 img{width:48px;height:62px;object-fit:contain;flex:none}
+.routine33>div{min-width:0;flex:1}.routine33 small,.chapter-speaker small{display:block;color:var(--muted);font-size:12px}
+.routine33 button{margin-top:5px;min-height:34px;padding:4px 8px;font-size:12px}
+.npc33-scene-strip{display:flex;gap:6px;position:absolute;left:0;bottom:24px;z-index:5;pointer-events:auto;width:max-content;max-width:42vw}
+.npc33-scene-strip button{min-width:42px;min-height:44px;display:flex;flex-direction:column;gap:1px;padding:3px 5px;border:1px solid #b68b80;background:#261827d9;border-radius:9px;color:#fce7d6;font-size:11px}
+.npc33-scene-strip img{width:clamp(34px,7vw,65px);height:clamp(44px,11vw,92px);object-fit:contain;animation:npc33-idle 4s ease-in-out infinite}
+@keyframes npc33-idle{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+.request33-row{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:8px 0;border-bottom:1px solid var(--border)}
+.request33-row small{color:var(--muted);display:block}.request33-row .actions{margin:0;gap:5px}
+.request33-row button{min-width:46px}
+.merchant33-banner{display:flex;gap:14px;align-items:center}.merchant33-banner .emoji{font-size:47px}
+.life33-card img{width:100%;height:clamp(130px,30vw,220px);object-fit:contain}
+.life33-card h3{margin:4px 0}.life33-card small{font-size:12px;line-height:1.5}
+.life33-card p{font-size:13px;min-height:30px;margin:4px 0}.life33-card select{width:100%;max-width:100%}
+.life33-card .story-meter32{width:100%}.life33-card button{width:100%}
+.experiment33{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0}
+.experiment33 label{display:flex;flex-direction:column;gap:5px;color:var(--muted);min-width:0}
+.experiment33 select{width:100%;max-width:100%}
+@media(max-width:390px){.routine33-grid{grid-template-columns:1fr}.request33-row>span{flex:1 1 100%}.experiment33{grid-template-columns:1fr}.life33-cards{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.npc33-scene-strip img{animation:none}}
+
+/* V34 mature crop sprites; same size as orchard with stable layout. */
+.plant34{display:block;width:100%;height:128px;object-fit:contain;filter:drop-shadow(0 4px 3px #0005);background:radial-gradient(ellipse at 50% 86%,#76613b30 0%,transparent 62%);border-radius:10px}.plant34.tree29{height:145px}.plant34-growing{transform:scale(.8);transform-origin:center 90%}@media(max-width:390px){.plant34{height:102px}.plant34.tree29{height:112px}}
+
+/* V36: shared activity cards, touch-friendly navigation and local quiet mode. */
+.utility36{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:8px 0;font-size:.82rem;color:#d7b8ca}
+.utility36 button,.quick36 button,.quest36-card button{min-height:44px}
+.quick36{display:grid;grid-template-columns:repeat(auto-fit,minmax(138px,1fr));gap:8px;margin:10px 0}
+.quick36>span{padding:8px;border:1px solid #695065;border-radius:10px;color:#e1cedc;font-size:.86rem}
+.quest36-row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:10px 0;border-bottom:1px solid #614050}
+.quest36-row small{display:block;color:#d4b5c6}
+.quest36-card .sectionhead{align-items:center;gap:8px;flex-wrap:wrap}
+.collection36-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px}
+.collection36-grid .tile img{width:76px;height:76px;object-fit:contain;margin:auto}
+.collection36-grid .tile strong{overflow-wrap:anywhere}
+.collection36-grid .tile button{font-size:.79rem;min-height:44px}
+.unknown36{filter:brightness(0) drop-shadow(0 0 2px #967991);opacity:.7}
+.tailored-card36{max-width:340px;margin:10px auto;border:1px solid #bfaa80}
+.outfit-preview36{display:block;width:180px;max-width:100%;height:240px;object-fit:contain;margin:auto}
+[data-tailored36=misa]{--tailor36:#b64d70}
+[data-tailored36=kaito]{--tailor36:#6996d9}
+[data-tailored36=lilith]{--tailor36:#e9a7c8}
+[data-tailored36=eric]{--tailor36:#3fae89}
+[data-tailored36] img{filter:drop-shadow(0 0 5px var(--tailor36))}
+[data-tailored36]::after{content:'✦';display:block;color:var(--tailor36);font-size:1.25rem;text-align:center;text-shadow:0 0 5px var(--tailor36)}
+.sprite[data-tailored36]::after{position:absolute;bottom:15%;right:4%;font-size:1.5rem;pointer-events:none}
+body.quiet36 .stage *,body.quiet36 .story-scene-badges32 *,body.quiet36 .sprite,body.quiet36 .scene-pet{animation:none!important;transition:none!important}
+body.quiet36 .stage:before,body.quiet36 .stage:after{animation:none!important}
+body.quiet36 .w28-gauge,body.quiet36 .w28-needle{transition:none!important}

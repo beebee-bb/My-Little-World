@@ -641,3 +641,61 @@ body.standby30-active{overflow:hidden}
 @media(prefers-reduced-motion:reduce){.standby30-stage img{animation:none}}
 .secretary-stage{background:linear-gradient(90deg,#2615211a,#241824d9 65%),url("v31/office.webp") center 57%/cover no-repeat #201523;min-height:165px}
 .secretary-face-btn{max-width:190px;aspect-ratio:4/5;padding:4px 0}.secretary-face-btn img{max-height:230px;object-fit:contain}
+/* V33 secretary and explicit game entrance */
+.village-main33{grid-column:1/-1;padding:12px!important;min-height:48px;border-color:#b58a92!important;color:#ffe8d6!important;background:#533649!important}
+.brief33-summary{white-space:pre-wrap;line-height:1.65;margin:10px 0}
+.brief33 small,.ai-budget33 small{color:var(--muted);line-height:1.5;display:block;margin-top:7px}
+.ai-budget33{border:1px solid #765369;border-radius:12px;padding:10px;margin-top:12px;background:#261c2a}
+#budget33-chat,#budget33-tts{width:100%;min-width:0}
+.standby30.quiet33 .standby30-stage img{animation:none!important;filter:none!important}
+@media(max-width:360px){.brief33 .input-row{flex-wrap:wrap}.brief33 .input-row button{min-width:90px}}
+@media(min-width:700px){.w25-home-buttons .village-main33{flex:1 1 100%}}
+
+/* V34 botanical art in the Solo greenhouse, static and lightweight. */
+.flower-art{min-height:110px;display:grid;place-items:center;overflow:hidden;padding:2px 0}.flower-plant34{display:block;width:100%;height:122px;object-fit:contain;filter:drop-shadow(0 3px 3px #231b1b66)}@media(max-width:390px){.flower-plant34{height:95px}.flower-art{min-height:99px}}
+
+/* V35: lightweight, accessible in-game Thai instructions. */
+.arcade-guide35{margin:10px 0 14px;border:1px solid var(--edge);border-radius:13px;background:#261c2a;overflow:hidden}
+.arcade-guide35 summary{box-sizing:border-box;display:flex;align-items:center;gap:8px;min-height:44px;padding:10px 14px;cursor:pointer;color:var(--gold);background:#3b293c;font-weight:700;list-style:none;-webkit-tap-highlight-color:transparent}
+.arcade-guide35 summary::-webkit-details-marker{display:none}
+.arcade-guide35 summary::after{content:"+";margin-left:auto;color:var(--pink);font-size:1.15em}
+.arcade-guide35[open] summary::after{content:"−"}
+.arcade-guide35 summary:focus-visible{outline:2px solid var(--gold);outline-offset:-3px}
+.arcade-guide35 summary small{font-size:.82em;font-weight:400;color:var(--muted)}
+.guide-body35{padding:12px 14px;color:var(--ink);font-size:14px;line-height:1.65;overflow-wrap:break-word}
+.guide-body35 h3{font-size:14px;line-height:1.5;color:var(--gold);margin:0 0 4px}
+.guide-body35 p{margin:0 0 12px}
+.guide-body35 ol{padding-left:1.5em;margin:0 0 12px}
+.guide-body35 li{padding-left:3px;margin:4px 0}
+.guide-example35{border-left:3px solid var(--gold);background:#332536;border-radius:0 9px 9px 0;padding:9px 11px;margin-bottom:10px}
+.guide-example35 strong{color:var(--gold)}
+.guide-example35 p,.guide-body35 .guide-tip35{margin:0}
+.guide-tip35 strong{color:var(--pink)}
+
+/* V36: practice controls use the existing game panels and offline engine. */
+.practice36{border:1px solid var(--edge);background:#2c2030;border-radius:12px;padding:10px;margin:8px 0 14px}
+.practice36 small{display:block;color:var(--muted);font-size:.82rem;line-height:1.5}
+.practice36 [data-practice-status36]{color:var(--gold);margin-bottom:8px;font-weight:bold}
+.practice36 .input-row{align-items:end;flex-wrap:wrap;margin:6px 0}
+.practice36 button,.practice36 select{min-height:44px}
+.practice36 [data-practice-start36]{background:#4c394d;color:var(--gold)}
+.hint36{padding:10px;border-left:3px solid var(--gold);border-radius:5px;background:#3b293c;color:var(--pink);margin:8px 0}
+.v36-family-link{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.v36-family-link a{color:var(--gold);padding:10px;border:1px solid var(--edge);border-radius:10px;text-decoration:none}
+#games.v291-playing .v36-family-link{display:none}
+
+.practice-active36 #wordhunt-hint,.practice-active36 #scramble-hint,.practice-active36 #crossword-hint{display:none!important}
+
+/* V37 original full body secretary, 12 independent action poses. */
+.secretary-stage{min-height:270px;align-items:flex-end;background:linear-gradient(90deg,#24182408,#241824c9 70%),url("v31/office.webp") center 57%/cover no-repeat #201523}
+.secretary-face-btn{width:42%;max-width:300px;min-width:115px;aspect-ratio:4/5;align-self:flex-end;display:flex;align-items:flex-end;justify-content:center;margin:0 0 4px 0;padding:5px}
+.secretary-face-btn img{height:auto;width:100%;max-height:320px;object-fit:contain;object-position:center bottom}
+.secretary-welcome{align-self:center;gap:8px;padding:12px 15px 15px 0}
+.secretary-welcome>b{font-size:clamp(17px,3.7vw,29px);line-height:1.35;text-shadow:0 2px 4px #1c101c}
+.secretary-action37{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:8px;color:#ead1de;font-size:12px}
+.secretary-action37 button,.standby-action37 button{min-height:36px;font-size:12px;padding:5px 10px}
+.standby-action37{display:flex;gap:8px;align-items:center;justify-content:center;font-size:12px;color:#dec1ce}
+.standby-lang37{position:absolute;top:calc(env(safe-area-inset-top) + 50px);right:10px;z-index:4}
+@media(min-width:800px){.secretary-stage{min-height:345px}.secretary-face-btn{max-width:330px;width:35%}.secretary-face-btn img{max-height:340px}.secretary-welcome{padding:24px}}
+@media(max-width:370px){.secretary-stage{min-height:210px}.secretary-face-btn{max-width:145px}.secretary-face-btn img{max-height:215px}.secretary-welcome{gap:4px;padding:8px 8px 8px 0}}
+@media(max-height:590px){.standby-action37{font-size:10px}.standby-action37 button{min-height:28px}}

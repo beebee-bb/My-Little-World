@@ -28,7 +28,7 @@ function speak(s){$('party-speaker').textContent=member().icon+' '+member().name
 function fx(s){$('party-fx').textContent=low?'':s}
 function info(s){$('party-task').hidden=!s;$('party-task').textContent=s||''}
 function swap(v,key,motion){
- var target=src(v.m,key);v.actor.setAttribute('data-motion',motion);v.desired=target;
+ var target=src(v.m,key);v.actor.setAttribute('data-motion',motion);if(typeof MLWAnimation!=='undefined')MLWAnimation.apply(v.img,v.m.id,key==='open'||key==='chew'?'eat':key,{keepSrc:true,low:low});v.desired=target;
  if(v.img.getAttribute('src')===target||v.img.src===target)return;
  var next=new Image();next.onload=function(){if(v.desired===target&&visible.indexOf(v)>=0)v.img.src=target};next.onerror=function(){if(v.desired===target&&visible.indexOf(v)>=0)v.img.src=v.m.idle};next.src=target;
 }
