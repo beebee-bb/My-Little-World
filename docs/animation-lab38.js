@@ -4,7 +4,7 @@ var A=window.MLWAnimation,L=window.MLWLanguage,$=function(id){return document.ge
 try{low=localStorage.getItem('mlw-lab-low38')==='1'}catch(e){}
 function t(th,en){return L.get()==='en'?en:th}
 var cats=[['all','ทั้งหมด','All'],['idle','พักผ่อน','Idle'],['social','อารมณ์ / ตอบสนอง','Reactions'],['care','ดูแลตัวเอง','Care'],['work','กิจกรรม / งาน','Activities']];
-var returnTo=params.get('return');$('lab-back38').href=returnTo==='family'?'family.html?zone=home':returnTo==='secretary'?'./#assistant':returnTo==='solo'?'./#home':'./#settings';
+var returnTo=params.get('return');$('lab-back38').href=returnTo==='family-map'?'family.html?zone=map':returnTo==='family'?'family.html?zone='+encodeURIComponent(/^[A-Za-z]{1,32}$/.test(params.get('zone')||'')?params.get('zone'):'map'):returnTo==='secretary'?'./#assistant':returnTo==='solo'?'./#home':'./#settings';
 function el(tag,text,cls){var e=document.createElement(tag);if(text)e.textContent=text;if(cls)e.className=cls;return e}
 function button(text,selected,click){var b=el('button',text);b.type='button';b.setAttribute('aria-pressed',String(selected));b.onclick=click;return b}
 function roster(){var r=$('lab-people38');r.textContent='';chars.forEach(function(k){var data=A.data[k],b=button('',c===k,function(){c=k;index=0;filter='all';draw();restart()});var im=el('img');im.alt='';im.loading='lazy';im.src=data.actions[0].src;b.appendChild(im);b.appendChild(el('span',data.name[L.get()==='en'?1:0]));r.appendChild(b)})}

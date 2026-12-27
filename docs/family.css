@@ -152,3 +152,9 @@ body:not(.v28-map-only) .map-panel{display:none}
 body.quiet36 .stage *,body.quiet36 .story-scene-badges32 *,body.quiet36 .sprite,body.quiet36 .scene-pet{animation:none!important;transition:none!important}
 body.quiet36 .stage:before,body.quiet36 .stage:after{animation:none!important}
 body.quiet36 .w28-gauge,body.quiet36 .w28-needle{transition:none!important}
+
+/* Thai labels need extra room on compact iPod displays. */
+html[lang="th"] .family-world-map button{white-space:normal;max-width:28%;line-height:1.12;overflow-wrap:break-word}
+html[lang="th"] .family-bottom>*{overflow-wrap:break-word}
+html[lang="th"] .village>.top h1{line-height:1.18;overflow-wrap:break-word}
+@media(max-width:350px){html[lang="th"] .family-world-map button{font-size:10px;padding:4px 5px;min-height:32px;max-width:29%}}
