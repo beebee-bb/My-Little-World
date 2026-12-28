@@ -147,16 +147,31 @@ var hybrids31={
  velvetmelon:{parents:{melon:1,pumpkin:1},zone:'plots',produce:['🍈','Velvet Melon',720,0,2,43],rank:3,seconds:300},
  sunsetpear:{parents:{apple:1,pear:1},zone:'orchard',produce:['🍐','Sunset Pear',780,0,2,30],rank:2,seconds:240},
  duskrose:{parents:{rose:1,lavender:1},zone:'greenhouse',produce:['🌹','Dusk Rose',480,0,2,26],rank:2,seconds:210},
- eclipsebloom:{parents:{moon:1,lotus:1},zone:'greenhouse',produce:['🪷','Eclipse Bloom',900,0,2,54],rank:3,seconds:360}
+ eclipsebloom:{parents:{moon:1,lotus:1},zone:'greenhouse',produce:['🪷','Eclipse Bloom',900,0,2,54],rank:3,seconds:360},
+ goldencorn:{parents:{corn:2,rice:1,carrot:1},zone:'plots',produce:['🌽','Golden Corn',330,0,3,23],rank:1,seconds:180,skin:'corn'},
+ moontomato:{parents:{tomato:2,herb:1,pepper:1},zone:'plots',produce:['🍅','Moon Tomato',450,0,3,32],rank:2,seconds:240,skin:'tomato'},
+ coralrice:{parents:{rice:3,pumpkin:2,berry:1},zone:'plots',produce:['🌾','Coral Rice',630,0,3,45],rank:3,seconds:330,skin:'rice'},
+ rubyapple:{parents:{apple:2,cherry:2,plum:1},zone:'orchard',produce:['🍎','Ruby Apple',720,0,2,44],rank:2,seconds:300,skin:'apple'},
+ ambermango:{parents:{mango:2,orange:2,lemon:1},zone:'orchard',produce:['🥭','Amber Mango',900,0,3,60],rank:3,seconds:420,skin:'mango'},
+ silverdaisy:{parents:{daisy:2,tulip:1,lavender:1},zone:'greenhouse',produce:['🌼','Silver Daisy',360,0,3,25],rank:1,seconds:180,skin:'daisy'},
+ blushlotus:{parents:{lotus:2,moon:1,vanilla:2},zone:'greenhouse',produce:['🪷','Blush Lotus',960,0,2,62],rank:3,seconds:420,skin:'lotus'}
 };
 Object.keys(hybrids31).forEach(function(k){var h=hybrids31[k],t=h.zone==='plots'?crops:h.zone==='orchard'?trees:flowers;t[k]=h.produce;growth30[k]=[h.produce[2],h.rank];items[k]=[h.produce[0],h.produce[1],h.produce[5]];items['seed_'+k]=['🌱',h.produce[1]+' Seed',6]});
 var fishBreeds31={
- rubyKoi:{parents:{roseKoi:1,minnow:1},icon:'🐠',name:'Ruby Koi',rank:2,seconds:240,value:40,skin:'roseKoi'},
- mistBetta:{parents:{violetBetta:1,silverfish:1},icon:'🐟',name:'Mist Betta',rank:2,seconds:300,value:48,skin:'violetBetta'},
- eclipseTang:{parents:{sapphireTang:1,lanternFish:1},icon:'🐠',name:'Eclipse Tang',rank:3,seconds:420,value:75,skin:'sapphireTang'},
- pearlKoi:{parents:{roseKoi:1,pearlFish:1},icon:'🐠',name:'Pearl Koi',rank:3,seconds:360,value:68,skin:'pearlFish'}
+ rubyKoi:{parents:{roseKoi:1,minnow:1},icon:'🐠',name:'โค่ยรูบี้',english:'Ruby Koi',rank:2,seconds:240,value:40,skin:'roseKoi'},
+ mistBetta:{parents:{violetBetta:1,silverfish:1},icon:'🐟',name:'ปลากัดหมอก',english:'Mist Betta',rank:2,seconds:300,value:48,skin:'violetBetta'},
+ eclipseTang:{parents:{sapphireTang:1,lanternFish:1},icon:'🐠',name:'แทงก์คราส',english:'Eclipse Tang',rank:3,seconds:420,value:75,skin:'sapphireTang'},
+ pearlKoi:{parents:{roseKoi:1,pearlFish:1},icon:'🐠',name:'โค่ยไข่มุก',english:'Pearl Koi',rank:3,seconds:360,value:68,skin:'pearlFish'},
+ amberTrout:{parents:{speckleTrout:2,amberPerch:1},icon:'🐟',name:'เทราต์อำพัน',english:'Amber Trout',rank:1,seconds:220,value:36,skin:'speckleTrout'},
+ moonPerch:{parents:{amberPerch:2,moonray:1},icon:'🐟',name:'เพิร์ชจันทรา',english:'Moon Perch',rank:2,seconds:300,value:52,skin:'amberPerch'},
+ opalLoach:{parents:{brookLoach:2,glassFin:1},icon:'🐟',name:'ปลาหมูโอปอล',english:'Opal Loach',rank:1,seconds:240,value:42,skin:'speckleTrout'},
+ silverSalmon:{parents:{spiritSalmon:1,jadeTrout:2},icon:'🐟',name:'แซลมอนเงิน',english:'Silver Salmon',rank:3,seconds:480,value:90,skin:'speckleTrout'},
+ crystalCarp:{parents:{duskyCarp:2,snowKoi:1},icon:'🐠',name:'คาร์ปผลึก',english:'Crystal Carp',rank:2,seconds:350,value:65,skin:'roseKoi'},
+ dawnClown:{parents:{coralClown:2,sunClown:1},icon:'🐠',name:'การ์ตูนอรุณ',english:'Dawn Clown',rank:2,seconds:300,value:54,skin:'coralClown'},
+ roseTang:{parents:{pinkTang:2,sapphireTang:1},icon:'🐠',name:'แทงก์กุหลาบ',english:'Rose Tang',rank:2,seconds:360,value:62,skin:'sapphireTang'},
+ abyssBetta:{parents:{royalBetta:1,lanternFish:2,abyssJewel:1},icon:'🐟',name:'กัดรัตติกาลลึก',english:'Abyss Betta',rank:3,seconds:540,value:110,skin:'violetBetta'}
 };
-Object.keys(fishBreeds31).forEach(function(k){var f=fishBreeds31[k];items[k]=[f.icon,f.name,f.value];W28.data[k]={icon:f.icon,name:f.name,value:f.value,rank:f.rank===3?6:4,skin:f.skin}});
+Object.keys(fishBreeds31).forEach(function(k){var f=fishBreeds31[k];items[k]=[f.icon,f.name,f.value];W28.data[k]={icon:f.icon,name:f.name,value:f.value,rank:f.rank===3?6:f.rank===2?4:2,skin:f.skin}});
 var mastery31={garden:['🌱','Gardening'],fish:['🎣','Fishing'],mine:['⛏️','Mining'],explore:['🔎','Exploration'],cook:['🍳','Cooking'],craft:['🛠️','Crafting'],ranch:['🐔','Animal Care'],breed:['🧬','Breeding']};
 var levels31=[0,30,75,145,240];
 function masteryLevel31(x){var lv=1;levels31.forEach(function(n,i){if(x>=n)lv=i+1});return lv}
@@ -207,15 +222,19 @@ var storyThemes31=[
 function newStory31(n){var t=storyThemes31[n%storyThemes31.length],cycle=Math.floor(n/storyThemes31.length),req={};Object.keys(t[3]).forEach(function(k){req[k]=t[3][k]});if(cycle>0){var keys=Object.keys(req);req[keys[cycle%keys.length]]+=1+(cycle%2)}return {id:n,title:t[0]+' · '+(n+1),text:t[2]+(cycle?' คราวนี้ชวนเพื่อนบ้านคนอื่น ๆ มาร่วมมือด้วย':'')+'.',npc:t[1],req:req,reward:70+Math.min(40,cycle*5),ai:false}}
 function init31(s){if(!s.village31)s.village31={plant:null,fish:null,discover:{},eventDay:-1,chains:{},chronicle:{done:0,active:null,history:[]}};people.forEach(function(p){if(!s.players[p].mastery31)s.players[p].mastery31={}});return s}
 function stockFish31(s,k){return count(s,k)+s.tank.filter(function(x){return x===k}).length}
-function breedReady31(s,k,type){var h=type==='plant'?hybrids31[k]:fishBreeds31[k];return !!h&&Object.keys(h.parents).every(function(p){return (type==='plant'?count(s,p):stockFish31(s,p))>=h.parents[p]})}
+function breedReady31(s,k,type){var catalog=type==='plant'?hybrids31:fishBreeds31;var h=own(catalog,k)?catalog[k]:null;return !!h&&Object.keys(h.parents).every(function(p){return (type==='plant'?count(s,p):stockFish31(s,p))>=h.parents[p]})}
 function livingTxn31(s,actor,cmd,now){
  var v=s.village31,k=cmd.key,p=s.players[actor],h,job,req,c,q,st,msg;
  if(cmd.type==='plantBreed31'||cmd.type==='fishBreed31'){
   var kind=cmd.type==='plantBreed31'?'plant':'fish';h=(kind==='plant'?hybrids31:fishBreeds31)[k];if(!h||v[kind])fail('มีการผสมพันธุ์ค้างอยู่หรือสูตรไม่ถูกต้อง');if(!breedReady31(s,k,kind))fail('พ่อแม่พันธุ์ไม่ครบ');
   spend(s,kind==='plant'?8:12);if(kind==='plant')ingredients(s,h.parents);else add(s,'feed',-2);
-  v[kind]={key:k,ready:now+h.seconds*1000,actor:actor};msg='เริ่มผสมพันธุ์ '+(kind==='plant'?h.produce[1]:h.name);
+  var odds=breedChance39(s,actor,k,kind),success=Math.random()<odds/100,quality=success?rollGrade39(s,actor):null;
+  v[kind]={key:k,ready:now+h.seconds*1000,actor:actor,success:success,quality:quality};msg='เริ่มผสมพันธุ์ '+(kind==='plant'?h.produce[1]:h.name);
  }else if(cmd.type==='plantClaim31'||cmd.type==='fishClaim31'){
-  var kind=cmd.type==='plantClaim31'?'plant':'fish';job=v[kind];if(!job||job.ready>now)fail('ยังไม่พร้อมรับผลการผสมพันธุ์');k=job.key;add(s,kind==='plant'?'seed_'+k:k,1);v.discover[k]=true;v[kind]=null;gain31(s,actor,'breed',5);msg='ได้รับ '+items[k][1]+(kind==='plant'?' Seed':'');
+  var kind=cmd.type==='plantClaim31'?'plant':'fish';job=v[kind];if(!job||job.ready>now)fail('ยังไม่พร้อมรับผลการผสมพันธุ์');k=job.key;var success=job.success!==false,quality=success&&Number.isInteger(job.quality)&&job.quality>=0&&job.quality<=3?job.quality:success?0:null;
+  v[kind]=null;s.village39.last[kind]={key:k,success:success,quality:quality,actor:actor,at:now};
+  if(success){add(s,kind==='plant'?'seed_'+k:k,1,quality);v.discover[k]=true;gain31(s,actor,'breed',5);s.village39.best[k]=Math.max(s.village39.best[k]||0,quality);msg='ผสมสำเร็จ ได้รับ '+items[k][1]+(kind==='plant'?' เมล็ด':'')+' · เกรด '+grade39(quality)}
+  else {gain31(s,actor,'breed',2);msg='ผสมไม่สำเร็จ · ลองใหม่อีกครั้ง'}
  }else if(cmd.type==='event31'){
   c=event31(now);if(v.eventDay===c.day)fail('กิจกรรมวันนี้เสร็จแล้ว');ingredients(s,c.def[3]);v.eventDay=c.day;s.coins+=c.def[4];neighbor29(s,actor,c.def[5]).xp+=3;msg='สำเร็จ '+c.def[1];
  }else if(cmd.type==='chain31'){
@@ -504,7 +523,7 @@ var tailor36={
  eric:{name:'Emerald Shadow',thai:'เงามรกต',base:'formal',need:{cloth:2,herb:2,emeraldOre:1}}
 };
 var craftedSuit36='tailored36';outfits.push(craftedSuit36);outnames[craftedSuit36]='ชุดตัดเย็บเฉพาะตัว';prices[craftedSuit36]=0;
-var thaiPlants36={rubyberry:'รูบี้เบอร์รี',velvetmelon:'เมลอนกำมะหยี่',sunsetpear:'ลูกแพร์ตะวันลับ',duskrose:'กุหลาบสนธยา',eclipsebloom:'บุปผาคราส'};
+var thaiPlants36={rubyberry:'รูบี้เบอร์รี',velvetmelon:'เมลอนกำมะหยี่',sunsetpear:'ลูกแพร์ตะวันลับ',duskrose:'กุหลาบสนธยา',eclipsebloom:'บุปผาคราส',goldencorn:'ข้าวโพดทองคำ',moontomato:'มะเขือเทศจันทรา',coralrice:'ข้าวปะการัง',rubyapple:'แอปเปิลรูบี้',ambermango:'มะม่วงอำพัน',silverdaisy:'เดซี่เงิน',blushlotus:'บัวชมพูสนธยา'};
 Object.keys(thaiPlants36).forEach(function(k){var h=hybrids31[k];h.english=h.produce[1];h.produce[1]=thaiPlants36[k];items[k][1]=thaiPlants36[k];items['seed_'+k][1]='เมล็ด'+thaiPlants36[k]});
 var collection36={
  plants:Object.keys(crops).concat(Object.keys(trees),Object.keys(flowers)),
@@ -529,30 +548,74 @@ function rollInsect36(now,rng){var a=availableInsects36(now),weights=[0,52,26,13
 function saleable36(k){return own(items,k)&&(own(crops,k)||own(trees,k)||own(flowers,k)||W28.isFish(k)||own(food,k)||own(potions,k)||own(crafts,k)&&!['feed','compost'].includes(k)||own(honey36,k)||collection36.animals.indexOf(k)>=0)}
 function shopOffer36(k){return Math.max(1,Math.floor(items[k][2]*1.18))}
 function shopPeriod36(k){return (120+Math.min(480,Math.ceil(items[k][2]/8)*15))*1000}
-function shopQuote36(o,now){if(!o)return {sold:0,remaining:0,coins:0};var sold=Math.min(o.quantity,Math.max(0,Math.floor((now-o.start)/o.period)));return {sold:sold,remaining:o.quantity-sold,coins:sold*o.price}}
+function shopQuote36(o,now){if(!o)return {sold:0,remaining:0,coins:0};var sold=Math.min(o.quantity,Math.max(0,Math.floor((now-o.start)/o.period)));return {sold:sold,remaining:o.quantity-sold,coins:Array.isArray(o.grades39)?valueGrades39(o.price,splitGrades39(o.grades39,sold).taken):sold*o.price}}
 var commands36=['hiveBuild36','hiveStart36','hiveClaim36','shopList36','shopCollect36','shopCancel36','tailor36','insectDonate36'];
 function lifeTxn36(s,actor,cmd,now){
  var v=s.village36,p=s.players[actor],k=cmd.key,i=cmd.index,x,d,q;
- if(cmd.type==='hiveBuild36'){if(i!==1&&i!==2||v.hives[i])fail('รังผึ้งไม่ถูกต้อง');ingredients(s,{wood:4,plank:1});spend(s,45);v.hives[i]={job:null};return 'สร้างรังผึ้งเพิ่ม'}
+ if(cmd.type==='hiveBuild36'){if(slot(v.hives,i))fail('รังผึ้งไม่ถูกต้อง');ingredients(s,{wood:4,plank:1});spend(s,45);v.hives[i]={job:null};return 'สร้างรังผึ้งเพิ่ม'}
  if(cmd.type==='hiveStart36'){x=slot(v.hives,i);if(!x||x.job||!own(flowers,k))fail('เลือกรังว่างและดอกไม้');add(s,k,-1);var ht=honeyType36(k);x.job={flower:k,key:ht,ready:now+honey36[ht][3]*1000};return 'ให้อาหารผึ้งด้วย'+items[k][1]}
  if(cmd.type==='hiveClaim36'){x=slot(v.hives,i);if(!x||!x.job||now<x.job.ready)fail('น้ำผึ้งยังไม่พร้อม');k=x.job.key;add(s,k,1);x.job=null;return 'เก็บ'+items[k][1]+' 1 ขวด'}
- if(cmd.type==='shopList36'){if(slot(v.shop,i)||!saleable36(k)||![1,2,3,4,5].includes(cmd.amount))fail('สินค้าหรือจำนวนไม่ถูกต้อง');add(s,k,-cmd.amount);v.shop[i]={key:k,quantity:cmd.amount,start:now,price:shopOffer36(k),period:shopPeriod36(k),owner:actor,npc:villageKeys[(s.revision+i)%villageKeys.length]};return 'วางขาย'+items[k][1]+' ×'+cmd.amount}
- if(cmd.type==='shopCollect36'||cmd.type==='shopCancel36'){x=slot(v.shop,i);if(!x)fail('ไม่มีสินค้าในช่องนี้');q=shopQuote36(x,now);if(cmd.type==='shopCollect36'&&!q.sold)fail('ยังไม่มีลูกค้าซื้อ');s.coins+=q.coins;if(cmd.type==='shopCancel36'){if(q.remaining)add(s,x.key,q.remaining);v.shop[i]=null;return 'เก็บเงิน '+q.coins+'◈ และคืนของที่ยังไม่ขาย'}if(!q.remaining)v.shop[i]=null;else{x.quantity=q.remaining;x.start+=q.sold*x.period}return 'รับเงินร้านค้า '+q.coins+'◈'}
+ if(cmd.type==='shopList36'){if(slot(v.shop,i)||!saleable36(k)||![1,2,3,4,5].includes(cmd.amount))fail('สินค้าหรือจำนวนไม่ถูกต้อง');var soldGrades=take39(s,k,cmd.amount,false);v.shop[i]={key:k,quantity:cmd.amount,start:now,price:shopOffer36(k),period:shopPeriod36(k),owner:actor,npc:villageKeys[(s.revision+i)%villageKeys.length]};if(soldGrades.slice(1).some(Boolean))v.shop[i].grades39=soldGrades;return 'วางขาย'+items[k][1]+' ×'+cmd.amount}
+ if(cmd.type==='shopCollect36'||cmd.type==='shopCancel36'){x=slot(v.shop,i);if(!x)fail('ไม่มีสินค้าในช่องนี้');q=shopQuote36(x,now);if(cmd.type==='shopCollect36'&&!q.sold)fail('ยังไม่มีลูกค้าซื้อ');s.coins+=q.coins;var restGrades=Array.isArray(x.grades39)?splitGrades39(x.grades39,q.sold).rest:null;if(cmd.type==='shopCancel36'){if(q.remaining){if(restGrades)giveGrades39(s,x.key,restGrades);else add(s,x.key,q.remaining)}v.shop[i]=null;return 'เก็บเงิน '+q.coins+'◈ และคืนของที่ยังไม่ขาย'}if(!q.remaining)v.shop[i]=null;else{x.quantity=q.remaining;x.start+=q.sold*x.period;if(restGrades)x.grades39=restGrades}return 'รับเงินร้านค้า '+q.coins+'◈'}
  if(cmd.type==='tailor36'){d=tailor36[actor];if(p.wardrobe.includes(craftedSuit36))fail('มีชุดนี้แล้ว');ingredients(s,d.need);p.wardrobe.push(craftedSuit36);p.outfit=craftedSuit36;return 'ตัดเย็บชุด '+d.name+' สำเร็จ'}
  if(cmd.type==='insectDonate36'){if(!own(insects36,k)||v.insectMuseum.includes(k))fail('จัดแสดงแล้วหรือไม่ใช่แมลง');add(s,k,-1);v.insectMuseum.push(k);return 'นำ'+items[k][1]+'เข้าจัดแสดงในสวนแมลง'}
  fail('กิจกรรมไม่ถูกต้อง');
 }
 
+/* V39: keep the shared save format additive. Older items stay at grade C; new premium
+   counts use three counters, so inventory overlays cannot create extra items. */
+var expansionDefs39={plots:[6,36,120,120],orchard:[3,18,110,55],greenhouse:[3,18,95,45],animals:[3,24,135,65],hives:[3,12,105,55]};
+function expansion39(s,zone){
+ var d=own(expansionDefs39,zone)&&expansionDefs39[zone],a=zone==='hives'?s.village36&&s.village36.hives:s[zone];if(!d||!Array.isArray(a))return null;
+ var min={plots:12,orchard:9,greenhouse:6,animals:12,hives:3}[zone],n=Math.max(min,a.length),next=Math.min(n+d[0],d[1]),cost=d[2]+Math.max(0,Math.floor((n-min)/d[0]))*d[3];return {count:n,add:next-n,max:d[1],next:next,cost:cost,available:next>n};
+}
+function expand39(s,zone){var def=expansion39(s,zone);if(!def||!def.available)fail('พื้นที่เต็มแล้วหรือไม่ถูกต้อง');spend(s,def.cost);var a=zone==='hives'?s.village36.hives:s[zone];while(a.length<def.next)a.push(null);return 'ขยายพื้นที่เป็น '+def.next+' ช่อง';}
+function grade39(g){return ['C','B','A','S'][Math.max(0,Math.min(3,Number(g)||0))]||'C'}
+function breedChance39(s,actor,k,kind){var h=(kind==='plant'?hybrids31:kind==='fish'?fishBreeds31:{})[k];if(!h)return 0;var m=s.players[actor]&&s.players[actor].mastery31,lv=masteryLevel31(m&&m.breed||0);return Math.min(94,[88,78,64,48][h.rank]+(lv-1)*3)}
+function rollGrade39(s,actor){var m=s.players[actor].mastery31||{},lv=masteryLevel31(m.breed||0),n=Math.random()*100,boost=(lv-1)*2;return n<5+boost?3:n<22+boost*2?2:n<60+boost?1:0}
+function init39(s){
+ if(!s.village39||typeof s.village39!=='object')s.village39={quality:{},last:{plant:null,fish:null},best:{},tankQuality:[]};
+ var v=s.village39;
+ if(!v.quality||typeof v.quality!=='object')v.quality={};
+ if(!v.last||typeof v.last!=='object')v.last={plant:null,fish:null};
+ if(!v.best||typeof v.best!=='object')v.best={};
+ if(!Array.isArray(v.tankQuality))v.tankQuality=[];
+ return v;
+}
+function tracked39(k){return own(hybrids31,k)||own(fishBreeds31,k)||k.indexOf('seed_')===0&&own(hybrids31,k.slice(5))}
+function quality39(s,k){
+ var total=Math.max(0,count(s,k)),v=s.village39,raw=v&&v.quality&&own(v.quality,k)?v.quality[k]:null,out=[0,0,0,0],left=total;
+ if(Array.isArray(raw))for(var x=3;x>=1;x--){var q=raw[x];out[x]=Number.isInteger(q)&&q>0?Math.min(q,left):0;left-=out[x]}
+ out[0]=left;return out;
+}
+function storeGrade39(s,k,out){
+ if(!tracked39(k))return;
+ var v=init39(s);
+ if(out[1]||out[2]||out[3])v.quality[k]=[0,out[1],out[2],out[3]];else delete v.quality[k];
+}
+function take39(s,k,n,high){
+ if(!own(items,k))fail('ไม่รู้จักสิ่งของ');if(!Number.isInteger(n)||n<0||count(s,k)<n)fail('วัตถุดิบไม่พอ');
+ var a=quality39(s,k),spent=[0,0,0,0],left=n;
+ for(var j=0;j<4&&left;j++){var i=high?3-j:j,q=Math.min(left,a[i]);a[i]-=q;spent[i]=q;left-=q}
+ s.items[k]=count(s,k)-n;storeGrade39(s,k,a);return spent;
+}
+function giveGrades39(s,k,a){for(var g=0;g<4;g++)if(a[g]>0)add(s,k,a[g],g)}
+function unitGrade39(v,g){return Math.floor(v*[100,115,135,165][g]/100)}
+function valueGrades39(v,a){return a.reduce(function(n,q,i){return n+q*unitGrade39(v,i)},0)}
+function splitGrades39(a,n){var out=[0,0,0,0],rest=a.slice(),left=n;for(var i=0;i<4&&left>0;i++){var q=Math.min(left,rest[i]);out[i]=q;rest[i]-=q;left-=q}return {taken:out,rest:rest}}
+function sellQuote39(s,k,n){if(!own(items,k)||!Number.isInteger(n)||n<1||count(s,k)<n)return 0;var a=quality39(s,k),taken=[0,0,0,0],left=n;for(var i=3;i>=0&&left;i--){var q=Math.min(left,a[i]);taken[i]=q;left-=q}return valueGrades39(items[k][2],taken)}
+function highest39(a){for(var i=3;i>=0;i--)if(a[i]>0)return i;return 0}
 function own(obj,key){return Object.prototype.hasOwnProperty.call(obj,key)}
 function fail(s){throw Error(s)}
 function fresh(now){
- var s={version:1,revision:0,coins:260,plots:Array(12).fill(null),orchard:Array(8).fill(null),animals:Array(10).fill(null),items:{wood:10,stone:6,feed:12,compost:5,water:10,rice:4,carrot:2,onion:2,herb:2,egg:2},players:{},log:[],recent:{},orders:{},decor:{},day:Math.floor(now/86400000)};
+ var s={version:1,revision:0,coins:260,plots:Array(12).fill(null),orchard:Array(9).fill(null),animals:Array(12).fill(null),items:{wood:10,stone:6,feed:12,compost:5,water:10,rice:4,carrot:2,onion:2,herb:2,egg:2},players:{},log:[],recent:{},orders:{},decor:{},day:Math.floor(now/86400000)};
  people.forEach(function(p){s.players[p]={outfit:'classic',wardrobe:['classic','bath'],work:0,meal:0,gift:0,mine:0,fish:0,seen:0};s.decor[p]=[];s.recent[p]=[]});
  s.animals[0]={type:'chicken',fed:false,watered:false,ready:0};s.animals[1]={type:'duck',fed:false,watered:false,ready:0};
  return upgrade(s,now);
 }
 function upgrade(s,now){
- if(s.animals.length===6)while(s.animals.length<10)s.animals.push(null);
+ while(s.animals.length<12)s.animals.push(null);
+ while(s.orchard.length<9)s.orchard.push(null);
  if(!Array.isArray(s.greenhouse))s.greenhouse=Array(6).fill(null);
  if(!s.pets)s.pets={cat:{hunger:60,thirst:60,happy:60,last:now}};
  if(!Array.isArray(s.tank))s.tank=Array(6).fill(null);
@@ -561,14 +624,14 @@ function upgrade(s,now){
  if(!s.museum)s.museum={};
  if(!s.cafe)s.cafe={day:Math.floor(now/86400000),done:{}};
  people.forEach(function(k){var p=s.players[k];if(!p.care)p.care={bath:0,clean:0,rest:0,read:0};if(!p.explore)p.explore=null;if(!p.activity28)p.activity28=null;});
- initVillage29(s);init31(s);init32(s);init33(s);init36(s);
+ initVillage29(s);init31(s);init32(s);init33(s);init36(s);init39(s);
  return s;
 }
 function petStats(p,now){var steps=Math.min(10,Math.floor(Math.max(0,now-p.last)/300000));return {hunger:Math.max(20,p.hunger-steps*5),thirst:Math.max(20,p.thirst-steps*5),happy:Math.max(20,p.happy-steps*3)}}
 function cafeList(day){var keys=['toast','pancake','orangejuice','smoothie','pie','lemonade','pudding','fruitbowl','tart','cheese'];return [0,1,2].map(function(i){var k=keys[(day+i*3)%keys.length];return {key:k,reward:items[k][2]+9}})}
-function valid(s){return !!s&&s.version===1&&Number.isInteger(s.revision)&&typeof s.coins==='number'&&Array.isArray(s.plots)&&[12,18,24].indexOf(s.plots.length)>=0&&Array.isArray(s.orchard)&&s.orchard.length===8&&Array.isArray(s.animals)&&(s.animals.length===6||s.animals.length===10)&&s.players&&s.items&&s.recent&&s.decor&&s.orders&&Array.isArray(s.log)}
+function valid(s){return !!s&&s.version===1&&Number.isInteger(s.revision)&&typeof s.coins==='number'&&Array.isArray(s.plots)&&[12,18,24,30,36].indexOf(s.plots.length)>=0&&Array.isArray(s.orchard)&&[8,9,12,15,18].indexOf(s.orchard.length)>=0&&Array.isArray(s.animals)&&[6,10,12,15,18,21,24].indexOf(s.animals.length)>=0&&(!s.greenhouse||Array.isArray(s.greenhouse)&&[6,9,12,15,18].includes(s.greenhouse.length))&&(!s.village36||Array.isArray(s.village36.hives)&&[3,6,9,12].includes(s.village36.hives.length))&&s.players&&s.items&&s.recent&&s.decor&&s.orders&&Array.isArray(s.log)}
 function count(s,k){return s.items[k]||0}
-function add(s,k,n){if(!own(items,k))fail('ไม่รู้จักสิ่งของ');var value=count(s,k)+n;if(value<0)fail('วัตถุดิบไม่พอ');if(value>9999)fail('คลังเต็ม');s.items[k]=value;if(n>0)seen36(s,k)}
+function add(s,k,n,grade){if(!own(items,k))fail('ไม่รู้จักสิ่งของ');if(n<0){take39(s,k,-n,false);return}var value=count(s,k)+n;if(value>9999)fail('คลังเต็ม');var old=quality39(s,k);s.items[k]=value;if(n>0){if(tracked39(k)&&Number.isInteger(grade)&&grade>0&&grade<=3){old[grade]+=n;storeGrade39(s,k,old)}seen36(s,k)}}
 function spend(s,n){if(!Number.isInteger(n)||n<0||s.coins<n)fail('เหรียญไม่พอ');s.coins-=n}
 function ingredients(s,req){Object.keys(req).forEach(function(k){if(count(s,k)<req[k])fail('วัตถุดิบไม่พอ: '+items[k][1])});Object.keys(req).forEach(function(k){add(s,k,-req[k])})}
 function slot(a,i){if(!Number.isInteger(i)||i<0||i>=a.length)fail('ช่องไม่ถูกต้อง');return a[i]}
@@ -582,11 +645,11 @@ function txn(s,actor,cmd,now,id){
  var p=s.players[actor], msg='',k=cmd.key,i=cmd.index,a,t,x,d,amount,table;
  if(cmd.type==='plant'||cmd.type==='water'||cmd.type==='fertilize'||cmd.type==='harvest'||cmd.type==='clear'){
   if(['plots','orchard','greenhouse'].indexOf(cmd.zone)<0)fail('โซนไม่ถูกต้อง');a=s[cmd.zone];t=cmd.zone==='orchard'?trees:cmd.zone==='greenhouse'?flowers:crops;x=slot(a,i);
-  if(cmd.type==='plant'){if(x||!own(t,k))fail('แปลงไม่ว่างหรือเมล็ดไม่ถูกต้อง');if(own(hybrids31,k))add(s,'seed_'+k,-1);else spend(s,t[k][3]);a[i]={type:k,watered:false,ready:0,fertilized:false};msg='ปลูก'+t[k][1]}
+  if(cmd.type==='plant'){if(x||!own(t,k))fail('แปลงไม่ว่างหรือเมล็ดไม่ถูกต้อง');var g=0;if(own(hybrids31,k))g=highest39(take39(s,'seed_'+k,1,true));else spend(s,t[k][3]);a[i]={type:k,watered:false,ready:0,fertilized:false};if(own(hybrids31,k))a[i].quality39=g;msg='ปลูก'+t[k][1]+(own(hybrids31,k)?' · เกรด '+grade39(g):'')}
   else {if(!x)fail('ยังไม่ได้ปลูก');d=t[x.type]||(cmd.zone==='greenhouse'?crops[x.type]:null);if(!d)fail('ไม่รู้จักพืชชนิดนี้');
     if(cmd.type==='water'){if(x.watered)fail('รดน้ำแล้ว');x.watered=true;x.ready=now+Math.round(d[2]*1000*growth29(x.type,now)*(1-.02*(masteryLevel31(p.mastery31.garden||0)-1))*(cmd.zone==='orchard'&&x.harvested?.65:1));msg='รดน้ำ'+d[1]}
     if(cmd.type==='fertilize'){if(!x.watered||x.fertilized||ready(x,now))fail('ใส่ปุ๋ยได้ครั้งเดียวหลังรดน้ำ');add(s,'compost',-1);x.fertilized=true;x.ready=now+Math.floor((x.ready-now)*.65);msg='ใส่ปุ๋ย'+d[1]}
-    if(cmd.type==='harvest'){if(!ready(x,now))fail('ยังเก็บไม่ได้');amount=d[4]===undefined?2:d[4]; /* yield is position 4 */ add(s,x.type,amount);s.coins+=2;if(cmd.zone==='orchard'){x.watered=false;x.ready=0;x.fertilized=false;x.harvested=true}else a[i]=null;gain31(s,actor,'garden',3);storyRecord32(s,actor,cmd.zone==='greenhouse'?'flowers':cmd.zone==='orchard'?'fruit':'garden');msg='เก็บ'+d[1]+' '+amount}
+    if(cmd.type==='harvest'){if(!ready(x,now))fail('ยังเก็บไม่ได้');amount=d[4]===undefined?2:d[4]; /* yield is position 4 */ add(s,x.type,amount,x.quality39||0);s.coins+=2;if(cmd.zone==='orchard'){x.watered=false;x.ready=0;x.fertilized=false;x.harvested=true}else a[i]=null;gain31(s,actor,'garden',3);storyRecord32(s,actor,cmd.zone==='greenhouse'?'flowers':cmd.zone==='orchard'?'fruit':'garden');msg='เก็บ'+d[1]+' '+amount}
     if(cmd.type==='clear'){if(x.watered)fail('รอเก็บผลผลิตก่อน');a[i]=null;msg='เก็บพื้นที่ว่าง'}
   }
  }else if(cmd.type==='animalBuy'||cmd.type==='animalFeed'||cmd.type==='animalWater'||cmd.type==='animalCollect'){
@@ -598,8 +661,8 @@ function txn(s,actor,cmd,now,id){
     if(x.fed&&x.watered&&!x.ready)x.ready=now+d[4]*1000;
     if(cmd.type==='animalCollect'){if(!x.ready||now<x.ready)fail('ยังเก็บผลผลิตไม่ได้');add(s,d[3],2);x.fed=x.watered=false;x.ready=0;s.coins+=2;gain31(s,actor,'ranch',3);storyRecord32(s,actor,'ranch');msg='เก็บ'+items[d[3]][1]+' 2'}
    }
- }else if(cmd.type==='expandPlots'){
-   if(s.plots.length>=24)fail('สวนเต็ม 24 แปลงแล้ว');spend(s,s.plots.length===12?120:240);for(var x28=0;x28<6;x28++)s.plots.push(null);msg='ขยายสวนเป็น '+s.plots.length+' แปลง';
+ }else if(cmd.type==='expandPlots'||cmd.type==='expand39'){
+   msg=expand39(s,cmd.type==='expandPlots'?'plots':cmd.zone);
  }else if(cmd.type==='activityStart'){
    var area=cmd.zone, pool=area==='fish'?'pond':area;if(!own(W28.pools,pool))fail('พื้นที่ไม่ถูกต้อง');
    if(p.activity28&&p.activity28.expires>now)fail('มีกิจกรรมที่ยังไม่จบ');if(area==='mine'&&now<p.mine||own(fishZones,area)&&now<p.fish)fail('พักสักครู่');
@@ -633,7 +696,7 @@ function txn(s,actor,cmd,now,id){
  }else if(cmd.type==='petFeed'||cmd.type==='petWater'||cmd.type==='petPlay'){
    if(!own(pets,k)||!own(s.pets,k))fail('ยังไม่มีสัตว์เลี้ยง');x=s.pets[k];d=petStats(x,now);var field={petFeed:'hunger',petWater:'thirst',petPlay:'happy'}[cmd.type];if(d[field]>=100)fail('ดูแลเต็มแล้ว');if(cmd.type==='petFeed')add(s,'feed',-1);d[field]=Math.min(100,d[field]+25);d.last=now;s.pets[k]=d;if(cmd.type==='petPlay')storyRecord32(s,actor,'pet');msg=({petFeed:'ให้อาหาร',petWater:'ให้น้ำ',petPlay:'เล่นกับ'}[cmd.type])+pets[k][1];
  }else if(cmd.type==='tankAdd'||cmd.type==='tankRemove'){
-   x=slot(s.tank,i);if(cmd.type==='tankAdd'){if(x||['fish','trout','moonfish','coralClown','pearlFish'].indexOf(k)<0&&!W28.isFish(k))fail('ช่องตู้ปลาไม่ว่างหรือปลาไม่ถูกต้อง');add(s,k,-1);s.tank[i]=k;msg='นำ'+items[k][1]+'เข้าตู้ปลา'}else{if(!x)fail('ช่องว่าง');add(s,x,1);s.tank[i]=null;msg='นำ'+items[x][1]+'กลับคลัง'}
+   x=slot(s.tank,i);if(cmd.type==='tankAdd'){if(x||['fish','trout','moonfish','coralClown','pearlFish'].indexOf(k)<0&&!W28.isFish(k))fail('ช่องตู้ปลาไม่ว่างหรือปลาไม่ถูกต้อง');s.village39.tankQuality[i]=highest39(take39(s,k,1,true));s.tank[i]=k;msg='นำ'+items[k][1]+'เข้าตู้ปลา'}else{if(!x)fail('ช่องว่าง');add(s,x,1,s.village39.tankQuality[i]||0);s.village39.tankQuality[i]=null;s.tank[i]=null;msg='นำ'+items[x][1]+'กลับคลัง'}
  }else if(cmd.type==='tankFeed'){
    if(!s.tank.some(Boolean))fail('ยังไม่มีปลา');if(now-s.tankFeed<60000)fail('เพิ่งให้อาหารปลา');add(s,'feed',-1);s.tankFeed=now;msg='ให้อาหารปลาในตู้'
  }else if(cmd.type==='tankDecor'){
@@ -653,7 +716,7 @@ function txn(s,actor,cmd,now,id){
  }else if(cmd.type==='buy'){
    if(['feed','compost','water','rice','wood','stone','egg','herb'].indexOf(k)<0)fail('สินค้านี้ไม่มีขาย');amount=cmd.amount===5?5:1;spend(s,(items[k][2]+2)*amount);add(s,k,amount);msg='ซื้อ'+items[k][1]+' '+amount;
  }else if(cmd.type==='sell'){
-   if(!own(items,k))fail('สิ่งของไม่ถูกต้อง');amount=cmd.amount===5?5:1;add(s,k,-amount);s.coins+=items[k][2]*amount;msg='ขาย'+items[k][1]+' '+amount;
+   if(!own(items,k))fail('สิ่งของไม่ถูกต้อง');amount=cmd.amount===5?5:1;var earn=valueGrades39(items[k][2],take39(s,k,amount,true));s.coins+=earn;msg='ขาย'+items[k][1]+' '+amount+' · '+earn+'◈';
  }else if(cmd.type==='wear'){
    if(outfits.indexOf(k)<0||p.wardrobe.indexOf(k)<0)fail('ยังไม่มีชุด');p.outfit=k;msg='เปลี่ยน'+outnames[k];
  }else if(cmd.type==='outfit'){
@@ -672,6 +735,6 @@ function txn(s,actor,cmd,now,id){
  return {state:s,message:msg,duplicate:false};
 }
 function orderList(day){var opts=[['harvest','ตะกร้าผัก',{carrot:2,tomato:2},24],['fruit','ตะกร้าผลไม้',{apple:2,orange:2},32],['eggs','ไข่สด',{egg:2,duckegg:2},34],['miner','วัสดุชุมชน',{wood:3,stone:3},30],['dinner','มื้อเย็น',{soup:1,salad:1},38],['fishery','ปลาสด',{fish:2},28]];return [0,1,2].map(function(i){var r=opts[(day+i*2)%opts.length];return {key:r[0],label:r[1],req:r[2],reward:r[3]}})}
-return {insects36:insects36,honey36:honey36,honeyType36:honeyType36,availableInsects36:availableInsects36,tailor36:tailor36,collection36:collection36,collectible36:collectible36,saleable36:saleable36,shopOffer36:shopOffer36,shopQuote36:shopQuote36,shopPeriod36:shopPeriod36,commands36:commands36,npcLife33:npcLife33,board33:board33,merchant33:merchant33,characterLife33:characterLife33,secret33:secret33,experimentItems33:experimentItems33,characterStories32:characterStories32,friendshipStories32:friendshipStories32,storyGoals32:storyGoals32,projectDefs32:projectDefs32,rewards32:rewards32,rewardOwned32:rewardOwned32,hybrids31:hybrids31,fishBreeds31:fishBreeds31,mastery31:mastery31,levels31:levels31,masteryLevel31:masteryLevel31,event31:event31,chains31:chains31,breedReady31:breedReady31,stockFish31:stockFish31,growth30:growth30,star30:star30,rank30:rank30,cropRank30:cropRank30,duration30:duration30,npcShop29:npcShop29,villagers:villagers,villageKeys:villageKeys,villageCalendar:villageCalendar,growth29:growth29,seasonPlants:seasonPlants,friendLevel:friendLevel,villageQuest:villageQuest,neighbor29:neighbor29,dailyMail29:dailyMail29,treasure29:treasure29,chapters29:chapters29,world28:W28,potions:potions,upgrade:upgrade,petStats:petStats,pets:pets,fishZones:fishZones,exploreZones:exploreZones,exhibit:exhibit,cafeList:cafeList,people:people,names:names,crops:crops,flowers:flowers,trees:trees,beasts:beasts,items:items,food:food,crafts:crafts,decor:decor,outfits:outfits,outnames:outnames,prices:prices,fresh:fresh,valid:valid,txn:txn,ready:ready,orderList:orderList,count:count};
+return {expansion39:expansion39,breedChance39:breedChance39,grade39:grade39,quality39:quality39,unitGrade39:unitGrade39,sellQuote39:sellQuote39,insects36:insects36,honey36:honey36,honeyType36:honeyType36,availableInsects36:availableInsects36,tailor36:tailor36,collection36:collection36,collectible36:collectible36,saleable36:saleable36,shopOffer36:shopOffer36,shopQuote36:shopQuote36,shopPeriod36:shopPeriod36,commands36:commands36,npcLife33:npcLife33,board33:board33,merchant33:merchant33,characterLife33:characterLife33,secret33:secret33,experimentItems33:experimentItems33,characterStories32:characterStories32,friendshipStories32:friendshipStories32,storyGoals32:storyGoals32,projectDefs32:projectDefs32,rewards32:rewards32,rewardOwned32:rewardOwned32,hybrids31:hybrids31,fishBreeds31:fishBreeds31,mastery31:mastery31,levels31:levels31,masteryLevel31:masteryLevel31,event31:event31,chains31:chains31,breedReady31:breedReady31,stockFish31:stockFish31,growth30:growth30,star30:star30,rank30:rank30,cropRank30:cropRank30,duration30:duration30,npcShop29:npcShop29,villagers:villagers,villageKeys:villageKeys,villageCalendar:villageCalendar,growth29:growth29,seasonPlants:seasonPlants,friendLevel:friendLevel,villageQuest:villageQuest,neighbor29:neighbor29,dailyMail29:dailyMail29,treasure29:treasure29,chapters29:chapters29,world28:W28,potions:potions,upgrade:upgrade,petStats:petStats,pets:pets,fishZones:fishZones,exploreZones:exploreZones,exhibit:exhibit,cafeList:cafeList,people:people,names:names,crops:crops,flowers:flowers,trees:trees,beasts:beasts,items:items,food:food,crafts:crafts,decor:decor,outfits:outfits,outnames:outnames,prices:prices,fresh:fresh,valid:valid,txn:txn,ready:ready,orderList:orderList,count:count};
 })();
 if(typeof module!=='undefined'&&module.exports)module.exports=MisaFamily;

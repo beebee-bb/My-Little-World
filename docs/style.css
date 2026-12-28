@@ -700,7 +700,7 @@ body.standby30-active{overflow:hidden}
 @media(max-width:370px){.secretary-stage{min-height:210px}.secretary-face-btn{max-width:145px}.secretary-face-btn img{max-height:215px}.secretary-welcome{gap:4px;padding:8px 8px 8px 0}}
 @media(max-height:590px){.standby-action37{font-size:10px}.standby-action37 button{min-height:28px}}
 
-/* V38.3: portrait-first, full-height secretary, compact controls, non-layout overlay sheets. */
+/* V39: portrait-first, full-height secretary, compact controls, non-layout overlay sheets. */
 .standby30.standby383{display:flex;justify-content:flex-start;gap:5px;overflow:hidden;box-sizing:border-box;padding:max(6px,env(safe-area-inset-top)) 10px max(8px,env(safe-area-inset-bottom));font-size:16px}
 .standby383 .standby383-head{height:auto;min-height:46px;max-width:680px;flex:none;gap:6px;align-items:center;justify-content:space-between;position:relative;inset:auto}
 .standby383 .standby383-head>button{font-size:15px;min-width:44px;min-height:44px;padding:7px 9px;flex:none;white-space:nowrap}
@@ -736,3 +736,32 @@ body.standby30-active #toast{z-index:10001;bottom:65px}
 /* Full-character ambient view: retain time, back and the restore-menu button. */
 .standby383.display-only383 .standby30-message,.standby383.display-only383 #standby-mainstatus383,.standby383.display-only383 .standby383-bar,.standby383.display-only383 .standby383-weather,.standby383.display-only383 #standby-replay383{display:none}
 .standby383.display-only383 .standby30-stage{max-width:1200px}
+
+/* V39: 3 columns everywhere, larger touch targets, paginated 6-slot solo barn. */
+.flower-grid,.farm-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.farm-list .farm-slot39{display:flex;flex-direction:column;align-items:center;text-align:center;justify-content:space-between;min-width:0;padding:8px 3px;min-height:128px;gap:4px}
+.farm-slot39 .farm-icon{width:100%;max-width:64px;height:48px;object-fit:contain;font-size:28px;line-height:48px}
+.farm-slot39>div{width:100%;flex:1;overflow-wrap:anywhere}
+.farm-slot39 button{width:100%;min-width:0;min-height:44px;padding:4px 1px;font-size:12px}
+.flower-grid .flower-card{min-width:0;overflow-wrap:anywhere;padding:5px}.flower-grid .flower-card button{min-height:40px;padding:4px 1px;font-size:11px;white-space:normal}
+.farm-misa-action39{position:absolute;left:8%;bottom:17%;height:61%;max-width:40%;object-fit:contain;z-index:6;pointer-events:none;filter:drop-shadow(0 4px 6px #1e142f55)}
+.solo-apiary39{background:url('v39/apiary.webp') center/cover no-repeat #263c33;aspect-ratio:1.5;border:1px solid #a7857d;border-radius:12px;margin:10px 0}
+.solo-hive-grid39{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+.solo-hive-grid39 .solo-hive-card39{border:1px solid #99768b;border-radius:10px;padding:6px 3px;background:#312233;min-width:0;text-align:center;overflow-wrap:anywhere}
+.solo-hive-card39 select,.solo-hive-card39 button{width:100%;min-width:0;min-height:40px;font-size:12px;padding:4px 2px}
+.solo-hive-card39 small{display:block;font-size:12px;margin:5px 0}
+
+/* V39.2: full-screen standby keeps an explicit mic indicator and stop button. */
+.standby383 #standby-stop392{display:none}
+.standby383.display-only383 #standby-stop392:not([hidden]){display:inline-flex;align-items:center;justify-content:center;min-width:44px}
+.standby383.display-only383.wake-open392 #standby-mainstatus383{display:block;font-size:13px;min-height:24px;margin:0}
+.wake-help392{width:100%;font-size:13px;line-height:1.45;border:1px solid var(--line,#725464);border-radius:10px;padding:7px 10px}
+.wake-help392 summary{cursor:pointer;text-align:left;padding:4px}
+.wake-help392 p{margin:4px 0;text-align:left}
+
+/* V39.3: small visual model card, full width in the existing secretary palette. */
+.voice-model393{display:flex;flex-direction:column;gap:4px;margin:8px 0;padding:12px;border:1px solid var(--line,#725464);border-radius:12px;background:rgba(70,115,97,.13)}
+.voice-model393 b{font-size:15px;color:var(--gold,#ead6ad)}
+.voice-model393 span{font-size:12px;line-height:1.5}
+#misa-voice-settings393 select,#misa-voice-settings393 button{min-height:44px}
+#misa-voice-result393{white-space:normal;overflow-wrap:anywhere;min-height:2.4em}
