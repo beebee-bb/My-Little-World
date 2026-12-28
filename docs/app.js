@@ -681,7 +681,7 @@ function aiCheck(){if(!aiMode)return;if(!cloudConfig){aiReady=false;aiState='mis
 function setChatMode(on){if(!on){if(voice391)stopVoice391();misaCancelRecord();misaStopVoice();aiCheckId++}aiMode=!!on;renderChat();aiUI();if(aiMode)return aiCheck()}
 function aiAppend(who,msg,mood){state.aiChat.push({who:who,msg:msg,mood:mood||'calm',at:Date.now()});state.aiChat=state.aiChat.slice(-24);save();if(aiMode)renderChat()}
 function aiSend(t,audio,voiceTurn){if(voiceTurn&&(!voiceTurnValid391(voiceTurn)||voiceTurn.session.mode==='train'||voiceTurn.session.mode==='wake'&&!voiceTurn.authorized))return false;t=String(t||'').trim().slice(0,500);if(t)secretaryContext38(t);if(!aiReady||aiBusy||(!t&&!audio)){toast('โหมด AI ยังไม่พร้อมค่ะ');return false}if(!misaConsent())return false;if(misaStatus.chatRemaining===0){toast('โควตาแชทที่ตั้งไว้หมดแล้วค่ะ');return false}if(audio&&misaStatus.version!==14){toast('ต้องอัปเดต Apps Script เป็น V14 ก่อนส่งเสียง');return false}
- if(!budgetReserve33('chat'))return false;misaStopVoice();misaTaskDraft='';var msgs=state.aiChat.slice(-9).map(function(c){return {who:c.who,msg:c.msg.slice(0,1500)}});if(t)msgs.push({who:'user',msg:t});var payload=Object.assign({messages:msgs},misaContext());if(audio)payload.audio=audio;
+ if(!budgetReserve33('chat'))return false;misaStopVoice();misaTaskDraft='';var msgs=state.aiChat.slice(-9).map(function(c){return {who:c.who,msg:c.msg.slice(0,1500)}});if(t)msgs.push({who:'user',msg:t});var payload=Object.assign({messages:msgs},misaContext());if(audio){payload.audio=audio;if(voiceTurn)payload.voiceQuick=true;}
  misaPending=t||'🎙 ส่งเสียงให้มิสะ';aiBusy=true;renderChat();aiUI();secretaryFace(11,'กำลังคิดอยู่นะคะ',false);var ctrl=new AbortController(),timeout=setTimeout(function(){ctrl.abort()},50000);if(voiceTurn)voiceTurn.session.request=ctrl;var voiceError=null;
  apiFetch('/api/misa/chat',{method:'POST',body:JSON.stringify(payload),signal:ctrl.signal}).then(function(r){return r.json().then(function(d){if(!r.ok||typeof d.reply!=='string'){var e=Error(misaError(r.status));e.code=r.status;throw e}return d})}).then(function(d){
   if(Number.isInteger(d.chatRemaining))misaStatus.chatRemaining=d.chatRemaining;
@@ -698,16 +698,18 @@ function aiSend(t,audio,voiceTurn){if(voiceTurn&&(!voiceTurnValid391(voiceTurn)|
 function misaLastReply(){for(var i=state.aiChat.length-1;i>=0;i--)if(state.aiChat[i].who==='misa')return state.aiChat[i];return null}
 function misaGetAudio(){return $('misa-audio')}
 function misaSpeaking(on){if(on&&page==='assistant'&&Date.now()>=secretaryIntentUntil38){showSecretaryPose37(8,true);if(standbyOpen30)standby31Pose(8)}$('secretary-face-btn').classList.toggle('misa-speaking',!!on);$('misa-voice-strip').classList.toggle('speaking',!!on)}
-function misaStopVoice(){misaAudioSeq++;if(misaVoiceCtrl){misaVoiceCtrl.abort();misaVoiceCtrl=null}misaVoiceBusy=false;var a=misaGetAudio();try{a.pause()}catch(e){}try{if(window.speechSynthesis)window.speechSynthesis.cancel()}catch(e){}misaSpeaking(false);$('misa-wrap').classList.remove('w19-speaking');$('misa-voice-state').textContent='หยุดเสียงแล้ว';if($('misa-ai-controls')){$('misa-voice-play').disabled=!misaLastReply();$('misa-voice-stop').disabled=true}}
+function misaStopVoice(){misaAudioSeq++;clearTimeout(misaPlayTimer394);misaPlayTimer394=0;misaPlaybackPending394=false;if(voice391){voice391.needsReplay=false;voice391.resume=Date.now()+400;}if(misaVoiceCtrl){misaVoiceCtrl.abort();misaVoiceCtrl=null}misaVoiceBusy=false;var a=misaGetAudio();try{a.pause()}catch(e){}try{if(window.speechSynthesis)window.speechSynthesis.cancel()}catch(e){}misaSpeaking(false);$('misa-wrap').classList.remove('w19-speaking');$('misa-voice-state').textContent='หยุดเสียงแล้ว';if($('misa-ai-controls')){$('misa-voice-play').disabled=!misaLastReply();$('misa-voice-stop').disabled=true}}
 /* Voice studio. Gemini-only in Secretary; a bounded, device-memory WAV cache
    avoids paying again for replay. No audio or custom profile in synced saves. */
-var misaAudioCache393=[],misaPriming393=false,misaVoiceLast393=null,misaVoicePreview393=null;
+var misaAudioCache393=[],misaPriming393=false,misaVoiceLast393=null,misaVoicePreview393=null,misaPlaybackPending394=false,misaPlayTimer394=0;
 function misaVoiceStatus393(message){
  $('misa-voice-state').textContent=message;
  if($('misa-voice-result393'))$('misa-voice-result393').textContent=message;
  if(standbyOpen30){if(voice391)voice391.note=message;voiceNoteSet391(message)}
 }
-function misaVoiceKey393(text,mood){return state.misaMind.voiceName+'|'+state.misaOptions.voiceStyle+'|'+(state.misaOptions.voiceStyle==='auto'?mood:'preset')+'|'+text}
+function misaStyle394(){var v=state.misaOptions.voiceStyle;return v==='auto'?({tsun:'tsun',bright:'cute',calm:'soft'}[state.misaMind.persona]||'cute'):v}
+function misaVoiceText394(text){return String(text||'').replace(/[♡♥✨★☆]/g,'').replace(/\*\*|__|[`]/g,'').trim().slice(0,420)}
+function misaVoiceKey393(text,mood){return state.misaMind.voiceName+'|'+misaStyle394()+'|'+misaVoiceText394(text)}
 function misaVoiceCacheGet393(key){var i=misaAudioCache393.findIndex(function(x){return x.key===key});if(i<0)return null;var item=misaAudioCache393.splice(i,1)[0];misaAudioCache393.push(item);return item}
 function misaVoiceCachePut393(key,url){misaAudioCache393.push({key:key,url:url});while(misaAudioCache393.length>3){var old=misaAudioCache393.shift();try{URL.revokeObjectURL(old.url)}catch(e){}}}
 function misaClearVoiceCache393(){misaStopVoice();misaAudioCache393.forEach(function(x){try{URL.revokeObjectURL(x.url)}catch(e){}});misaAudioCache393=[];misaAudioURL='';misaAudioKey='';try{misaGetAudio().removeAttribute('src')}catch(e){}misaVoicePreview393=null;misaVoiceLast393=null;if($('misa-preview-replay393'))$('misa-preview-replay393').disabled=true}
@@ -718,12 +720,20 @@ function misaUnlockAudio393(){
  try{misaPriming393=true;a.src='data:audio/wav;base64,'+misaAudioBase64(misaWav(new Int16Array(800),16000));var p=a.play();if(p&&p.catch)p.catch(function(){misaPriming393=false})}catch(e){misaPriming393=false}
 }
 function misaPauseNative393(){if(!standbyListening30)return;if(standbyRec30){var r=standbyRec30;standbyRec30=null;try{r.abort()}catch(e){}}standby30Rearm()}
+// iOS audio routing: release all live microphone tracks before playback.
+// A real replay tap can recover autoplay failures without re-generating audio.
+function misaPlaybackFailed394(id){if(id!==misaAudioSeq)return;misaPlaybackPending394=false;misaSpeaking(false);if(voice391){voice391.needsReplay=true;voicePauseCapture394(voice391)}else if(standbyListening30)standby30Stop('พักไมค์ · แตะฟังซ้ำแล้วเปิดไมค์ใหม่');misaVoiceStatus393(voice391?'เสียง Gemini พร้อมแล้ว · แตะ 🔊 ฟังซ้ำ (พักไมค์อยู่)':'เสียง Gemini พร้อมแล้ว · แตะ 🔊 ฟังซ้ำ')}
 function misaPlayCached(){
  var a=misaGetAudio();if(!misaAudioURL)return false;misaPriming393=false;misaPauseNative393();
- try{if(a.src!==misaAudioURL)a.src=misaAudioURL;else a.currentTime=0;var p=a.play();if(p&&p.catch)p.catch(function(){misaVoiceStatus393('เสียง Gemini พร้อมแล้ว · แตะ 🔊 หรือฟังซ้ำเพื่อเล่น');standby30Rearm()});return true}catch(e){misaVoiceStatus393('เสียง Gemini พร้อมแล้ว · แตะ 🔊 หรือฟังซ้ำเพื่อเล่น');return false}
+ var session=voice391;if(session){session.needsReplay=false;voicePauseCapture394(session)}
+ var id=misaAudioSeq,url=misaAudioURL,wait=session?Math.max(0,350-(Date.now()-(session.releasedAt||0))):0;misaPlaybackPending394=true;
+ function play(){if(id!==misaAudioSeq||document.hidden||page!=='assistant'){if(id===misaAudioSeq)misaPlaybackPending394=false;return false}
+  try{a.volume=1;a.muted=false;if(a.src!==url)a.src=url;else a.currentTime=0;var promise=a.play();if(promise&&promise.then)promise.then(function(){if(id===misaAudioSeq)misaPlaybackPending394=false},function(){misaPlaybackFailed394(id)});else misaPlaybackPending394=false;return true}catch(e){misaPlaybackFailed394(id);return false}}
+ if(wait){misaVoiceStatus393('กำลังปรับเสียงออกลำโพง…');misaPlayTimer394=setTimeout(play,wait);return true}
+ return play()
 }
 function misaSpeakAI(text,mood,manual){
- var o=state.misaOptions;text=String(text||'').trim().slice(0,420);mood=misaFaces[mood]?mood:'calm';
+ var o=state.misaOptions;text=misaVoiceText394(text);mood=misaFaces[mood]?mood:'calm';
  if(!text||document.hidden)return false;
  if(o.voiceProvider!=='gemini'){misaVoiceStatus393('ปิดเสียงมิสะอยู่ · อ่านคำตอบได้');return false}
  // Replay the exact requested text/voice/style without a new provider request.
@@ -731,12 +741,12 @@ function misaSpeakAI(text,mood,manual){
  if(cached){misaStopVoice();misaAudioURL=cached.url;misaAudioKey=key;return misaPlayCached()}
  if(misaVoiceBusy){misaVoiceStatus393('กำลังสร้างเสียง Gemini…');return false}
  if(!misaStatus.tts){misaVoiceStatus393(aiState==='checking'?'กำลังตรวจสอบ AI · ลองฟังอีกครั้งเมื่อพร้อม':'เสียง Gemini ยังไม่พร้อม · เปิด MISA_TTS_ENABLED=true ใน Apps Script');return false}
- if(misaStatus.voiceVersion!==393&&(['Leda','Autonoe','Zephyr'].indexOf(state.misaMind.voiceName)<0||o.voiceStyle!=='auto')){misaVoiceStatus393('อัปเดต Apps Script V39.3 ก่อนใช้เสียงหรือโทนใหม่นี้');return false}
+ if(!(misaStatus.voiceVersion>=393)&&(['Leda','Autonoe','Zephyr'].indexOf(state.misaMind.voiceName)<0||o.voiceStyle!=='auto')){misaVoiceStatus393('อัปเดต Apps Script V39.3 ขึ้นไปก่อนใช้เสียงหรือโทนใหม่นี้');return false}
  if(misaStatus.ttsRemaining===0){misaVoiceStatus393('โควตาเสียง Gemini หมดแล้ว · อ่านคำตอบได้');return false}
  if(!o.consent){if(!manual||!misaConsent()){misaVoiceStatus393('ยังไม่ได้อนุญาตส่งข้อมูลให้ Gemini');return false}}
  if(!budgetReserve33('tts')){misaVoiceStatus393('ถึงขีดจำกัดเสียงของเครื่องนี้ · อ่านคำตอบได้');return false}
- misaStopVoice();var id=++misaAudioSeq,ctrl=new AbortController(),tm=setTimeout(function(){ctrl.abort()},50000);misaVoiceCtrl=ctrl;misaVoiceBusy=true;misaPauseNative393();misaVoiceStatus393('กำลังสร้างเสียง Gemini…');aiUI();
- apiFetch('/api/misa/tts',{method:'POST',body:JSON.stringify({text:text,voice:state.misaMind.voiceName,mood:mood,stylePreset:o.voiceStyle}),signal:ctrl.signal}).then(function(r){return r.json().then(function(d){if(!r.ok||typeof d.audio!=='string'||d.mime!=='audio/wav'||d.audio.length>4000000||!/^UklGR/.test(d.audio)){if(r.status===429)misaStatus.ttsRemaining=0;throw Error(misaError(r.status))}return d})}).then(function(d){
+ misaStopVoice();var id=++misaAudioSeq,ctrl=new AbortController(),tm=setTimeout(function(){ctrl.abort()},50000);misaVoiceCtrl=ctrl;misaVoiceBusy=true;if(voice391)voicePauseCapture394(voice391);misaPauseNative393();misaVoiceStatus393('กำลังสร้างเสียง Gemini…');aiUI();
+ apiFetch('/api/misa/tts',{method:'POST',body:JSON.stringify({text:text,voice:state.misaMind.voiceName,mood:mood,stylePreset:misaStatus.voiceVersion>=393?misaStyle394():o.voiceStyle}),signal:ctrl.signal}).then(function(r){return r.json().then(function(d){if(!r.ok||typeof d.audio!=='string'||d.mime!=='audio/wav'||d.audio.length>4000000||!/^UklGR/.test(d.audio)){if(r.status===429)misaStatus.ttsRemaining=0;throw Error(misaError(r.status))}return d})}).then(function(d){
   if(id!==misaAudioSeq)return;var raw=atob(d.audio),bytes=new Uint8Array(raw.length);for(var i=0;i<raw.length;i++)bytes[i]=raw.charCodeAt(i);
   misaAudioURL=URL.createObjectURL(new Blob([bytes],{type:'audio/wav'}));misaAudioKey=key;misaVoiceCachePut393(key,misaAudioURL);
   if(Number.isInteger(d.ttsRemaining))misaStatus.ttsRemaining=d.ttsRemaining;misaVoiceStatus393('เสียง Gemini พร้อม · ฟังซ้ำได้โดยไม่เรียก AI');if(page==='assistant'&&!document.hidden)misaPlayCached()
@@ -744,14 +754,16 @@ function misaSpeakAI(text,mood,manual){
  return true
 }
 function misaManualVoice393(text,mood){
- if(!text||document.hidden)return;misaUnlockAudio393();
+ if(!text||document.hidden)return;
  if(state.misaOptions.voiceProvider!=='gemini'){misaVoiceStatus393('เปิดเสียง Gemini ก่อนทดลองฟัง');return}
- var cached=misaVoiceCacheGet393(misaVoiceKey393(String(text).trim().slice(0,420),misaFaces[mood]?mood:'calm'));
+ var cached=misaVoiceCacheGet393(misaVoiceKey393(text,mood));
  if(cached){misaSpeakAI(text,mood,true);return}
+ // Cached replay plays from the user's gesture directly, without a silent clip.
+ if(!voice391||!voice391.stream)misaUnlockAudio393();
  if(misaStatus.tts&&cloudConfig){misaSpeakAI(text,mood,true);return}
  if(!cloudConfig){misaVoiceStatus393('เชื่อม Google Sheets และตั้ง GEMINI_API_KEY ก่อน');return}
  // Make one status request after an explicit tap when AI is not yet checked.
- var selection=misaVoiceKey393(String(text).trim().slice(0,420),misaFaces[mood]?mood:'calm');var p=aiMode?aiCheck():setChatMode(true);if(p&&p.then)p.then(function(){if(page==='assistant'&&!document.hidden&&selection===misaVoiceKey393(String(text).trim().slice(0,420),misaFaces[mood]?mood:'calm'))misaSpeakAI(text,mood,true)});else misaVoiceStatus393('กำลังตรวจ AI · แตะฟังอีกครั้ง');
+ var selection=misaVoiceKey393(text,mood);var p=aiMode?aiCheck():setChatMode(true);if(p&&p.then)p.then(function(){if(page==='assistant'&&!document.hidden&&selection===misaVoiceKey393(text,mood))misaSpeakAI(text,mood,true)});else misaVoiceStatus393('กำลังตรวจ AI · แตะฟังอีกครั้ง');
 }
 function misaVoiceSettings393(){if(standbyOpen30)standby30Close();go('assistant');$('misa-voice-settings393').open=true;scrollArea('misa-voice-settings393')}
 
@@ -785,7 +797,12 @@ function misaInit(){
  $('misa-record-send').onclick=function(){if(misaRecording&&aiSend('',misaRecording)){$('misa-mic-status').textContent='กำลังส่งเสียงให้มิสะ…';$('misa-record-send').disabled=true}};$('misa-record-cancel').onclick=function(){misaCancelRecord();aiUI()};
  $('misa-task-ok').onclick=function(){if(misaTaskDraft){$('task-name').value=misaTaskDraft;scrollArea('secretary-tasks');misaTaskDraft='';misaProfileDraw();toast('ตรวจชื่องานและวันที่ แล้วกดเพิ่มเองนะคะ')}};$('misa-task-no').onclick=function(){misaTaskDraft='';misaProfileDraw()};
  $('misa-consent-reset').onclick=function(){state.misaOptions.consent=false;state.misaOptions.autoVoice=false;state.misaOptions.shareMemory=false;state.misaOptions.shareAgenda=false;state.misaOptions.shareOwner=false;misaCancelRecord();misaClearVoiceCache393();save();misaProfileDraw();setChatMode(false);toast('ปิดการอนุญาตส่งข้อมูล AI แล้วค่ะ')};
- var a=misaGetAudio();a.onplay=function(){if(misaPriming393)return;misaSpeaking(true);misaVoiceStatus393('มิสะกำลังพูดด้วยเสียง Gemini');$('misa-voice-stop').disabled=false};a.onpause=a.onended=function(){if(misaPriming393){misaPriming393=false;return}misaSpeaking(false);if(misaAudioURL)misaVoiceStatus393('เสียง Gemini พร้อมให้ฟังซ้ำ');$('misa-voice-stop').disabled=true;standby30Rearm()};a.onerror=function(){if(misaPriming393){misaPriming393=false;return}misaSpeaking(false);misaVoiceStatus393('เล่นเสียง Gemini ไม่ได้ · แตะฟังซ้ำ')};
+ var a=misaGetAudio();
+ a.onplay=function(){if(misaPriming393)return;misaVoiceStatus393('กำลังเริ่มเล่นเสียง Gemini · พักไมค์')};
+ a.onplaying=function(){if(misaPriming393)return;misaPlaybackPending394=false;misaSpeaking(true);misaVoiceStatus393('มิสะกำลังพูดด้วยเสียง Gemini');$('misa-voice-stop').disabled=false};
+ a.onpause=a.onended=function(){if(misaPriming393){misaPriming393=false;return}misaSpeaking(false);if(voice391)voice391.resume=Date.now()+400;if(misaAudioURL&&!misaVoiceBusy&&!misaPlaybackPending394&&!(voice391&&voice391.needsReplay))misaVoiceStatus393('เสียง Gemini พร้อมให้ฟังซ้ำ');$('misa-voice-stop').disabled=true;standby30Rearm()};
+ a.onerror=function(){if(misaPriming393){misaPriming393=false;return}misaPlaybackFailed394(misaAudioSeq)};
+
  document.addEventListener('visibilitychange',function(){$('app').classList.toggle('misa-hidden',document.hidden);if(document.hidden){misaCancelRecord();misaStopVoice();aiUI()}});
  window.addEventListener('pagehide',function(){misaCancelRecord();misaClearVoiceCache393()});
  misaProfileDraw();aiUI()
@@ -1596,7 +1613,7 @@ function wakeTrain392(s,pcm){
  s.note='บันทึกแล้ว '+s.samples.length+'/4 · เรียก “มิสะ” อีกครั้ง';s.resume=Date.now()+750;voiceNoteSet391(s.note);
 }
 
-function VoiceActivity391(){this.reset()}
+function VoiceActivity391(fast){this.quietLimit=fast?13600:17600;this.reset()}
 VoiceActivity391.prototype.reset=function(){this.pre=[];this.preN=0;this.chunks=[];this.count=0;this.hot=0;this.quiet=0;this.voiced=0;this.active=false;this.noise=.003};
 VoiceActivity391.prototype.feed=function(pcm){
  if(!pcm.length)return null;var sum=0;for(var i=0;i<pcm.length;i++){var f=pcm[i]/32768;sum+=f*f}
@@ -1610,17 +1627,17 @@ VoiceActivity391.prototype.feed=function(pcm){
  }
  var take=pcm.subarray(0,Math.max(0,192000-this.count));this.chunks.push(take);this.count+=take.length;
  if(loud){this.quiet=0;this.voiced+=take.length}else this.quiet+=take.length;
- if(this.quiet<17600&&this.count<192000)return null;
- var out=null;if(this.voiced>=2400){out=new Int16Array(Math.min(192000,this.count));var at=0;this.chunks.forEach(function(c){out.set(c.subarray(0,out.length-at),at);at=Math.min(out.length,at+c.length)})}
+ if(this.quiet<this.quietLimit&&this.count<192000)return null;
+ var out=null;if(this.voiced>=2400){out=new Int16Array(Math.min(192000,this.count-Math.max(0,this.quiet-2400)));var at=0;this.chunks.forEach(function(c){out.set(c.subarray(0,out.length-at),at);at=Math.min(out.length,at+c.length)})}
  this.reset();return out
 };
 var voice391=null,voiceSeq391=0,voiceNote391='';
-function voiceSpeaking391(){var a=$('misa-audio');return !!(misaVoiceBusy||window.speechSynthesis&&(window.speechSynthesis.speaking||window.speechSynthesis.pending)||a&&a.paused===false&&!a.ended)}
+function voiceSpeaking391(){var a=$('misa-audio');return !!(misaVoiceBusy||misaPlaybackPending394||window.speechSynthesis&&(window.speechSynthesis.speaking||window.speechSynthesis.pending)||a&&a.paused===false&&!a.ended)}
 function voiceTurnValid391(turn){return !!(voice391===turn.session&&voice391.id===turn.id&&standbyOpen30&&!document.hidden)}
 function voiceNoteSet391(note){voiceNote391=note||'';$('misa-mic-status').textContent=voiceNote391;standbySetStatus383(voiceNote391)}
 function stopVoice391(note){
  var s=voice391;voice391=null;voiceSeq391++;
- if(s){clearInterval(s.timer);if(s.request){try{s.request.abort()}catch(e){}}misaCloseMic(s);s.vad.reset()}
+ if(s){clearInterval(s.timer);if(s.request){try{s.request.abort()}catch(e){}}voicePauseCapture394(s);s.vad.reset()}
  if(s||note){voiceNoteSet391(note||'ไมค์ปิด · แตะมิสะเพื่อพูด');standbyMic383=true}
  if($('standby-auto391')){$('standby-auto391').textContent='🎙 คุยต่อเนื่องไม่ต้องเรียกชื่อ';$('standby-auto391').setAttribute('aria-pressed','false')}
  if(s&&(s.mode==='wake'||s.mode==='train')){$('standby-listen').textContent='🎙 เปิดฟังชื่อมิสะ';$('standby-listen').setAttribute('aria-pressed','false');$('standby-listen-state').textContent='ไมค์ปิด · โหมดฝึกชื่อจะตรวจเสียงในเครื่อง'}
@@ -1629,8 +1646,10 @@ function voiceStatus391(){
  var s=voice391;if(!s)return null;
  if(aiBusy||s.pending)return 'กำลังคิดคำตอบ…';
  if(s.mode==='train'&&!s.opening)return Date.now()<s.resume?s.note:'ฝึกชื่อ '+(s.samples.length+1)+'/4 · พูด “มิสะ” แล้วหยุด';
+ if(s.needsReplay)return 'พักไมค์ · แตะ 🔊 ฟังคำตอบก่อน';
  if(s.opening)return 'กำลังเปิดไมโครโฟน…';
- if(misaVoiceBusy)return 'กำลังสร้างเสียง Gemini…';if(voiceSpeaking391())return 'มิสะกำลังพูด…';
+ if(misaVoiceBusy)return 'กำลังสร้างเสียง Gemini · พักไมค์…';if(voiceSpeaking391())return misaPlaybackPending394?'กำลังเริ่มเล่นเสียง · พักไมค์…':'มิสะกำลังพูด · พักไมค์…';
+ if(!s.stream)return 'กำลังกลับมาฟัง…';
  if(Date.now()<s.resume)return s.note||'รอฟังรอบถัดไป…';
  if(s.vad.active)return s.mode==='wake'&&s.awaitUntil<Date.now()?'กำลังตรวจชื่อในเครื่อง…':'กำลังฟัง · หยุดพูดสักครู่เพื่อส่งเอง';
  return s.mode==='wake'&&s.awaitUntil<Date.now()?'รอเรียก “มิสะ” · ยังไม่ใช้ AI':s.mode==='once'?'พูดได้เลย · ส่งเองเมื่อพูดจบ':'กำลังฟังคำสั่งต่อไป…';
@@ -1653,14 +1672,14 @@ function wakeAccept392(s,pcm){
  var hit=Wake392.detect(s.profile,pcm);
  if(!hit)return false;
  if(hit.nameOnly){
-  s.awaitUntil=Date.now()+15000;s.awaitingAck=true;s.resume=Date.now()+1600;s.note='ค่ะที่รัก · พูดคำสั่งต่อได้เลย';
+  s.awaitUntil=Date.now()+15000;s.awaitingAck=true;s.resume=Date.now()+500;s.note='ค่ะที่รัก · พูดคำสั่งต่อได้เลย';
   var r='ค่ะ'+secretaryOwner()+' มีอะไรให้ช่วยคะ ♡';$('standby-reply').textContent=r;standby30Mood(1);
   voiceNoteSet391(s.note);voiceSpeak391(r,'bright');return false
  }
  s.awaitUntil=0;s.awaitingAck=false;return true
 }
 function voiceAfter391(turn,error){
- if(!voiceTurnValid391(turn))return;var s=turn.session;s.pending=false;s.request=null;s.vad.reset();s.resume=Date.now()+1600;
+ if(!voiceTurnValid391(turn))return;var s=turn.session;s.pending=false;s.request=null;s.vad.reset();s.resume=Date.now()+400;
  if(error){stopVoice391('ส่งเสียงไม่สำเร็จ · '+(error.message||'ตรวจการเชื่อมต่อแล้วลองใหม่'));return}
  if(s.mode==='once'||s.mode==='conversation'&&s.sent>=12||misaStatus.chatRemaining===0){stopVoice391(s.mode==='conversation'&&s.sent>=12?'พักไมค์ครบ 12 รอบ · เปิดใหม่ได้':misaStatus.chatRemaining===0?'โควตา AI หมดแล้ว':s.note||'ตอบแล้ว · แตะ 🔊 หากไม่ได้ยิน');return}
  s.idleSince=Date.now();voiceNoteSet391(s.note||'กำลังฟังต่อ…')
@@ -1685,38 +1704,69 @@ function startVoice391(mode){
  }
  standby30Stop();standbyStopTap383();misaCancelRecord();misaStopVoice();standbyPanel383('');
  if(mode!=='train')$('standby-quiet').textContent=state.misaOptions.autoVoice&&state.misaOptions.voiceProvider==='gemini'?'🔊 เสียง Gemini':'🔇 เสียงปิด'
- var now=Date.now(),s={id:++voiceSeq391,mode:mode,ctx:null,stream:null,proc:null,vad:new VoiceActivity391(),opening:true,pending:false,awaitUntil:0,resume:0,idleSince:now,started:now,sent:0,note:'',samples:[],profile:mode==='wake'?wakeProfile392():null};voice391=s;
+ var now=Date.now(),s={id:++voiceSeq391,mode:mode,ctx:null,stream:null,proc:null,vad:new VoiceActivity391(mode!=='train'),opening:false,openedAt:0,captureGen:0,releasedAt:0,needsReplay:false,pending:false,awaitUntil:0,resume:0,idleSince:now,started:now,sent:0,note:'',samples:[],profile:mode==='wake'?wakeProfile392():null};voice391=s;
  if(mode==='conversation'){$('standby-auto391').textContent='■ หยุดสนทนาต่อเนื่อง';$('standby-auto391').setAttribute('aria-pressed','true')}
  if(mode==='wake'||mode==='train'){$('standby-listen').textContent=mode==='train'?'■ หยุดฝึกชื่อ':'■ ปิดฟังชื่อ';$('standby-listen').setAttribute('aria-pressed','true');$('standby-listen-state').textContent=mode==='train'?'ฝึกชื่อในเครื่อง · ไม่ใช้ AI':'รอเรียก “มิสะ” · ยังไม่ใช้ AI'}
- // Prime device speech from the explicit tap; playback may still be gated by iOS.
- try{s.ctx=new AC();var resumed=s.ctx.resume();if(resumed&&resumed.catch)resumed.catch(function(){});if(window.speechSynthesis)window.speechSynthesis.resume()}catch(e){stopVoice391('เริ่มไมค์ไม่ได้ · ลองใหม่');standbyRefresh383();return}
+ // Prime the SAME audio element while inside the explicit tap.
  s.resume=Date.now()+300;if(mode!=='train'&&state.misaOptions.voiceProvider==='gemini')misaUnlockAudio393();standbyRefresh383();
+
  s.timer=setInterval(function(){
   if(voice391!==s)return;
   if(document.hidden||!standbyOpen30){stopVoice391('ไมค์ปิดเมื่อออกจากหน้า');return}
   var n=Date.now();if(s.awaitingAck&&voiceSpeaking391())s.awaitUntil=n+15000;else if(s.awaitingAck&&s.awaitUntil<n)s.awaitingAck=false;var synth=window.speechSynthesis;if(synth&&synth.pending&&!synth.speaking){if(!s.queuedSince)s.queuedSince=n;else if(n-s.queuedSince>4000){try{synth.cancel()}catch(e){}s.queuedSince=0;s.resume=n+900;s.note='เสียงตอบอาจถูกบล็อก · แตะ 🔊 เพื่อฟังอีกครั้ง'}}else s.queuedSince=0;if(voiceSpeaking391()){if(!s.speechSince)s.speechSince=n;else if(n-s.speechSince>55000){misaStopVoice();stopVoice391('เสียงตอบติดข้อจำกัดเครื่อง · แตะ 🔊 แล้วเปิดไมค์ใหม่');return}}else s.speechSince=0;
   if(n-s.started>(s.mode==='wake'?120:s.mode==='train'?3:15)*60000){stopVoice391(s.mode==='wake'?'พักไมค์ครบ 2 ชั่วโมง · แตะเปิดใหม่':s.mode==='train'?'พักการฝึก · เปิดฝึกใหม่ได้':'พักไมค์ครบ 15 นาที · แตะเปิดใหม่');return}
-  if(s.opening&&n-s.started>20000){stopVoice391('เปิดไมค์ไม่สำเร็จ · ตรวจสิทธิ์ไมค์');return}
+  if(s.opening&&n-s.openedAt>20000){stopVoice391('เปิดไมค์ไม่สำเร็จ · ตรวจสิทธิ์ไมค์');return}
+  voiceMaybeResume394(s);
   if(!s.opening&&!s.pending&&!aiBusy&&!voiceSpeaking391()&&s.mode==='once'&&n-s.idleSince>18000){stopVoice391('ยังไม่ได้ยินเสียง · แตะเพื่อพูดใหม่');return}
  },500);
+ voiceOpenCapture394(s);
+}
+// True half-duplex: don't leave iOS in its microphone / telephone audio route.
+function voicePauseCapture394(s){
+ if(!s)return;
+ var had=!!(s.stream||s.ctx||s.opening);
+ s.captureGen=(s.captureGen||0)+1;
+ var old={stream:s.stream,ctx:s.ctx,proc:s.proc,src:s.src,gain:s.gain};
+ s.stream=s.ctx=s.proc=s.src=s.gain=null;s.opening=false;
+ if(old.stream)try{old.stream.getTracks().forEach(function(t){t.onended=null})}catch(e){}
+ if(had){s.releasedAt=Date.now();misaCloseMic(old)}
+ if(s.vad)s.vad.reset();
+}
+function voiceMaybeResume394(s){
+ if(voice391!==s||document.hidden||!standbyOpen30||s.opening||s.stream||s.pending||s.needsReplay||aiBusy||voiceSpeaking391()||Date.now()<s.resume)return;
+ if(s.mode==='once'&&s.sent>0)return;
+ if(s.awaitingAck)s.awaitUntil=Date.now()+15000;
+ voiceOpenCapture394(s)
+}
+function voiceOpenCapture394(s){
+ if(voice391!==s||document.hidden||!standbyOpen30||s.opening||s.stream)return;
+ var AC=window.AudioContext||window.webkitAudioContext,gen=++s.captureGen;
+ s.opening=true;s.openedAt=Date.now();
+ function current(){return voice391===s&&s.captureGen===gen&&!document.hidden&&standbyOpen30}
+ function fail(){if(current()){stopVoice391('เปิดไมค์กลับไม่ได้ · แตะเปิดไมค์ใหม่');standbyRefresh383()}}
+ try{s.ctx=new AC();var resume=s.ctx.resume();if(resume&&resume.catch)resume.catch(function(){})}catch(e){fail();return}
  navigator.mediaDevices.getUserMedia({audio:{channelCount:1,echoCancellation:true,noiseSuppression:true,autoGainControl:true},video:false}).then(function(stream){
-  if(voice391!==s||document.hidden){stream.getTracks().forEach(function(t){t.stop()});return}
+  if(!current()){stream.getTracks().forEach(function(t){t.stop()});return}
   s.stream=stream;s.src=s.ctx.createMediaStreamSource(stream);s.proc=s.ctx.createScriptProcessor(4096,1,1);s.gain=s.ctx.createGain();s.gain.gain.value=0;s.src.connect(s.proc);s.proc.connect(s.gain);s.gain.connect(s.ctx.destination);
-  s.opening=false;s.idleSince=Date.now();
-  stream.getTracks().forEach(function(t){t.onended=function(){if(voice391===s)stopVoice391('ไมค์ถูกปิด · แตะเปิดใหม่')}});
+  s.opening=false;s.idleSince=Date.now();s.resume=Date.now()+250;
+  if(s.awaitingAck)s.awaitUntil=Date.now()+15000;
+  // iOS may reject resume without a new gesture. Don't claim mic is listening if suspended.
+  if(s.ctx.state==='suspended'||s.ctx.state==='interrupted'){s.opening=true;s.openedAt=Date.now();var ctx=s.ctx;Promise.resolve(ctx.resume()).then(function(){if(current()){if(ctx.state==='suspended'||ctx.state==='interrupted'){fail();return}s.opening=false;standbyRefresh383()}},fail)}
+  stream.getTracks().forEach(function(t){t.onended=function(){if(current()&&s.stream===stream)stopVoice391('ไมค์ถูกปิด · แตะเปิดใหม่')}});
   s.proc.onaudioprocess=function(e){
-   if(voice391!==s||document.hidden)return;
-   if(aiBusy||s.pending||voiceSpeaking391()||Date.now()<s.resume){if(s.vad.active||s.vad.preN)s.vad.reset();if(voiceSpeaking391())s.resume=Date.now()+900;return}
+   if(voice391!==s||document.hidden||s.stream!==stream||s.captureGen!==gen)return;
+   if(s.opening||aiBusy||s.pending||voiceSpeaking391()||Date.now()<s.resume){if(s.vad.active||s.vad.preN)s.vad.reset();if(voiceSpeaking391())s.resume=Date.now()+900;return}
    var pcm=s.vad.feed(misaDownsample(e.inputBuffer.getChannelData(0),s.ctx.sampleRate,16000));if(!pcm)return;
    if(s.mode==='train'){wakeTrain392(s,pcm);return}
    if(!wakeAccept392(s,pcm))return;
    if(!aiReady||misaStatus.version!==14){s.note='เรียกมิสะแล้ว แต่ AI ยังไม่พร้อม · ตรวจการเชื่อมต่อ';voiceNoteSet391(s.note);s.resume=Date.now()+1500;if(aiState!=='checking')aiCheck();return}
    s.pending=true;s.sent++;s.note='';var turn={id:s.id,session:s,authorized:true};
-   if(s.mode==='once'){misaCloseMic(s);s.proc=null;s.stream=null;s.ctx=null}
+   voicePauseCapture394(s); // stop mic before ANY AI call, not merely ignore PCM
    if(!aiSend('',{mime:'audio/wav',data:misaAudioBase64(misaWav(pcm,16000))},turn)){stopVoice391('ยังส่งเสียงไม่ได้ · ตรวจ AI หรือโควตา');standbyRefresh383()}
   };
   standby31Pose(27);standbyRefresh383()
- }).catch(function(){if(voice391===s){stopVoice391('เปิดไมค์ไม่ได้ · ตรวจสิทธิ์ไมค์หรือเปิด Safari');standbyRefresh383()}});
+ }).catch(fail);
+
 }
 
 var standbyTap383=null,standbyMic383=false,standbyLabel383='',standbyStatus383='',standbyMode383='';

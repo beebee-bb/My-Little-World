@@ -759,7 +759,7 @@ body.standby30-active #toast{z-index:10001;bottom:65px}
 .wake-help392 summary{cursor:pointer;text-align:left;padding:4px}
 .wake-help392 p{margin:4px 0;text-align:left}
 
-/* V39.3: small visual model card, full width in the existing secretary palette. */
+/* V39.4: small visual model card, full width in the existing secretary palette. */
 .voice-model393{display:flex;flex-direction:column;gap:4px;margin:8px 0;padding:12px;border:1px solid var(--line,#725464);border-radius:12px;background:rgba(70,115,97,.13)}
 .voice-model393 b{font-size:15px;color:var(--gold,#ead6ad)}
 .voice-model393 span{font-size:12px;line-height:1.5}
